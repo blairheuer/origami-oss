@@ -1,0 +1,191 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+native_include "<diamond/foundation/Loop.h>";
+
+include "DataChannel.fbs";
+include "PatchIndexPath.fbs";
+include "audio_metering_info.fbs";
+include "audio_streaming_info.fbs";
+include "color_style.fbs";
+include "color_usage_style.fbs";
+include "detected_feature.fbs";
+include "image_detector_request.fbs";
+include "map_view_output.fbs";
+include "resource.fbs";
+include "smart_glasses_info.fbs";
+include "spark_player_info.fbs";
+include "timed_asset_info.fbs";
+include "types.fbs";
+include "value.fbs";
+include "RawData.fbs";
+
+attribute "folly_map";
+
+namespace diamond.engine;
+
+table PatchIndexPathTimedAssetInfo {
+  first:PatchIndexPathF;
+  second:TimedAssetInfoF;
+}
+
+table MapPatchIndexPathTimedAssetInfo (folly_map) {
+  value:[PatchIndexPathTimedAssetInfo];
+}
+
+table PatchIndexPathMapViewOutput {
+  first:PatchIndexPathF;
+  second:MapViewOutputF;
+}
+
+table MapPatchIndexPathMapViewOutput (folly_map) {
+  value:[PatchIndexPathMapViewOutput];
+}
+
+table PatchIndexPathSparkPlayerRequest {
+  first:PatchIndexPathF (deprecated);
+  second:SparkPlayerRequestF (deprecated);
+}
+
+table MapPatchIndexPathSparkPlayerRequest {
+  value:[PatchIndexPathSparkPlayerRequest] (deprecated);
+}
+
+table PatchIndexPathSparkPlayerResponse {
+  first:PatchIndexPathF (deprecated);
+  second:SparkPlayerResponseF (deprecated);
+}
+
+table MapPatchIndexPathSparkPlayerResponse {
+  value:[PatchIndexPathSparkPlayerResponse] (deprecated);
+}
+
+table IPAddressSmartGlassesResponse {
+  first:string (deprecated);
+  second:SmartGlassesResponseF (deprecated);
+}
+
+table MapIPAddressSmartGlassesResponse {
+  value:[IPAddressSmartGlassesResponse] (deprecated);
+}
+
+table PatchIndexPathImageDetectorRequest {
+  first:PatchIndexPathF;
+  second:ImageDetectorRequestF;
+}
+
+table MapPatchIndexPathImageDetectorRequest (folly_map) {
+  value:[PatchIndexPathImageDetectorRequest];
+}
+
+table PatchIndexPathDetectedFeature {
+  first:PatchIndexPathF;
+  second:DetectedFeatureF;
+}
+
+table MapPatchIndexPathDetectedFeature (folly_map) {
+  value:[PatchIndexPathDetectedFeature];
+}
+
+table PatchIndexPathAudioMeteringInfo {
+  first:PatchIndexPathF;
+  second:AudioMeteringInfoF;
+}
+
+table MapPatchIndexPathAudioMeteringInfo (folly_map) {
+  value:[PatchIndexPathAudioMeteringInfo];
+}
+
+table PatchIndexPathAudioStreamingInfo {
+  first:PatchIndexPathF;
+  second:AudioStreamingInfoF;
+}
+
+table MapPatchIndexPathAudioStreamingInfo (folly_map) {
+  value:[PatchIndexPathAudioStreamingInfo];
+}
+
+table StringResourceFile {
+  first:string (key, required);
+  second:ResourceFileF;
+}
+
+table MapStringResourceFile (folly_map) {
+  value:[StringResourceFile];
+}
+
+table StringDataVector {
+  first:string (key, required);
+  second:[ubyte];
+}
+
+table SerializedF (folly_map) {
+  value:[StringDataVector];
+}
+
+table IDValue {
+  first:ulong (key, diamond_cast:"ID");
+  second:ValueF;
+}
+
+table MapIDValue (folly_map) {
+  value:[IDValue];
+}
+
+table IDLoop {
+  first:ulong (key, diamond_cast:"ID");
+  second:[ValueF] (diamond_cast:"Loop");
+}
+
+table MapIDLoop (folly_map) {
+  value:[IDLoop];
+}
+
+table StringFloat {
+  first:string (key, required);
+  second:double (diamond_cast:"Float");
+}
+
+table MapStringFloat (folly_map) {
+  value:[StringFloat];
+}
+
+table IDFloat {
+  first:ulong (key, diamond_cast:"ID");
+  second:double (diamond_cast:"Float");
+}
+
+table MapIDFloat (folly_map) {
+  value:[IDFloat];
+}
+
+table IDLoopCount {
+  first:ulong (key, diamond_cast:"ID");
+  second:long (diamond_cast:"LoopCount");
+}
+
+table MapIDLoopCount (folly_map) {
+  value:[IDLoopCount];
+}
+
+table StringRawData {
+  first:string;
+  second:RawDataF;
+}
+
+table MapStringRawData (folly_map) {
+  value:[StringRawData];
+}
+
+root_type MapIDValue;

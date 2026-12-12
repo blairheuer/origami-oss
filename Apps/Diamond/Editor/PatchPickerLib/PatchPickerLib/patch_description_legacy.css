@@ -1,0 +1,174 @@
+/**
+ * Copyright (c) Meta Platforms, Inc. and affiliates. Licensed under the Apache License, Version 2.0.
+ */
+
+/* Adapted from css for documentation on website. */
+
+html {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 12px;
+  font-family: -apple-system, 'SF UI Text';
+  font-size: 12px;
+}
+
+table {
+  font-size: inherit;
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+h2 {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.35);
+  margin: 24px 0 12px 0;
+}
+
+.layer h2.category {
+  margin-top: 18px;
+}
+
+.layer h2.portHeader {
+  margin-top: 0px;
+}
+
+a {
+  text-decoration: none;
+  color: #0288f6;
+}
+
+p:first-child {
+  margin-top: 0;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.description {
+  margin: 12px 0 24px 0;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/** Loop Tables **/
+
+table {
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  counter-reset: rowNumber;
+}
+
+tr:not(:first-child) {
+  counter-increment: rowNumber;
+}
+
+td:first-child::before {
+  content: counter(rowNumber);
+  min-width: 1em;
+  margin-right: 1em;
+  text-align: left;
+  float: left;
+  color: rgb(88, 160, 0);
+}
+
+table,
+tr,
+th,
+td {
+  border: 1px solid #d9dde1;
+  color: #889198;
+}
+
+th,
+td {
+  padding: 4px 8px;
+  height: 1.6em;
+  min-width: 1.2em;
+}
+
+td {
+  text-align: right;
+}
+
+figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  width: 140%;
+  padding: 8px 0;
+}
+
+/** Ports **/
+
+div.ports {
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0;
+  padding: 0;
+}
+
+.ports .layer {
+  display: flex;
+}
+
+.ports .layer .inputs,
+.ports .layer .outputs {
+  width: 50%;
+  display: block;
+  box-sizing: border-box;
+}
+
+.ports .layer .inputs {
+  padding-right: 4px;
+}
+
+.ports .layer .outputs {
+  padding-left: 4px;
+}
+
+.ports dl {
+  margin: 0;
+}
+
+.ports dl dt {
+  color: rgba(0, 0, 0, 0.85);
+  margin: 12px 0 2px 0;
+}
+
+.ports dl dt:first-child {
+  margin-top: 0;
+}
+
+.ports dl dd {
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+}
+
+/* Related */
+
+.related h2 {
+  margin-bottom: 4px;
+}
+
+.related .related-list {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  html{
+    filter: invert(1)  hue-rotate(.5turn);
+  }
+  body {
+    background-color: #dedede;
+  }
+}

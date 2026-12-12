@@ -1,0 +1,7 @@
+{
+  "name": "Enable fuzzy search in the welcome window",
+  "description": "This enables fuzzy search in the welcome window while searching for component/pattern/examples etc",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "YES"
+}

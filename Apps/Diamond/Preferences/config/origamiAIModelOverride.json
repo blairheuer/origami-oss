@@ -1,0 +1,7 @@
+{
+  "name": "(AI)[Advanced] Use Custom Model",
+  "description": "Use the custom model for copilot requests",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO"
+}

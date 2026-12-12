@@ -1,0 +1,50 @@
+{
+  "images": [],
+  "layers": [
+    {
+      "border": {
+        "color": {
+          "a": 0.20000000298023224,
+          "b": 1,
+          "g": 1,
+          "r": 1
+        },
+        "position": "center",
+        "thickness": 1,
+        "type": "color"
+      },
+      "borders": [
+        {
+          "color": {
+            "a": 0.20000000298023224,
+            "b": 1,
+            "g": 1,
+            "r": 1
+          },
+          "position": "center",
+          "thickness": 1,
+          "type": "color"
+        }
+      ],
+      "fills": [],
+      "frame": {
+        "height": 0,
+        "width": 136,
+        "x": 19,
+        "y": 92
+      },
+      "innerShadows": [],
+      "locked": false,
+      "mask": false,
+      "name": "Line 3",
+      "opacity": 1,
+      "path": [],
+      "rotation": 0,
+      "shadows": [],
+      "type": "shape",
+      "visible": true
+    }
+  ],
+  "pasteSource": "sketch",
+  "version": 11
+}

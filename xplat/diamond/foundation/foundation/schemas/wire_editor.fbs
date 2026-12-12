@@ -1,0 +1,293 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "map.fbs";
+include "render_state.fbs";
+include "resource.fbs";
+include "ResourceInfo.fbs";
+include "value.fbs";
+include "graph.fbs";
+include "datakit.fbs";
+include "variables.fbs";
+
+native_include "<diamond/foundation/unstructured_schema_helpers.h>";
+native_include "<diamond/foundation/wire_response_structs.h>";
+native_include "<diamond/foundation/LoopDefs.h>";
+native_include "<folly/container/F14Set.h>";
+
+attribute "diamond_type";
+attribute "diamond_cast";
+attribute "diamond_native";
+attribute "std_optional";
+attribute "folly_set";
+
+namespace diamond.engine;
+
+enum WireEditorRequestType:ubyte {
+  UNKNOWN = 0,
+  SET_CONFIG,
+  UPDATE_PATCH,
+  UPDATE_LIBRARY_PATCH,
+  SET_VALUES,
+  CLEAR_VALUE,
+  UPDATE_RESOURCE,
+  GET_RESOURCE,
+  SERIALIZE,
+  DESERIALIZE,
+  RESET,
+  GET_LAYERS,
+  UPDATE_DESIGN_SYSTEMS,
+  UPDATE_VARIABLE_ITEMS, // DEPRECATED
+  UPDATE_DOCUMENT_COMPONENTS,
+  UPDATE_EXTERNAL_COMPONENTS,
+  UPDATE_COMPONENT_SOURCE_UUID,
+}
+
+enum ErrorCode:int {
+  NoErr = 0,
+  FormatTooOld = 101,
+  FormatTooNew = 102,
+  CouldNotReadGraph = 201,
+  ResourceError = 301,
+}
+
+table WireSetConfigRequestF (diamond_native){
+  key:string;
+  value:UnstructuredF;
+}
+
+// For "Empty" structs we need to add at least one field, by convenction we're adding o_
+table WireSetConfigResponseF (diamond_native){
+  o_:ubyte;
+}
+
+table WireUpdatePatchRequestF (diamond_native){
+  // Subtree you want to replace within the patch hierarchy. Can be the root to replace everything.
+  patch:PatchF;
+}
+
+table WireUpdatePatchResponseF (diamond_native){
+  patch:PatchF;
+}
+
+table WireUpdateLibraryPatchRequestF (diamond_native){
+  identifier:string;
+  version:long;
+  serialized:SerializedF;
+}
+
+table WireUpdateLibraryPatchResponseF (diamond_native){
+  prototype:PatchF;
+  portValues:MapIDValue;
+  errorCode:ErrorCode = NoErr;
+  errorDescription:string;
+}
+
+table WireSetValuesRequestF (diamond_native) {
+  patch:ulong = 0 (diamond_cast:"PatchID");
+  portValues:MapIDValue;
+}
+
+table WireSetValuesResponseF (diamond_native) {
+  o_:ubyte;
+}
+
+table WireClearValueRequestF (diamond_native){
+  patch:ulong = 0 (diamond_cast:"PatchID");
+  port:ulong = 0 (diamond_cast:"PortID");
+}
+
+table WireClearValueResponseF (diamond_native){
+  o_:ubyte;
+}
+
+table WireUpdateResourceRequestF (diamond_native){
+  type:WireResourceType;
+  name:string;
+  opaque:ulong (diamond_cast:"ID");
+  replacingOpaque:ulong (diamond_cast:"ID");
+  image:ImageResourceDataF;
+  video:VideoResourceDataF;
+  sound:SoundResourceDataF;
+  dataFile:DataFileResourceDataF;
+  script:ScriptResourceDataF;
+  keyframes:KeyframesResourceDataF;
+  illustration:IllustrationResourceData (deprecated);
+  effect:SparkEffectResourceDataF (deprecated);
+  lottie:LottieAnimationResourceDataF;
+  model3D:Model3DResourceDataF;
+}
+
+table WireUpdateResourceResponseF (diamond_native){
+  name:string;
+}
+
+table WireSerializeRequestF (diamond_native){
+  fileId:string;
+  metadata:MetadataFileF;
+  container:ComponentAndValuesF (std_optional);
+  localDependencies:MapStringComponentAndValues;
+  externalDependencies:MapStringExternalComponent;
+}
+
+table WireSerializeResponseF (diamond_native){
+  serialized:SerializedF;
+  portValues:MapIDValue (deprecated);
+  fileId:string (deprecated);
+  metadata:MetadataFileF (deprecated);
+}
+
+table WireDeserializeRequestF (diamond_native){
+  serialized:SerializedF;
+  resetOnLoad:bool;
+}
+
+table WireDeserializeWarningF (diamond_native){
+  errorCode:ErrorCode;
+  errorDescription:string;
+}
+
+table WireDeserializeResponseF (diamond_native){
+  rootPatch:PatchF;
+  rootValues:MapIDValue;
+  errorCode:ErrorCode = NoErr;
+  errorDescription:string;
+  fileId:string;
+  systemStyles:MapStringDesignSystem;
+  variableDataItems:[VariableDataItemF] (deprecated);
+  variableValueItems:[VariableValueItemF];
+  metadata:MetadataFileF;
+  documentComponents:MapStringComponentAndValues;
+  fileCompatibilityVersion:int;
+  fileVersion:int;
+  cachedExternalComponents:MapStringExternalComponent;
+  rootResources:MapIDResourceInfo;
+  warnings:[WireDeserializeWarningF];
+  componentSourceUUID:string;
+  errorTitle:string;
+  errorRecoveryURL:string;
+}
+
+table WireEditorGetResourceRequestF (diamond_native){
+  opaque:ulong (diamond_cast:"ID");
+}
+
+table WireEditorGetResourceResponseF (diamond_native){
+  opaque:ulong (diamond_cast:"ID");
+  resource:ResourceInfoF;
+}
+
+table WireEditorGetLayersRequestF (diamond_native){
+  evaluatorID:ulong = 0 (diamond_cast:"ID");
+}
+
+table WireEditorGetLayersResponseF (diamond_type: "WireEditorGetLayersResponse"){
+  renderState:RenderStateF;
+}
+
+table WireUpdateDesignSystemsRequestF (diamond_native){
+  designSystemsToRemove:[string] (folly_set);
+  designSystemsToAdd:MapStringDesignSystem;
+}
+
+table WireUpdateDesignSystemsResponseF (diamond_native){
+  designSystemsToRemove:[string] (folly_set);
+  designSystemsToAdd:MapStringDesignSystem;
+}
+
+table WireUpdateVariableItemsRequestF (diamond_native){
+  variableDataItemsToUpdate:[VariableDataItemF];
+}
+
+table WireUpdateVariableItemsResponseF (diamond_native){
+  updatedVariableDataItems:[VariableDataItemF];
+}
+
+table WireUpdateDocumentComponentsRequestF (diamond_native){
+  documentComponents:MapStringComponentAndValues;
+  removeDocumentComponents:[string];
+}
+
+table WireUpdateDocumentComponentsResponseF (diamond_native){
+  documentComponents:MapStringComponentAndValues;
+}
+
+table WireUpdateExternalComponentsRequestF (diamond_native){
+  externalComponents:MapStringExternalComponent;
+  removeExternalComponents:[string];
+}
+
+table WireUpdateExternalComponentsResponseF (diamond_native){
+  externalComponents:MapStringExternalComponent;
+}
+
+table WireUpdateComponentSourceUUIDRequestF (diamond_native){
+  componentSourceUUID:string;
+}
+
+table WireUpdateComponentSourceUUIDResponseF (diamond_native){
+  o_:ubyte;
+}
+
+table WireEditorRequestF (diamond_native){
+  requestId:ulong (diamond_cast:"WireRequestID");
+  requestType:WireEditorRequestType;
+
+  setConfigRequest:WireSetConfigRequestF;
+  updatePatchRequest:WireUpdatePatchRequestF;
+  setValuesRequest:WireSetValuesRequestF;
+  clearValueRequest:WireClearValueRequestF;
+  updateResourceRequest:WireUpdateResourceRequestF;
+  getResourceRequest:WireEditorGetResourceRequestF;
+  serializeRequest:WireSerializeRequestF;
+  deserializeRequest:WireDeserializeRequestF;
+  getLayersRequest:WireEditorGetLayersRequestF;
+  updateDesignSystemsRequest:WireUpdateDesignSystemsRequestF;
+  updateVariableItemsRequest:WireUpdateVariableItemsRequestF (deprecated);
+  updateDocumentComponentsRequest:WireUpdateDocumentComponentsRequestF;
+  updateExternalComponentsRequest:WireUpdateExternalComponentsRequestF;
+  updateComponentSourceUUID:WireUpdateComponentSourceUUIDRequestF;
+}
+
+table WireEditorResponseF (diamond_native){
+  requestId:ulong (diamond_cast:"WireRequestID");
+  requestType:WireEditorRequestType;
+
+  setConfigResponse:WireSetConfigResponseF;
+  updatePatchResponse:WireUpdatePatchResponseF;
+  setValuesResponse:WireSetValuesResponseF;
+  clearValueResponse:WireClearValueResponseF;
+  updateResourceResponse:WireUpdateResourceResponseF;
+  getResourceResponse:WireEditorGetResourceResponseF;
+  serializeResponse:WireSerializeResponseF;
+  deserializeResponse:WireDeserializeResponseF;
+  getLayersResponse:WireEditorGetLayersResponseF;
+  updateDesignSystemsResponse:WireUpdateDesignSystemsResponseF;
+  updateVariableItemsResponse:WireUpdateVariableItemsResponseF (deprecated);
+  updateDocumentComponentsResponse:WireUpdateDocumentComponentsResponseF;
+  updateExternalComponentsResponse:WireUpdateExternalComponentsResponseF;
+  updateComponentSourceUUID:WireUpdateComponentSourceUUIDResponseF;
+}
+
+table WireTransactionRequestF (diamond_native){
+  transactionId:ulong (diamond_cast:"WireRequestID");
+  requests:[WireEditorRequestF];
+}
+
+table WireTransactionResponseF (diamond_native){
+  transactionId:ulong (diamond_cast:"WireRequestID");
+  responses:[WireEditorResponseF];
+}
+
+root_type WireEditorRequestF;

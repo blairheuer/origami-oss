@@ -1,0 +1,68 @@
+{
+  "version": 11,
+  "layers": [
+    {
+      "fontPostscriptName" : "SFUIText-Regular",
+      "textAlignment" : "left",
+      "paragraphSpacing" : 0,
+      "baseline" : 6,
+      "attributeRuns" : [
+        {
+          "textColor" : {
+            "r" : 0,
+            "b" : 0,
+            "g" : 0,
+            "a" : 1
+          },
+          "range" : {
+            "location" : 0,
+            "length" : 14
+          },
+          "characterSpacing" : -0.4799999892711639,
+          "fontPostscriptName" : "SFUIText-Regular",
+          "fontSize" : 24
+        }
+      ],
+      "metadata" : {
+        "Sketch" : {
+          "textBehaviour" : 0
+        }
+      },
+      "textColor" : {
+        "r" : 0,
+        "b" : 0,
+        "g" : 0,
+        "metadata" : {
+          "name" : "fig.color.ui.core.black"
+        },
+        "a" : 1
+      },
+      "type" : "text",
+      "value" : "Type something",
+      "lineSpacing" : 29,
+      "frame" : {
+        "y" : 270,
+        "x" : 97,
+        "width" : 175,
+        "height" : 29
+      },
+      "border" : {
+        "color" : {
+          "r" : 0.2509803921568627,
+          "b" : 1,
+          "g" : 0.501960784313725,
+          "metadata" : {
+            "name" : "fig.color.ui.core.highlight"
+          },
+          "a" : 1
+        },
+        "type" : "color",
+        "thickness" : 1,
+        "position" : "center"
+      },
+      "fontSize" : 24,
+      "name" : "Type something"
+    }
+  ],
+  "images": []
+}

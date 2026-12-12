@@ -1,0 +1,44 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+include "render_layer_enums.fbs";
+include "optionals.fbs";
+include "range.fbs";
+include "unstructured.fbs";
+
+native_include "<diamond/foundation/layer_effects.h>";
+native_include "<diamond/foundation/types_schema_helpers.h>";
+native_include "<diamond/foundation/optional_schema_helpers.h>";
+native_include "<diamond/foundation/unstructured_schema_helpers.h>";
+
+attribute "diamond_type";
+attribute "diamond_cast";
+attribute "std_optional";
+attribute "diamond_convert";
+
+namespace diamond.engine;
+
+table LayerEffectF (diamond_type:"LayerEffect"){
+  filterName:string;
+  filterInputKey:string;
+  currentValue:double;
+  additionalParameters:UnstructuredF (diamond_convert:".asMap()");
+}
+
+table LayerEffectsF (diamond_type:"LayerEffects"){
+  effects:[LayerEffectF];
+}
+
+root_type LayerEffectsF;

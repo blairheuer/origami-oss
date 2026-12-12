@@ -1,0 +1,7 @@
+{
+  "name": "Selected system prompt name",
+  "description": "The active prompt file used for JavaScript patch generation",
+  "kind": "state",
+  "type": "NSString *",
+  "default": "@\"Default\""
+}

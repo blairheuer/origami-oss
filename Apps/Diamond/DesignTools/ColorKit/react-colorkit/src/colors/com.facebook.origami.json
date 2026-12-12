@@ -1,0 +1,385 @@
+{
+  "name": "Origami",
+  "identifier": "com.facebook.OrigamiStudio",
+  "groups": [
+    {
+      "name": "Origami Core",
+      "identifier": "origami.color.core",
+      "colors": [
+        {
+          "identifier": "deCoreBlue",
+          "name": "Blue",
+          "rgba": {
+            "r": 0,
+            "g": 142,
+            "b": 244,
+            "a": 1
+          },
+          "usage": "Dynamic values and selection states, property patch header",
+          "variants": [
+            {
+              "identifier": "deCoreBlueDark",
+              "name": "Blue Dark",
+              "rgba": {
+                "r": 0,
+                "g": 112,
+                "b": 196,
+                "a": 1
+              },
+              "usage": "Property patch previews"
+            },
+            {
+              "identifier": "deCoreBlueMedium",
+              "name": "Blue Medium",
+              "rgba": {
+                "r": 0,
+                "g": 126,
+                "b": 218,
+                "a": 1
+              },
+              "usage": "Property patch body"
+            },
+            {
+              "identifier": "deCoreBlueWash",
+              "name": "Blue Wash",
+              "rgba": {
+                "r": 0,
+                "g": 142,
+                "b": 244,
+                "a": 0.1
+              },
+              "usage": "Overlays for selection state well"
+            }
+          ]
+        },
+        {
+          "identifier": "deCorePurple",
+          "name": "Purple",
+          "rgba": {
+            "r": 163,
+            "g": 50,
+            "b": 239,
+            "a": 1
+          },
+          "usage": "Interaction patch and interface related to interaction and input",
+          "variants": [
+            {
+              "identifier": "deCorePurpleDark",
+              "name": "Purple Dark",
+              "rgba": {
+                "r": 131,
+                "g": 42,
+                "b": 190,
+                "a": 1
+              },
+              "usage": "Input patches previews"
+            },
+            {
+              "identifier": "deCorePurpleMedium",
+              "name": "Purple Medium",
+              "rgba": {
+                "r": 145,
+                "g": 40,
+                "b": 215,
+                "a": 1
+              },
+              "usage": "Input patches body"
+            },
+            {
+              "identifier": "deCorePurpleWash",
+              "name": "Purple Wash",
+              "rgba": {
+                "r": 163,
+                "g": 50,
+                "b": 239,
+                "a": 0.1
+              },
+              "usage": "Overlays for input interactions"
+            }
+          ]
+        },
+        {
+          "identifier": "deCoreGreen",
+          "name": "Green",
+          "rgba": {
+            "r": 102,
+            "g": 182,
+            "b": 46,
+            "a": 1
+          },
+          "usage": "Loop patch title and interface showing looped elements",
+          "variants": [
+            {
+              "identifier": "deCoreGreenMedium",
+              "name": "Green Medium",
+              "rgba": {
+                "r": 88,
+                "g": 160,
+                "b": 0,
+                "a": 1
+              },
+              "usage": "Loop patch body"
+            },
+            {
+              "identifier": "deCoreGreenDarkWash",
+              "name": "Green Wash Dark",
+              "rgba": {
+                "r": 128,
+                "g": 222,
+                "b": 17,
+                "a": 0.4
+              },
+              "usage": "Loop connections"
+            },
+            {
+              "identifier": "deCoreGreenWash",
+              "name": "Green Wash",
+              "rgba": {
+                "r": 102,
+                "g": 182,
+                "b": 46,
+                "a": 0.1
+              },
+              "usage": "Overlays for loop selection"
+            }
+          ]
+        },
+        {
+          "identifier": "deCoreGrey",
+          "name": "Grey",
+          "rgba": {
+            "r": 88,
+            "g": 88,
+            "b": 88,
+            "a": 1
+          },
+          "usage": "Patch background",
+          "variants": [
+            {
+              "identifier": "deCoreGreyLightWash",
+              "name": "Light Wash",
+              "rgba": {
+                "r": 246,
+                "g": 246,
+                "b": 246,
+                "a": 1
+              },
+              "usage": "Lightest wash - welcome window, inspector"
+            },
+            {
+              "identifier": "deCoreGreyWash",
+              "name": "Wash",
+              "rgba": {
+                "r": 236,
+                "g": 236,
+                "b": 236,
+                "a": 1
+              },
+              "usage": "Main Wash To be used on layer list"
+            },
+            {
+              "identifier": "deCoreGreyLighter",
+              "name": "Lighter Grey",
+              "rgba": {
+                "r": 165,
+                "g": 165,
+                "b": 165,
+                "a": 1
+              },
+              "usage": "Canvas connections, selection highlights"
+            },
+            {
+              "identifier": "deCoreGreyLight",
+              "name": "Light Grey",
+              "rgba": {
+                "r": 124,
+                "g": 124,
+                "b": 124,
+                "a": 1
+              },
+              "usage": "Layer list icon tint"
+            },
+            {
+              "identifier": "deCoreGreyMedium",
+              "name": "Medium Grey",
+              "rgba": {
+                "r": 76,
+                "g": 76,
+                "b": 76,
+                "a": 1
+              },
+              "usage": "Patches body color"
+            },
+            {
+              "identifier": "deCoreGreyDark",
+              "name": "Dark Grey",
+              "rgba": {
+                "r": 53,
+                "g": 53,
+                "b": 53,
+                "a": 1
+              },
+              "usage": "Patch Editor background"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Origami UI Black",
+      "identifier": "origami.color.ui.black",
+      "colors": [
+        {
+          "identifier": "deUIBlack05",
+          "name": "05 - Light separators and highlights",
+          "rgba": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.05
+          },
+          "usage": "Separators between elements in a list view or in the same interface panel",
+          "variants": []
+        },
+        {
+          "identifier": "deUIBlack15",
+          "name": "15 - Dark separators",
+          "rgba": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.15
+          },
+          "usage": "Separators between interface panels",
+          "variants": []
+        },
+        {
+          "identifier": "deUIBlack25",
+          "name": "25 - Placeholder text & inactive controls",
+          "rgba": {
+            "r": 191,
+            "g": 191,
+            "b": 191,
+            "a": 1
+          },
+          "usage": "Placeholder color in text fields",
+          "variants": []
+        },
+        {
+          "identifier": "deUIBlack30",
+          "name": "30 - Light text",
+          "rgba": {
+            "r": 179,
+            "g": 179,
+            "b": 179,
+            "a": 1
+          },
+          "usage": "Light text, sidenotes and subheaders",
+          "variants": []
+        },
+        {
+          "identifier": "deUIBlack60",
+          "name": "60 - Medium Text",
+          "rgba": {
+            "r": 102,
+            "g": 102,
+            "b": 102,
+            "a": 1
+          },
+          "usage": "Medium text and text paragraphs",
+          "variants": []
+        },
+        {
+          "identifier": "deUIBlack85",
+          "name": "85 - Dark Text",
+          "rgba": {
+            "r": 38,
+            "g": 38,
+            "b": 38,
+            "a": 1
+          },
+          "usage": "Primary text - labels, headers, list items",
+          "variants": []
+        }
+      ]
+    },
+    {
+      "name": "Origami UI White",
+      "identifier": "origami.color.ui.white",
+      "colors": [
+        {
+          "identifier": "deUIWhite10",
+          "name": "10 - Light overlay",
+          "rgba": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 0.1
+          },
+          "usage": "Port value hover overlays",
+          "variants": []
+        },
+        {
+          "identifier": "deUIWhite25",
+          "name": "25 - Placeholder white text",
+          "rgba": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 0.25
+          },
+          "usage": "White placeholder color and quaternary text color",
+          "variants": []
+        },
+        {
+          "identifier": "deUIWhite40",
+          "name": "40 - Tertiary white text",
+          "rgba": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 0.40
+          },
+          "usage": "Tertiary text color, port values",
+          "variants": []
+        },
+        {
+          "identifier": "deUIWhite50",
+          "name": "50 - Medium white",
+          "rgba": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 0.5
+          },
+          "usage": "Port colors, patch subtitles",
+          "variants": []
+        },
+        {
+          "identifier": "deUIWhite75",
+          "name": "75 - Secondary white text",
+          "rgba": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 0.75
+          },
+          "usage": "white control tint, secondary white text",
+          "variants": []
+        },
+        {
+          "identifier": "deUIWhite100",
+          "name": "100 - White",
+          "rgba": {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 1
+          },
+          "usage": "Primary white text, canvas background",
+          "variants": []
+        }
+      ]
+    }
+  ]
+}

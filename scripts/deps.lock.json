@@ -1,0 +1,127 @@
+{
+  "_comment": "Every pinned third-party input of the Origami Studio OSS build. fetch_deps.py reads this file. Git sources are pinned by full commit SHA (git verifies object integrity); archives and tool binaries by sha256. 'verified' notes where the hash was cross-checked against a publisher-provided checksum.",
+  "tools": {
+    "cmake": {
+      "version": "4.5.1",
+      "url": "https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-macos-universal.tar.gz",
+      "sha256": "e1fb288543e4eb2a410e385ecebc64323bda51f0205782f2b094ccd5d572ca2d",
+      "verified": "matches cmake-4.5.1-SHA-256.txt from the release",
+      "bin": "cmake-4.5.1-macos-universal/CMake.app/Contents/bin/cmake"
+    },
+    "ninja": {
+      "version": "1.13.2",
+      "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-mac.zip",
+      "sha256": "c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b",
+      "bin": "ninja"
+    },
+    "xcodegen": {
+      "version": "2.49.0",
+      "url": "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.0/xcodegen.zip",
+      "sha256": "ae5598b33a19ad1e23e775d6648f97375c3529c970905f489358a21055b65e53",
+      "bin": "xcodegen/bin/xcodegen"
+    }
+  },
+  "sources": {
+    "skia": {
+      "version": "m103 (3f8fc145, 2022-04-25) - SkSL subset only",
+      "license": "BSD-3-Clause",
+      "git": "https://skia.googlesource.com/skia.git",
+      "commit": "3f8fc145ba678f3bd47af50f8fb51bcde474ef9c",
+      "sparse": [
+        "include",
+        "src"
+      ]
+    },
+    "folly": {
+      "version": "main @ 0434766f8 (2026-12-10; nearest tag v2026.12.07.00)",
+      "license": "Apache-2.0",
+      "git": "https://github.com/facebook/folly.git",
+      "commit": "0434766f8cf22bd08a4ae2ea078866fafbaed0dd"
+    },
+    "boost": {
+      "version": "1.86.0 (headers only)",
+      "license": "BSL-1.0",
+      "url": "https://github.com/boostorg/boost/releases/download/boost-1.86.0/boost-1.86.0-b2-nodocs.tar.xz",
+      "sha256": "a4d99d032ab74c9c5e76eddcecc4489134282245fffa7e079c5804b92b45f51d",
+      "verified": "computed from the boostorg/boost GitHub release asset (archives.boost.io is not reachable from every build host)",
+      "extract": [
+        "boost-1.86.0/boost",
+        "boost-1.86.0/LICENSE_1_0.txt"
+      ],
+      "strip": "boost-1.86.0"
+    },
+    "fmt": {
+      "version": "12.2.0",
+      "license": "MIT",
+      "git": "https://github.com/fmtlib/fmt.git",
+      "commit": "1be298e1bd68957e4cd352e1f676f00e07dcfb57"
+    },
+    "double-conversion": {
+      "version": "v3.3.1",
+      "license": "BSD-3-Clause",
+      "git": "https://github.com/google/double-conversion.git",
+      "commit": "ae0dbfeb9744efd216c95b30555049d75d47116a"
+    },
+    "fast_float": {
+      "version": "v8.0.0",
+      "license": "Apache-2.0 OR MIT OR BSL-1.0",
+      "git": "https://github.com/fastfloat/fast_float.git",
+      "commit": "77cc847c842c49e7e3477c1e95da2b6540166d66"
+    },
+    "glog": {
+      "version": "v0.7.1",
+      "license": "BSD-3-Clause",
+      "git": "https://github.com/google/glog.git",
+      "tag": "v0.7.1",
+      "commit": "7b134a5c82c0c0b5698bb6bf7a835b230c5638e4"
+    },
+    "libevent": {
+      "version": "2.1.12-stable",
+      "license": "BSD-3-Clause",
+      "git": "https://github.com/libevent/libevent.git",
+      "tag": "release-2.1.12-stable",
+      "commit": "5df3037d10556bfcb675bc73e516978b75fc7bc7"
+    },
+    "hermes": {
+      "version": "static hermes stable 260318099.0.0-stable (bytecode 99)",
+      "license": "MIT",
+      "git": "https://github.com/facebook/hermes.git",
+      "commit": "7c25ce75a14d9d25391a529e5880f8717088e985",
+      "branch": "260318099.0.0-stable"
+    },
+    "yoga": {
+      "version": "main @ 2026-12-02",
+      "license": "MIT",
+      "git": "https://github.com/facebook/yoga.git",
+      "commit": "b6c58a6325cafba374e5045f3a575a1d0126a669"
+    },
+    "lottie-ios": {
+      "version": "4.4.3",
+      "license": "Apache-2.0",
+      "git": "https://github.com/airbnb/lottie-ios.git",
+      "tag": "4.4.3",
+      "commit": "769b88d83a42ca8d5572b020c96f47e3690b3796"
+    },
+    "muparser": {
+      "version": "v2.2.6.1",
+      "license": "MIT",
+      "git": "https://github.com/beltoforion/muparser.git",
+      "commit": "b7511e19027296af06265bac5db7ed7a36037737"
+    },
+    "ocmock": {
+      "version": "v3.9.4",
+      "license": "Apache-2.0",
+      "git": "https://github.com/erikdoe/ocmock.git",
+      "commit": "2c0bfd373289f4a7716db5d6db471640f91a6507"
+    }
+  },
+  "dev_tools": {
+    "clang-format": {
+      "version": "21.1.2",
+      "url": "https://files.pythonhosted.org/packages/py2.py3/c/clang-format/clang_format-21.1.2-py2.py3-none-macosx_11_0_arm64.whl",
+      "sha256": "fc034652dee24583633177d800bc9deebcc9c65eb7ab53b25bbd0fbd443392a9",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "notes": "clang-format from the LLVM 21.1.2 release (PyPI clang-format wheel, macOS arm64); used by scripts/format.py and CI, not by the build"
+    }
+  }
+}

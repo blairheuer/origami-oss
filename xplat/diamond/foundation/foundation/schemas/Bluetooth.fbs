@@ -1,0 +1,60 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+include "RawData.fbs";
+include "map.fbs";
+include "BluetoothEnums.fbs";
+
+attribute "diamond_native";
+attribute "diamond_equality";
+attribute "diamond_cast";
+
+namespace diamond.engine;
+
+// Bluetooth services can have multiple characteristics
+// this table describes it.
+table BTCharacteristicF(diamond_native, diamond_equality)  {
+  identifier:string;
+}
+
+// Bluetooth peripheral can have multiple services
+// this table describes it.
+table BTServiceF(diamond_native, diamond_equality)  {
+  identifier:string;
+  isPrimary:bool;
+  characteristics:[BTCharacteristicF];
+}
+
+// Describes a Bluetooth peripheral
+table BTPeripheralF(diamond_native, diamond_equality) {
+  identifier:string;
+  name:string;
+  rssi:double (diamond_cast:"Float");
+  isConnected:bool;
+  services:[BTServiceF];
+  isConnectable:bool;
+  txPower:double (diamond_cast:"Float");
+  manufacturerData:RawDataF;
+  serviceData:MapStringRawData;
+}
+
+
+table BluetoothInfoF (diamond_native, diamond_equality){
+  status:BTServiceStatus;
+  isScanning:bool;
+  peripherals:[BTPeripheralF];
+}
+
+root_type BTPeripheralF;

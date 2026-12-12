@@ -1,0 +1,8 @@
+{
+  "description": "Suggest logic operations when adding second connection to an input.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES",
+  "window_category": "graph",
+  "window_section": "Connections"
+}

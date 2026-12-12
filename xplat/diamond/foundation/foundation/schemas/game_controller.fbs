@@ -1,0 +1,55 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+
+native_include "<diamond/foundation/game_controller.h>";
+
+attribute "diamond_type";
+attribute "diamond_cast";
+
+namespace diamond.engine;
+
+table GameControllerF (diamond_type:"GameController"){
+  connected:bool;
+
+  triggerL1:bool;
+  triggerL2:bool;
+  triggerR1:bool;
+  triggerR2:bool;
+
+  buttonX:bool;
+  buttonY:bool;
+  buttonA:bool;
+  buttonB:bool;
+
+  dPad:FloatVec2F;
+  thumbStickLeft:FloatVec2F;
+  thumbStickRight:FloatVec2F;
+
+  pause:uint;
+  
+  buttonL3:bool;
+  buttonR3:bool;
+  buttonMenu:bool;
+  buttonHome:bool;
+
+  acceleration:FloatVec3F;
+  rotationRate:FloatVec3F;
+
+  triggerL2Value:double;
+  triggerR2Value:double;
+}
+
+root_type GameControllerF;

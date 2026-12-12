@@ -1,0 +1,32 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "rectangle",
+      "name": "Progressive Background",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "effects": [
+        {
+          "type": "BACKGROUND_BLUR",
+          "blurType": "PROGRESSIVE",
+          "radius": 21,
+          "maskImage": 0
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEElEQVR4nGP4//8/AxD/BwAe6gb6OStlagAAAABJRU5ErkJggg==",
+      "width": 2,
+      "height": 1,
+      "density": 1
+    }
+  ]
+}

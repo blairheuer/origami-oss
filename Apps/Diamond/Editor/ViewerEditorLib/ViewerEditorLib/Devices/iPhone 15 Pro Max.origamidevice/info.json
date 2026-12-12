@@ -1,0 +1,71 @@
+{
+  "key": "iPhone15ProMax",
+  "displayName": "iPhone 15 Pro Max",
+  "deviceIdentifier": "iPhone16,2",
+  "platform": "iOS",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      59,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      0,
+      59,
+      20,
+      59
+    ]
+  },
+  "screenScale": 3,
+  "screenSize": [
+    430,
+    932
+  ],
+  "handsImageScale": 1.63,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 55.0,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    50,
+    58,
+    50,
+    56
+  ],
+  "deviceImageOffset": [
+    0,
+    0
+  ],
+  "deviceImageDefault": "Black Titanium",
+  "deviceImages": {
+    "Black Titanium": "iPhone15ProMax-BlackTitanium.png",
+    "Blue Titanium": "iPhone15ProMax-BlueTitanium.png",
+    "Natural Titanium": "iPhone15ProMax-NaturalTitanium.png",
+    "White Titanium": "iPhone15ProMax-WhiteTitanium.png"
+  },
+  "deviceOverlayImages": {
+    "Black Titanium": "iPhone15ProMax-BlackTitanium.png",
+    "Blue Titanium": "iPhone15ProMax-BlueTitanium.png",
+    "Natural Titanium": "iPhone15ProMax-NaturalTitanium.png",
+    "White Titanium": "iPhone15ProMax-WhiteTitanium.png"
+  },
+  "shadowOffset": [
+    0,
+    -4.5
+  ],
+  "defaultInterfaceOrientation": "Portrait",
+  "supportsDeviceOrientationPortrait": true,
+  "supportsDeviceOrientationLandscapeLeft": true,
+  "supportsDeviceOrientationLandscapeRight": true,
+  "supportsDeviceOrientationPortraitUpsideDown": true
+}

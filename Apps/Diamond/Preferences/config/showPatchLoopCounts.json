@@ -1,0 +1,7 @@
+{
+  "name": "Loop Counts",
+  "description": "Show loop counts on layers and patches.",
+  "kind": "state",
+  "type": "BOOL",
+  "default": "NO"
+}

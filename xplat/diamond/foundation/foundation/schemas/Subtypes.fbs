@@ -1,0 +1,87 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+namespace diamond.engine;
+
+enum SubtypeFloat:ubyte {
+  // DO NOT CHANGE THESE CONSTANTS
+  // The file format relies on them being static
+  Generic = 0,
+  Position = 1,
+  Size = 2,
+  Rotation = 3,
+  Color = 4, // Needed for migrations, but should not be used
+  Anchor = 5,
+  Percent = 6,
+  Duration = 7,
+  Angle = 8,
+  Pitch = 9,
+  Pan = 10,
+  CharacterSpacing = 11,
+  Edges = 12, // Renders as float v4 with Top, right, bottom, left fields
+  CornerRadius = 13,
+  MapCenter = 14,
+  MapSpan = 15,
+}
+
+enum SubtypeInteger:ubyte {
+  // DO NOT CHANGE THESE CONSTANTS
+  // The file format relies on them being static
+  Generic = 0,
+  LoopIndex = 1,
+  Enum = 2,
+  PositionTypeEnum = 3,
+  // Deprecated: IllustrationColor = 4,
+  // Deprecated: IllustrationSection = 5,
+  VariableID = 6,
+}
+
+enum SubtypeString:ubyte {
+  // DO NOT CHANGE THESE CONSTANTS
+  // The file format relies on them being static
+  Generic = 0,
+  Font = 1,
+  Keystroke = 2,
+}
+
+enum SubtypeBool:ubyte {
+  // DO NOT CHANGE THESE CONSTANTS
+  // The file format relies on them being static
+  Generic = 0,
+  Pulse = 1,
+}
+
+enum SubtypeUnstructured:ubyte {
+  // DO NOT CHANGE THESE CONSTANTS
+  // The file format relies on them being static
+  Generic = 0,
+  LayerID = 1,
+  // Deprecated: IllustrationConfiguration = 2,
+  // A font value: a bare string (PostScript name) or a Map {"name": …, <axisTag>: …} (variable font).
+  Font = 3,
+}
+
+enum SubtypePatchIndexPath:ubyte {
+  // DO NOT CHANGE THESE CONSTANTS
+  // The file format relies on them being static
+  Generic = 0,
+  Connection = 1,
+}
+
+enum SubtypeColor:ubyte {
+  // DO NOT CHANGE THESE CONSTANTS
+  // The file format relies on them being static
+  Generic = 0,
+  SolidOnly = 1,
+}

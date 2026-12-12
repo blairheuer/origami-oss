@@ -1,0 +1,1047 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="24127" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24127"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="NSApplication">
+            <connections>
+                <outlet property="delegate" destination="dwB-rY-Wha" id="hE0-lV-qWG"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <menu title="AMainMenu" systemMenu="main" id="29">
+            <items>
+                <menuItem title="Origami Studio" id="56">
+                    <menu key="submenu" title="Origami Studio" systemMenu="apple" id="57">
+                        <items>
+                            <menuItem title="About Origami Studio" id="58">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showAboutWindow:" target="dwB-rY-Wha" id="gg0-Gz-i3b"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Check for Updates..." id="m1U-qs-Caz">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="checkForUpdates:" target="1lB-F2-JDZ" id="QcG-6J-Te2"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="236">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Preferences…" keyEquivalent="," id="129">
+                                <connections>
+                                    <action selector="showPreferences:" target="-1" id="zVk-wd-a5I"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="143">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Services" id="131">
+                                <menu key="submenu" title="Services" systemMenu="services" id="130"/>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="144">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Hide Origami Studio" keyEquivalent="h" id="134">
+                                <connections>
+                                    <action selector="hide:" target="-1" id="367"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Hide Others" keyEquivalent="h" id="145">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="hideOtherApplications:" target="-1" id="368"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show All" id="150">
+                                <connections>
+                                    <action selector="unhideAllApplications:" target="-1" id="370"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="149">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Quit Origami Studio" keyEquivalent="q" id="136">
+                                <connections>
+                                    <action selector="terminate:" target="-3" id="448"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="File" id="83">
+                    <menu key="submenu" title="File" id="81">
+                        <items>
+                            <menuItem title="New" keyEquivalent="n" id="82">
+                                <connections>
+                                    <action selector="newDocument:" target="-1" id="371"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Open…" keyEquivalent="o" id="72">
+                                <connections>
+                                    <action selector="openDocument:" target="-1" id="372"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Open Recent" id="124">
+                                <menu key="submenu" title="Open Recent" systemMenu="recentDocuments" id="125">
+                                    <items>
+                                        <menuItem title="Clear Menu" id="126">
+                                            <connections>
+                                                <action selector="clearRecentDocuments:" target="-1" id="127"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="Ysl-UU-fh9">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Close" keyEquivalent="w" id="73">
+                                <connections>
+                                    <action selector="performClose:" target="-1" id="193"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Save…" keyEquivalent="s" id="75">
+                                <connections>
+                                    <action selector="saveDocument:" target="-1" id="362"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Revert to Saved" id="112">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="revertDocumentToSaved:" target="-1" id="364"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Document Info…" id="PNL-BD-LZH">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showDocumentInfo:" target="-1" id="aa3-rX-sXo"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Edit" id="217">
+                    <menu key="submenu" title="Edit" id="205">
+                        <items>
+                            <menuItem title="Undo" keyEquivalent="z" id="207">
+                                <connections>
+                                    <action selector="undo:" target="-1" id="223"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Redo" keyEquivalent="Z" id="215">
+                                <modifierMask key="keyEquivalentModifierMask" shift="YES" command="YES"/>
+                                <connections>
+                                    <action selector="redo:" target="-1" id="231"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="206">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Cut" keyEquivalent="x" id="199">
+                                <connections>
+                                    <action selector="cut:" target="-1" id="228"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Copy" id="OHm-ZI-flj">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Copy" id="84j-hI-PYu" userLabel="Copy Menu">
+                                    <items>
+                                        <menuItem title="Copy" keyEquivalent="c" id="197">
+                                            <connections>
+                                                <action selector="copy:" target="-1" id="224"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Copy Style" keyEquivalent="c" id="dlD-9J-W7x">
+                                            <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                            <connections>
+                                                <action selector="copyStyle:" target="-1" id="hgy-T3-nSA"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Copy as JSON" keyEquivalent="c" id="jKp-4Q-mR7">
+                                            <modifierMask key="keyEquivalentModifierMask" shift="YES" command="YES"/>
+                                            <connections>
+                                                <action selector="copyAsJSON:" target="-1" id="rWv-8N-xL3"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Paste" id="0VL-Di-Wgi">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Paste" id="8Dp-x7-Mhd" userLabel="Paste Menu">
+                                    <items>
+                                        <menuItem title="Paste" keyEquivalent="v" id="203">
+                                            <connections>
+                                                <action selector="paste:" target="-1" id="226"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Paste Over Selection" keyEquivalent="V" id="Q4C-un-kND">
+                                            <connections>
+                                                <action selector="pasteOverSelection:" target="-1" id="aiw-OM-OcC"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Paste Style" keyEquivalent="v" id="blO-RO-new">
+                                            <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                            <connections>
+                                                <action selector="pasteStyle:" target="-1" id="ahW-Z6-Qbr"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Paste in Graph" keyEquivalent="V" id="Gfa-6e-eDc">
+                                            <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                            <connections>
+                                                <action selector="pasteAlternate:" target="-1" id="mN1-yp-wtX"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Delete" id="202">
+                                <connections>
+                                    <action selector="delete:" target="-1" id="235"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select All" keyEquivalent="a" id="198">
+                                <connections>
+                                    <action selector="selectAll:" target="-1" id="232"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Duplicate" keyEquivalent="d" id="xy4-H8-NLU">
+                                <connections>
+                                    <action selector="duplicate:" target="-1" id="b5V-gH-H6k"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="VVI-jy-4XG"/>
+                            <menuItem title="Find" id="XuW-gr-CIj">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Find" id="v4Y-k0-xEh">
+                                    <items>
+                                        <menuItem title="Find Patches in Editor..." keyEquivalent="f" id="dmk-oe-Br7">
+                                            <connections>
+                                                <action selector="findPatches:" target="-1" id="gi2-Aj-cXc"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Replace With" id="K42-zR-x5v">
+                                <menu key="submenu" title="Replace With" id="OAK-GJ-8Qm"/>
+                                <connections>
+                                    <action selector="replaceWithSubmenu:" target="-1" id="IAr-7S-HsW"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Patch" id="o7S-dn-I7e">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Patch" id="U7b-1U-zCB">
+                        <items>
+                            <menuItem title="Insert Patch…" tag="13" id="Ue7-tT-xeZ">
+                                <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                                <modifierMask key="keyEquivalentModifierMask" option="YES"/>
+                                <connections>
+                                    <action selector="insertNewPatch:" target="-1" id="v1L-Rf-pce"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Insert Patch…" tag="14" hidden="YES" alternate="YES" allowsKeyEquivalentWhenHidden="YES" id="xDq-9p-XRz">
+                                <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                                <modifierMask key="keyEquivalentModifierMask" shift="YES" option="YES"/>
+                                <connections>
+                                    <action selector="insertNewPatch:" target="-1" id="5y3-MC-UTX"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Replace With…" tag="15" keyEquivalent="r" id="ysF-6W-wWD">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" option="YES"/>
+                                <connections>
+                                    <action selector="replaceWithPatch:" target="-1" id="bfr-kz-BOs"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Replace With…" tag="16" hidden="YES" alternate="YES" keyEquivalent="R" allowsKeyEquivalentWhenHidden="YES" id="dqK-gN-WXI">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" option="YES"/>
+                                <connections>
+                                    <action selector="replaceWithPatch:" target="-1" id="OBx-0z-u45"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="EMq-hc-RSs"/>
+                            <menuItem title="Align" id="PF6-Ah-CcW">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Align" id="1Us-j3-GhG">
+                                    <items>
+                                        <menuItem title="Left" state="on" keyEquivalent="[" id="CpJ-pT-akT">
+                                            <connections>
+                                                <action selector="alignPatchesLeft:" target="-1" id="qkj-1b-inO"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Right" keyEquivalent="]" id="byY-DN-bXt">
+                                            <connections>
+                                                <action selector="alignPatchesRight:" target="-1" id="7Zw-vk-YqD"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Top" keyEquivalent="[" id="FJh-4l-GWb">
+                                            <modifierMask key="keyEquivalentModifierMask" shift="YES" command="YES"/>
+                                            <connections>
+                                                <action selector="alignPatchesTop:" target="-1" id="bes-ci-2zJ"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Bottom" keyEquivalent="]" id="9LT-qb-Zfc">
+                                            <modifierMask key="keyEquivalentModifierMask" shift="YES" command="YES"/>
+                                            <connections>
+                                                <action selector="alignPatchesBottom:" target="-1" id="SuH-3Z-dAg"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Comment Around Patches" keyEquivalent="c" allowsKeyEquivalentWhenHidden="YES" id="pkL-O0-Qv9">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" option="YES"/>
+                                <connections>
+                                    <action selector="commentPatches:" target="-1" id="bj3-qw-Jjm"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Layer" id="ude-Cx-V3U">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Layer" id="SYI-u0-rLv">
+                        <items>
+                            <menuItem title="Insert Layer…" tag="1" id="uGb-u1-vK7">
+                                <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                                <connections>
+                                    <action selector="showLayerPicker:" target="-1" id="lqQ-ej-BCG"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Insert Layer…" tag="2" hidden="YES" alternate="YES" allowsKeyEquivalentWhenHidden="YES" id="uWp-fa-uL1">
+                                <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                                <modifierMask key="keyEquivalentModifierMask" shift="YES" command="YES"/>
+                                <connections>
+                                    <action selector="showLayerPicker:" target="-1" id="uhi-c8-EYr"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Replace Layer…" tag="7" keyEquivalent="r" id="MkZ-ce-8E5">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="showLayerPicker:" target="-1" id="6UR-Mo-U3V"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Replace Layer…" tag="8" hidden="YES" alternate="YES" keyEquivalent="R" allowsKeyEquivalentWhenHidden="YES" id="nOo-8q-3w8">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="showLayerPicker:" target="-1" id="ap3-Wv-1UT"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="e55-Fc-h0g"/>
+                            <menuItem title="Group" id="q6K-Q4-ulm">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Group" id="Zr5-DV-b3u">
+                                    <items>
+                                        <menuItem title="Fit to Selection" keyEquivalent="g" identifier="DEFitToSelection" id="iyJ-Ei-0U4">
+                                            <connections>
+                                                <action selector="createLayerGroupFitSelection:" target="-1" id="MCN-7x-c7N"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Fit to Parent" id="olL-dR-Ig5">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="createLayerGroupFitContainer:" target="-1" id="kfe-tt-2yO"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Ungroup" keyEquivalent="G" id="VXZ-DL-HRo">
+                                <connections>
+                                    <action selector="ungroupLayers:" target="-1" id="jYa-st-OnS"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="sCC-v2-tIK"/>
+                            <menuItem title="Use as Mask" keyEquivalent="m" id="gg6-1W-WWC">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="createLayerMask:" target="-1" id="ZHY-TY-CCF"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Add to Mask" keyEquivalent="M" id="iqG-ym-4r8">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="addToLayerMask:" target="-1" id="LTH-TC-GGS"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="p8C-at-ttd"/>
+                            <menuItem title="Toggle Setup Mode" id="P5G-aa-7bf">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="toggleHitAreaSetupMode:" target="-1" id="9oI-DT-Q3b"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Collapse Layers" keyEquivalent="l" id="nCV-W6-AZZ">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES"/>
+                                <connections>
+                                    <action selector="collapseLayers:" target="-1" id="SNb-Xp-p2l"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Hide Layers" keyEquivalent="H" id="YAZ-Je-bdw">
+                                <connections>
+                                    <action selector="toggleLayerEnabled:" target="-1" id="SNb-Xp-p0l"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="iyF-5J-pil"/>
+                            <menuItem title="Bring To Front" keyEquivalent="" id="y15-Sp-qIs">
+                                <modifierMask key="keyEquivalentModifierMask" shift="YES" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="bringToFront:" target="-1" id="qf4-v0-IdS"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Bring Forward" keyEquivalent="" id="FEE-NY-vzr">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="bringForward:" target="-1" id="qYr-wh-nXy"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Send Backward" keyEquivalent="" id="HqW-nH-lTO">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="sendBackward:" target="-1" id="oaS-Ib-MQo"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Send To Back" keyEquivalent="" id="RNT-Jy-Hqt">
+                                <modifierMask key="keyEquivalentModifierMask" shift="YES" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="sendToBack:" target="-1" id="Sd5-Hx-RZl"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="v8H-wj-HvQ"/>
+                            <menuItem title="Text Format" id="LmL-bc-8i1">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Text Format" id="ozZ-zq-CD2">
+                                    <items>
+                                        <menuItem title="Bold" keyEquivalent="b" id="470-Ff-hol">
+                                            <connections>
+                                                <action selector="boldText:" target="-1" id="iiU-90-eQy"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Italic" keyEquivalent="i" id="IWd-EB-Idd">
+                                            <connections>
+                                                <action selector="italicsText:" target="-1" id="QqV-9p-93G"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Underline" keyEquivalent="u" id="ebu-UV-BUJ">
+                                            <connections>
+                                                <action selector="underlineText:" target="-1" id="gry-Fv-gQY"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Component" id="7PZ-ce-Wk1">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Component" id="H1T-Wa-eqa">
+                        <items>
+                            <menuItem title="Group Into Component..." keyEquivalent="g" id="OyK-3E-5bo">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="createComponent:" target="-1" id="Xhw-Qr-YKK"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Ungroup Component" id="wEH-bJ-RuP">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="detachComponent:" target="-1" id="LRa-8n-sRQ"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Unlink Component" id="Rew-Ic-Ukx">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="unlinkPatch:" target="-1" id="bXm-jg-EC2"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Relink Component" id="bCP-L3-jb9">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="relinkPatch:" target="-1" id="19J-G0-AbH"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="2oj-Cz-tIN"/>
+                            <menuItem title="Go to Main Component" id="o3N-4n-znB">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="menuEditMainComponent:" target="-1" id="4Hz-Lk-zfI"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Enter Component" keyEquivalent="" id="Nhu-WG-tyt">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" option="YES"/>
+                                <connections>
+                                    <action selector="menuEnterComponent:" target="-1" id="JFV-dS-P2Q"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Exit Component" keyEquivalent="" id="ANj-Kb-JoW">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" option="YES"/>
+                                <connections>
+                                    <action selector="menuExitComponent:" target="-1" id="v6O-hz-MhD"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="zmJ-33-o5t"/>
+                            <menuItem title="Add to User Library…" keyEquivalent="l" id="ehE-p3-y3t">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="addSelectedComponentToLibrary:" target="-1" id="3C3-9h-Zv3"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Add to Other Library…" keyEquivalent="L" id="SfN-yV-EL3">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="addToOtherLibrary:" target="-1" id="J9W-ou-v6o"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show User Library" id="93M-0e-QTk">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showPatchLibraryFolder:" target="-1" id="VoV-i7-cs2"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="dye-W4-aMB"/>
+                            <menuItem title="Publish Port" keyEquivalent="p" id="A9P-yK-aXr">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES"/>
+                                <connections>
+                                    <action selector="publishPortSelection:" target="-1" id="OGB-5J-Fk7"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="kg1-Hu-gor"/>
+                            <menuItem title="Component Info" keyEquivalent="I" id="qz7-HX-xdb">
+                                <connections>
+                                    <action selector="showPatchInfo:" target="-1" id="bWE-j5-bVm"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" title="Component Update Divider" id="oF6-D9-udv"/>
+                            <menuItem title="Component Update Available" enabled="NO" id="K93-9X-xjd">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                            </menuItem>
+                            <menuItem title="Review Component Updates" id="zKK-hA-Vll">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="enterUpgradeFlow:" target="dwB-rY-Wha" id="3g2-5J-3vw"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="qtJ-lk-1Tk"/>
+                            <menuItem title="Component Store" tag="3" id="Xm4-x8-50F">
+                                <connections>
+                                    <action selector="showGettingStartedSectionItem:" target="dwB-rY-Wha" id="hhc-qz-YjF"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" title="Component Update Divider" id="vKN-ig-doh"/>
+                            <menuItem title="Check for Component Updates" id="37c-lb-neU">
+                                <connections>
+                                    <action selector="checkForComponentUpdates:" target="-1" id="q06-9H-8PD"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" title="Component Update Divider" id="THE-bQ-1gk"/>
+                            <menuItem title="Publish Components" id="L5f-hJ-NV0">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="enterComponentPublishingFlow:" target="-1" id="0Ki-uM-zjq"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="View" id="295">
+                    <menu key="submenu" title="View" id="296">
+                        <items>
+                            <menuItem title="Zoom In" keyEquivalent="+" id="B2R-UE-lUJ">
+                                <connections>
+                                    <action selector="zoomIn:" target="-1" id="6MC-Vh-snb"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Zoom Out" keyEquivalent="-" id="vp2-mR-L3k">
+                                <connections>
+                                    <action selector="zoomOut:" target="-1" id="efL-Gh-AgF"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="100%" keyEquivalent="0" id="hzC-5f-TGh">
+                                <connections>
+                                    <action selector="zoom100:" target="-1" id="eaP-pU-TWU"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Center Selection" keyEquivalent="9" id="HUf-DE-g9A">
+                                <connections>
+                                    <action selector="centerSelection:" target="-1" id="KHh-gx-iMQ"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="v6k-lQ-jSZ"/>
+                            <menuItem title="Show Canvas View" keyEquivalent="1" id="yXk-lt-unC">
+                                <connections>
+                                    <action selector="showCanvas:" target="-1" id="CDe-ek-Wk5"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show Patch Editor View" keyEquivalent="2" id="FTv-r4-Y3i">
+                                <connections>
+                                    <action selector="showPatchEditor:" target="-1" id="Cu4-ta-CBf"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show Split View" keyEquivalent="3" id="82D-kA-U7E">
+                                <connections>
+                                    <action selector="showPatchEditorAndCanvas:" target="-1" id="nyC-Jr-BwB"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show Console" keyEquivalent="7" id="rIW-lU-449">
+                                <connections>
+                                    <action selector="toggleShowJavascriptConsole:" target="-1" id="wlR-gO-SWn"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Toggle Viewer" keyEquivalent="4" id="vsZ-Z3-8bQ">
+                                <connections>
+                                    <action selector="showViewerWindow:" target="-1" id="gB5-6e-wmH"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="yc5-jd-9jd"/>
+                            <menuItem title="Hide Layers" keyEquivalent="5" id="7QY-eI-bWL">
+                                <connections>
+                                    <action selector="toggleLayerHierarchyCollapsed:" target="-1" id="PeE-uq-Nco"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Hide Inspector" keyEquivalent="6" id="J5l-Iq-rRZ">
+                                <connections>
+                                    <action selector="toggleInspector:" target="-1" id="jZa-UP-iRk"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Hide Interface" keyEquivalent="." id="VYY-Ji-8UZ">
+                                <connections>
+                                    <action selector="toggleInterface:" target="-1" id="mUg-Vx-6nI"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="OMX-g2-QWh"/>
+                            <menuItem title="Toggle Frame" keyEquivalent="d" id="1m5-rj-qjQ">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES"/>
+                                <connections>
+                                    <action selector="viewerToggleDeviceFrame:" target="-1" id="jNR-2U-LyX"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Toggle Hand" keyEquivalent="h" id="l2M-ky-Jyh">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES"/>
+                                <connections>
+                                    <action selector="viewerToggleDeviceHand:" target="-1" id="4WS-C4-Tc8"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Flip Hand" id="CSK-bK-wFO">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="viewerFlipDeviceHand:" target="-1" id="3b4-b1-LUW"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Enable Interface Orientation" id="1B4-3L-9xS">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="viewerEnableInterfaceOrientation:" target="-1" id="X2d-z1-Ith"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Rotate Left" tag="-10" keyEquivalent="" id="RSy-cL-WBm">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="viewerRotateDeviceLeft:" target="-1" id="MV8-q3-qNe"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Rotate Right" tag="-11" keyEquivalent="" id="59w-7z-Olh">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="viewerRotateDeviceRight:" target="-1" id="O5f-gu-PxH"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Touch Point Visibility" id="12N-DB-vhc">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Touch Point Visibility" id="Ntn-PG-3UX">
+                                    <items>
+                                        <menuItem title="Visible" id="1yF-Mv-SHS">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="changeTouchPointVisibility:" target="-1" id="kKm-Sh-f1a"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Auto-Hides" tag="1" id="FGX-xH-Muw">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="changeTouchPointVisibility:" target="-1" id="3do-qr-h6l"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Hidden" tag="2" id="WxV-Rh-4le">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="changeTouchPointVisibility:" target="-1" id="U47-5M-p0Y"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Scale Touch Point With Force" id="rPs-vD-iwa">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="toggleViewerScaleTouchHintWithForce:" target="-1" id="7zI-fV-UAM"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Toggle Slow Animations" keyEquivalent="t" allowsKeyEquivalentWhenHidden="YES" id="koV-ff-H69">
+                                <connections>
+                                    <action selector="viewerToggleSlowAnimations:" target="-1" id="3kM-l5-2CE"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="e97-3X-s5h"/>
+                            <menuItem title="Expand Viewer" keyEquivalent="f" id="qUV-bV-mmq">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="toggleExpandedViewer:" target="-1" id="Dv6-dH-ALh"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Full Screen Viewer" keyEquivalent="F" id="Yyi-9w-FZi">
+                                <connections>
+                                    <action selector="viewerFullscreenViewer:" target="-1" id="edl-2O-3M6"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="1:1 Viewer" keyEquivalent="0" id="vZp-Nd-FKS">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="viewerToggleOneToOneViewer:" target="-1" id="MgV-RF-Z8B"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="NUY-0L-eHr"/>
+                            <menuItem title="Restart Prototype" keyEquivalent="r" id="jsZ-Yk-76J">
+                                <connections>
+                                    <action selector="viewerRestart:" target="-1" id="hth-CF-bmC"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Record…" keyEquivalent="r" id="5bx-cQ-J9E">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="viewerBeginRecordScreen:" target="-1" id="Rya-GR-72r"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Take Screenshot" id="HLV-Kv-lM2">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="viewerTakeSnapshot:" target="-1" id="x5O-g2-21f"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Take Screenshot…" alternate="YES" id="Yvz-G3-cY0">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES"/>
+                                <connections>
+                                    <action selector="viewerTakeSnapshot:" target="-1" id="MOn-tL-bv6"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="q0C-1x-rRL"/>
+                            <menuItem title="Toolbar View Style" id="1jU-aL-Ytu">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Toolbar View Style" id="dbu-4y-Hhv">
+                                    <items>
+                                        <menuItem title="Icon and Text" tag="1" id="IXA-RT-RC9">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="changeToolbarIconStyle:" target="-1" id="1td-RG-RbI"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Icon Only" tag="2" id="4aL-LX-sEX">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="changeToolbarIconStyle:" target="-1" id="bDj-mh-zby"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="FJh-Oj-0Pf"/>
+                            <menuItem title="Enter Full Screen" keyEquivalent="f" id="8lo-sZ-uZP">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="toggleFullScreen:" target="-1" id="4eU-dh-T5O"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Window" id="19">
+                    <menu key="submenu" title="Window" systemMenu="window" id="24">
+                        <items>
+                            <menuItem title="Minimize" keyEquivalent="m" id="23">
+                                <connections>
+                                    <action selector="performMiniaturize:" target="-1" id="37"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Zoom" id="239">
+                                <connections>
+                                    <action selector="performZoom:" target="-1" id="240"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="brb-k0-z0C"/>
+                            <menuItem title="Asset Manager" enabled="NO" keyEquivalent="M" id="fYf-Tm-8PM">
+                                <connections>
+                                    <action selector="showAssetManager:" target="-1" id="DKB-6j-lrh"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="8ad-ov-GBl"/>
+                            <menuItem title="Interaction Patterns" keyEquivalent="0" id="rQj-Ze-02X">
+                                <modifierMask key="keyEquivalentModifierMask" shift="YES" command="YES"/>
+                                <connections>
+                                    <action selector="showWelcomeWindow:" target="dwB-rY-Wha" id="gTB-8i-EZS"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Examples" tag="1" id="jBe-td-8ah">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showGettingStartedSectionItem:" target="dwB-rY-Wha" id="esA-dg-yeg"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Tutorials" tag="2" id="0UB-8A-am8">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showGettingStartedSectionItem:" target="dwB-rY-Wha" id="24s-es-6Ap"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Component Store" tag="3" id="G41-gC-6PR">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showGettingStartedSectionItem:" target="dwB-rY-Wha" id="zSb-c8-Fqf"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="92">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Bring All to Front" id="5">
+                                <connections>
+                                    <action selector="arrangeInFront:" target="-1" id="39"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Debug" tag="-1" id="KqI-ma-Eyj">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Debug" id="bM5-vr-sej">
+                        <items>
+                            <menuItem title="First Responder: " id="fey-tS-1XW">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="debugFirstResponder:" target="-1" id="gd5-rt-bPp"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="OV8-bi-VSQ"/>
+                            <menuItem title="Generated from:" id="HLi-ss-6MH">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="debugPatchGeneratedFrom:" target="-1" id="rYn-sX-h9h"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="V9v-iW-t5T"/>
+                            <menuItem title="Copy Selected Patch Identifier" id="Jb6-PA-RGz">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="debugCopyPatchIdentifier:" target="-1" id="d3Y-ft-28J"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Copy Selected Patch Prototype" id="vi8-Ne-wKH">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="debugCopyPatchPrototype:" target="-1" id="vHv-us-wEy"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" tag="1" id="9PH-Ta-AJL"/>
+                            <menuItem title="Show Hidden Patches and Ports" id="KF6-w0-EKs">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="toggleDebugShowHiddenPatchesAndPorts:" target="-1" id="IGg-kj-FVb"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show Patch and Port Identifiers" id="zHP-ga-cJF">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="toggleDebugShowPatchAndPortIdentifiers:" target="-1" id="cE2-62-FNl"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="QUN-JL-Jmd"/>
+                            <menuItem title="Auto Arrange Patches" keyEquivalent="a" id="SG6-bK-WIq">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="cleanUpPatchGraph:" target="-1" id="aTE-oZ-3Bv"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="G4B-rS-TgM"/>
+                            <menuItem title="Device Discovery Services" id="ahy-Bq-M1m">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Device Discovery Services" id="GPw-Wg-W6D"/>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="5Nm-d7-WCW"/>
+                            <menuItem title="Log Level" identifier="change_log_level" id="6MJ-JT-wD3">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Log Level" id="5wB-ew-IB8">
+                                    <items>
+                                        <menuItem title="Off" identifier="log_level_off" id="JAm-xz-I0r">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="debugChangeLogLevel:" target="dwB-rY-Wha" id="Fjq-NP-dM7"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Error" identifier="log_level_error" id="skW-4a-HwO">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="debugChangeLogLevel:" target="dwB-rY-Wha" id="e5I-ME-81D"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Warning" identifier="log_level_warning" id="hjO-QC-RP5">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="debugChangeLogLevel:" target="dwB-rY-Wha" id="uN6-Bh-H1P"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Info" identifier="log_level_info" id="21T-3y-V0z">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="debugChangeLogLevel:" target="dwB-rY-Wha" id="FaL-us-xeG"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Debug" identifier="log_level_debug" id="GRM-sN-Y13">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="debugChangeLogLevel:" target="dwB-rY-Wha" id="DZg-Am-Xcp"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Verbose" identifier="log_level_verbose" id="OyA-SS-PIW">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="debugChangeLogLevel:" target="dwB-rY-Wha" id="umZ-iI-vPf"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                                <connections>
+                                    <action selector="debugChangeLogLevel:" target="dwB-rY-Wha" id="VeS-4a-Pej"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Crash Now" id="1T5-eS-e8m" userLabel="Crash Now">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Crash Now" id="MUp-oU-MbI">
+                                    <items>
+                                        <menuItem title="Uncaught Exception" id="k71-Ht-dfK">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="crashUncaughException:" target="-1" id="2LK-V4-wxX"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Deferencing Null" id="FzZ-PV-nFS">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="crashWithDeferencingNull:" target="-1" id="8Kf-Re-g5L"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="In Main" id="TXj-Zb-e5a" userLabel="In Main">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="crashInMainQueue:" target="-1" id="uTL-7z-SA7"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="In Background" id="Lgo-0u-uON" userLabel="In Background">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="crashInBackgroundQueue:" target="-1" id="OZC-su-WH2"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="ReportMustFix Now" id="c2V-bM-8Hh">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="reportMustFix:" target="-1" id="3g3-L5-hyu"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Optimize (Rasterize Layers)" id="cTK-kg-DD0">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="rasterizeLayersInComposition:" target="-1" id="eRb-X2-Q07"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Process Semaphore…" id="eh1-UJ-UlR">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="debugProcessSemaphore:" target="-1" id="96V-iV-8Nn"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Copy Semaphore to Pasteboard" keyEquivalent="C" id="udP-yC-Apd">
+                                <connections>
+                                    <action selector="debugCopySemaphoreToPasteboard:" target="-1" id="ebW-0q-XoH"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="4BP-ev-JBX"/>
+                            <menuItem title="Restore Invalid Layer Hierarchy" id="jPN-A7-mdb">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="debugRestoreInvalidLayerHierarchy:" target="-1" id="RRk-yN-RdY"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Set Current Values as Defaults" id="eSL-Ua-wCY">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="copyCurrentValuesAsDefaults:" target="-1" id="0gf-8c-qwa"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Upgrade Here" id="JbQ-eh-g7F">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="forceUpgradeOfCurrentContainer:" target="-1" id="d7w-zn-jyJ"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="jJd-R1-cUM"/>
+                            <menuItem title="Load Patch Library if Needed" id="P9v-0q-VO3">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="forceLoadPatchesIfNeeded:" target="-1" id="Tg6-Eg-mq0"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="Xlh-tO-efN"/>
+                            <menuItem title="Show Debug Console" keyEquivalent="`" id="Xhx-Bd-8FP">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="showDebugConsole:" target="dwB-rY-Wha" id="N8K-Gj-LiQ"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                        <connections>
+                            <outlet property="delegate" destination="dwB-rY-Wha" id="TXN-bA-ey2"/>
+                        </connections>
+                    </menu>
+                </menuItem>
+                <menuItem title="Help" id="491">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Help" systemMenu="help" id="492">
+                        <items>
+                            <menuItem title="Origami Studio Help" keyEquivalent="/" id="493">
+                                <connections>
+                                    <action selector="showHelp:" target="dwB-rY-Wha" id="mXo-36-P41"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+            </items>
+            <point key="canvasLocation" x="140" y="154"/>
+        </menu>
+        <customObject id="dwB-rY-Wha" customClass="DEAppDelegate">
+            <connections>
+                <outlet property="_debugMenu" destination="bM5-vr-sej" id="8mg-Lu-oNg"/>
+                <outlet property="_deviceServicesMenu" destination="GPw-Wg-W6D" id="riX-Yh-js9"/>
+                <outlet property="_groupMenu" destination="Zr5-DV-b3u" id="74M-AA-8Tg"/>
+            </connections>
+        </customObject>
+        <customObject id="419" customClass="NSFontManager"/>
+        <customObject id="1lB-F2-JDZ" customClass="DEUpdateMenuValidator"/>
+    </objects>
+</document>

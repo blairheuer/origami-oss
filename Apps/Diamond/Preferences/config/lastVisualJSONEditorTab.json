@@ -1,0 +1,7 @@
+{
+  "name": "Last Visual JSON Editor Tab",
+  "description": "Remembers the last selected tab (Table or Text) in the Visual JSON Editor.",
+  "kind": "state",
+  "type": "NSUInteger",
+  "default": "0"
+}

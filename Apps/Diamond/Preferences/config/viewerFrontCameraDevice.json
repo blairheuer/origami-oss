@@ -1,0 +1,6 @@
+{
+  "kind": "setting",
+  "type": "NSString *",
+  "should_log": false,
+  "default": "nil"
+}

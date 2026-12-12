@@ -1,0 +1,6 @@
+{
+  "name": "Suppress add to user library modal",
+  "kind": "state",
+  "type": "BOOL",
+  "default": "NO"
+}

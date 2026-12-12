@@ -1,0 +1,166 @@
+<!-- Copyright (c) Meta Platforms, Inc. and affiliates. Licensed under the Apache License, Version 2.0. -->
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <style type="text/css">
+        %@
+    </style>
+</head>
+
+<body>
+    <div class="view %@">
+        <header class="header">
+            <p class="component-section">%@</p>
+            <h1 class="primary-heading">%@</h1>
+        </header>
+        <main class="main">
+            <section class="description" %@>
+                %@
+            </section>
+            <section id="layer-examples" class="layer-examples %@ %@" %@>
+              <article class="layer-example">
+                <img class="layer-example-image" src="%@" alt="">
+                  </article>
+            </section>
+            <section id="examples" class="examples" %@>
+                <button id="examples-scroll-button-left" class="examples-scroll-button left" disabled
+                    hidden>
+                    <div class="examples-scroll-button-container">
+                        <svg width="10" height="30" viewBox="0 0 10 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <title>Scroll left</title>
+                            <path class="caret" d="M9 0.999993L1 15L9 29" stroke="#008EF4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </button>
+                <h2 class="examples-heading">Examples</h2>
+                <div class="examples-carousel">
+                    <div id="examples-carousel" class="examples-carousel-strip">
+                        %@
+                    </div>
+                </div>
+                <button id="examples-scroll-button-right" class="examples-scroll-button right" hidden>
+                    <div class="examples-scroll-button-container">
+                        <svg width="10" height="30" viewBox="0 0 10 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <title>Scroll right</title>
+                            <path class="caret" d="M0.999998 29L9 15L1 1" stroke="#008EF4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </button>
+            </section>
+            <section class="long-form-description" %@>
+              %@
+            </section>
+            <section class="ports" %@>
+                <article class="port" %@>
+                    <h2 class="port-heading">%@ Inputs</h2>
+                    <dl class="port-list">
+                        %@
+                    </dl>
+                </article>
+                <article class="port" %@>
+                    <h2 class="port-heading">%@ Outputs</h2>
+                    <dl class="port-list">
+                        %@
+                    </dl>
+                </article>
+            </section>
+            <section class="related-all" %@>
+              <article class="related" %@>
+                <h2 class="related-heading">Related %@</h2>
+                <ol class="related-list">
+                  %@
+                </ol>
+              </article>
+              <article class="related" %@>
+                <h2 class="related-heading">Related %@</h2>
+                <ol class="related-list">
+                  %@
+                </ol>
+              </article>
+            </section>
+        </main>
+    </div>
+    <script type="application/javascript">
+        /**
+         * Copyright (c) Meta Platforms, Inc. and affiliates. Licensed under the Apache License, Version 2.0.
+         */
+        (function (document) {
+            const patchCarousel = document.getElementById('examples-carousel');
+            const patchLeft = document.getElementById('examples-scroll-button-left');
+            const patchRight = document.getElementById('examples-scroll-button-right');
+            const patchVideos = document.querySelectorAll('.example-video');
+
+            // not responsive, assumes fixed size webview per pageload
+            // also tailored specifically to this kind of layout where we have width and margin-right defining the true width
+            let carouselItemWidth = 0;
+            if (patchCarousel.children.length > 0) {
+                const carouselItemStyle = getComputedStyle(patchCarousel.children[0]);
+                carouselItemWidth = parseInt(carouselItemStyle.width, 10) + parseInt(carouselItemStyle.marginRight, 10);
+            }
+
+            setOffset(0);
+
+            if (patchCarousel.children.length > 2) {
+                patchLeft.hidden = false;
+                patchRight.hidden = false;
+            }
+
+            patchLeft.addEventListener('click', () => {
+                pulseActive(patchLeft);
+                adjustCarouselOffset(getOffset() - 1);
+            });
+
+            patchRight.addEventListener('click', () => {
+                pulseActive(patchRight);
+                adjustCarouselOffset(getOffset() + 1);
+            });
+            
+            patchVideos.forEach(patchVideo => {
+                patchVideo.addEventListener('mouseenter', () => {
+                    patchVideo.play()
+                });
+                patchVideo.addEventListener('mouseleave', () => {
+                    patchVideo.pause();
+                    patchVideo.currentTime = 0;
+                });
+            });
+
+            function getOffset() {
+                return parseInt(patchCarousel.getAttribute('data-offset'), 10);
+            }
+
+            function setOffset(offset) {
+                patchCarousel.setAttribute('data-offset', offset);
+            }
+            
+            function pulseActive(el) {
+                if (el.disabled) {
+                    return;
+                }
+                el.classList.add('active');
+                setTimeout(() => {
+                    el.classList.remove('active');
+                }, 75);
+            }
+
+            function adjustCarouselOffset(offset) {
+                patchCarousel.style.transform = `translateX(${offset * -carouselItemWidth}px)`;
+                setOffset(offset);
+                if (offset == 0) {
+                    patchLeft.disabled = true;
+                    patchRight.disabled = false;
+                } else if (offset + 2 == patchCarousel.children.length) {
+                    patchLeft.disabled = false;
+                    patchRight.disabled = true;
+                } else {
+                    patchLeft.disabled = false;
+                    patchRight.disabled = false;
+                }
+            }
+        })(document);
+    </script>
+</body>
+
+</html>

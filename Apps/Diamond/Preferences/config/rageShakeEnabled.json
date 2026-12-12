@@ -1,0 +1,9 @@
+{
+  "name": "Rage Shake Enabled",
+  "description": "Whether shaking the device exits prototypes.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES",
+  "viewer_enabled": true,
+  "studio_enabled": false
+}

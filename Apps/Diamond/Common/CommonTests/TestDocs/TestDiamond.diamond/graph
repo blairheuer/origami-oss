@@ -1,0 +1,282 @@
+_compatibilityVersion: 111
+_version: 112
+layer_hierarchy:
+  patch_id: 0
+  sublayers:
+    - patch_id: 16882725003379161192
+    - patch_id: 15883073530337809430
+resources:
+  - format: png
+    id: 16954222544177937807
+    name: Paste.tiff
+    scale: 2
+    size:
+      - 31
+      - 31
+    type: image
+root:
+  patch:
+    builtin: 0
+    id: 13061344312833198133
+    layer_hierarchy:
+      patch_id: 0
+      sublayers:
+        - patch_id: 16882725003379161192
+        - patch_id: 15883073530337809430
+    name: root
+    subpatches:
+      - patch:
+          builtin: 7004
+          id: 16882725003379161192
+          inports:
+            - port:
+                defaultValue:
+                  type: boolean
+                  value: true
+                id: 381155583760060644
+                name: Enable
+                tag: 1
+                typeInfo:
+                  type: boolean
+            - port:
+                defaultValue:
+                  type: float
+                  value: 1
+                id: 12559092793571540419
+                name: Opacity
+                tag: 7
+                typeInfo:
+                  max:
+                    type: float
+                    value: 1
+                  min:
+                    type: float
+                    value: 0
+                  subtype: 6
+                  type: float
+            - port:
+                defaultValue:
+                  type: vec4
+                  value:
+                    - 0.5
+                    - 0.5
+                    - 0.5
+                    - 1
+                id: 15296075357500612417
+                name: Color
+                tag: 6
+                typeInfo:
+                  type: vec4
+                value:
+                  type: vec4
+                  value:
+                    - 0
+                    - 1
+                    - 0.9916666666666667
+                    - 1
+          name: Color Fill
+          prototype: builtin.layer.fill
+      - patch:
+          builtin: 7000
+          id: 15883073530337809430
+          inports:
+            - port:
+                defaultValue:
+                  type: boolean
+                  value: true
+                id: 15824312087422613923
+                name: Enable
+                tag: 1
+                typeInfo:
+                  type: boolean
+            - port:
+                defaultValue:
+                  type: vec3
+                  value:
+                    - 0
+                    - 0
+                    - 0
+                id: 2422820488146989751
+                name: Position
+                tag: 2
+                typeInfo:
+                  subtype: 1
+                  type: vec3
+                value:
+                  type: vec2
+                  value:
+                    - 0
+                    - 0
+            - port:
+                defaultValue:
+                  type: vec2
+                  value:
+                    - 0.5
+                    - 0.5
+                id: 16167365992717021728
+                name: Anchor
+                tag: 14
+                typeInfo:
+                  subtype: 5
+                  type: vec2
+            - port:
+                defaultValue:
+                  type: vec2
+                  value:
+                    - 300
+                    - 300
+                id: 12867071126698352576
+                name: Size
+                tag: 3
+                typeInfo:
+                  subtype: 2
+                  type: vec2
+                value:
+                  type: vec2
+                  value:
+                    - 15.5
+                    - 15.5
+            - port:
+                defaultValue:
+                  type: float
+                  value: 1
+                id: 5098115250102896393
+                name: Opacity
+                tag: 7
+                typeInfo:
+                  max:
+                    type: float
+                    value: 1
+                  min:
+                    type: float
+                    value: 0
+                  subtype: 6
+                  type: float
+            - port:
+                defaultValue:
+                  type: float
+                  value: 1
+                id: 8187153322701817415
+                name: Scale
+                tag: 13
+                typeInfo:
+                  subtype: 6
+                  type: float
+            - port:
+                defaultValue:
+                  type: vec3
+                  value:
+                    - 0
+                    - 0
+                    - 0
+                id: 6944520167126787211
+                name: Rotation
+                tag: 4
+                typeInfo:
+                  subtype: 3
+                  type: vec3
+            - port:
+                defaultValue:
+                  type: vec3
+                  value:
+                    - 0.5
+                    - 0.5
+                    - 0
+                id: 18250760746400909352
+                name: Pivot
+                tag: 5
+                typeInfo:
+                  subtype: 5
+                  type: vec3
+            - port:
+                defaultValue:
+                  type: image
+                  value: 0
+                id: 14078956224163999927
+                name: Image
+                tag: 9
+                typeInfo:
+                  type: image
+                value:
+                  type: image
+                  value: 16954222544177937807
+            - port:
+                defaultValue:
+                  type: int
+                  value: 2
+                editorData:
+                  enumOptions:
+                    - !!str Fill
+                    - !!str Fit
+                    - !!str Stretch
+                    - !!str Tile
+                id: 18101527647262355181
+                name: Fill Style
+                tag: 26
+                typeInfo:
+                  subtype: 2
+                  type: int
+            - port:
+                defaultValue:
+                  type: vec4
+                  value:
+                    - 0
+                    - 0
+                    - 0
+                    - 1
+                editorData:
+                  category: !!str Shadow
+                id: 16516400028689993397
+                name: Color
+                tag: 160
+                typeInfo:
+                  subtype: 4
+                  type: vec4
+            - port:
+                defaultValue:
+                  type: int
+                  value: 0
+                editorData:
+                  category: !!str Shadow
+                id: 12715612784242441903
+                name: Opacity
+                tag: 161
+                typeInfo:
+                  max:
+                    type: float
+                    value: 1
+                  min:
+                    type: float
+                    value: 0
+                  subtype: 6
+                  type: float
+            - port:
+                defaultValue:
+                  type: int
+                  value: 1
+                editorData:
+                  category: !!str Shadow
+                id: 765079398590302143
+                name: Radius
+                tag: 163
+                typeInfo:
+                  min:
+                    type: int
+                    value: 0
+                  type: float
+            - port:
+                defaultValue:
+                  type: vec2
+                  value:
+                    - 0
+                    - 0
+                editorData:
+                  category: !!str Shadow
+                id: 14617114695189915084
+                name: Offset
+                tag: 162
+                typeInfo:
+                  subtype: 1
+                  type: vec2
+          name: Test Image
+          prototype: builtin.layer.image

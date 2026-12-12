@@ -1,0 +1,9 @@
+{
+  "name": "Show Information Before Opening Prototype",
+  "description": "Whether to show informational dialog before opening prototypes.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES",
+  "viewer_enabled": true,
+  "studio_enabled": false
+}

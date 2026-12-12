@@ -1,0 +1,66 @@
+{
+  "version": 11,
+  "layers": [
+    {
+      "path" : [
+        {
+          "type" : "moveTo",
+          "point" : {
+            "x" : 0,
+            "y" : 0
+          }
+        },
+        {
+          "type" : "lineTo",
+          "point" : {
+            "x" : 1,
+            "y" : 1
+          }
+        }
+      ],
+      "frame" : {
+        "y" : 306.5,
+        "x" : 305.5,
+        "width" : 158,
+        "height" : 163
+      },
+      "border" : {
+        "gradient" : {
+          "endColor" : {
+            "r" : 0.592,
+            "b" : 0.592,
+            "g" : 0.592,
+            "a" : 1
+          },
+          "startPosition" : {
+            "x" : 0.5,
+            "y" : 0
+          },
+          "type" : "linear",
+          "startColor" : {
+            "r" : 0.2509803921568627,
+            "b" : 1,
+            "g" : 0.501960784313725,
+            "metadata" : {
+              "name" : "fig.color.ui.core.highlight"
+            },
+            "a" : 1
+          },
+          "endPosition" : {
+            "x" : 0.5,
+            "y" : 1
+          }
+        },
+        "type" : "gradient",
+        "thickness" : 1,
+        "position" : "center"
+      },
+      "metadata" : {
+
+      },
+      "type" : "shape",
+      "name" : "Line"
+    }
+  ],
+  "images": []
+}

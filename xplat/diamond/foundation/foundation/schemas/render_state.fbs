@@ -1,0 +1,62 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "PatchIndexPath.fbs";
+include "render_layer.fbs";
+include "types.fbs";
+
+native_include "<diamond/foundation/LoopDefs.h>";
+native_include "<diamond/foundation/render_state.h>";
+native_include "<diamond/foundation/types.h>";
+native_include "<diamond/foundation/RenderLayersDiff.h>";
+
+attribute "diamond_type";
+attribute "diamond_cast";
+attribute "folly_map";
+
+namespace diamond.engine;
+
+table RenderRootIdentifierLayerHierarchy {
+  first:ulong (key, diamond_cast:"ID");
+  second:RenderLayerHierarchyF;
+}
+
+table MapRenderRootIdentifierLayerHierarchy (folly_map) {
+  value:[RenderRootIdentifierLayerHierarchy];
+}
+
+table PatchIndexPathRenderLayer {
+  first:PatchIndexPathF;
+  second:RenderLayerF;
+}
+
+table MapPatchIndexPathRenderLayer (folly_map) {
+  value:[PatchIndexPathRenderLayer];
+}
+
+table RenderStateF (diamond_type:"RenderState"){
+  layers:MapPatchIndexPathRenderLayer;
+  hierarchy:RenderLayerHierarchyF;
+  subHierarchiesByRenderRootIdentifier:MapRenderRootIdentifierLayerHierarchy;
+  sparseUpdateAfterFrame:long;
+}
+
+table RenderLayersDiffF (diamond_type:"RenderLayersDiff"){
+  changedLayers:MapPatchIndexPathRenderLayer;
+  addedLayers:MapPatchIndexPathRenderLayer;
+  addedHierarchies:[RenderLayerSubHierarchyF];
+  removedTopLevelLayers:[PatchIndexPathF]; // It only contains the top level hierarchy layers.
+}
+
+root_type RenderStateF;

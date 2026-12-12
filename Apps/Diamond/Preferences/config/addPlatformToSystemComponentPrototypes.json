@@ -1,0 +1,7 @@
+{
+  "name": "Add Platform to System Component Prototypes",
+  "description": "Whether to add platform to prototypes in system components.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "YES"
+}

@@ -1,0 +1,22 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "rectangle",
+      "name": "Rotated Crop",
+      "frame": { "x": 0, "y": 0, "width": 100, "height": 100 },
+      "visible": true,
+      "opacity": 0.8,
+      "blendMode": "multiply",
+      "cornerRadius": 18,
+      "fill": { "type": "image", "image": 0, "behavior": "crop", "opacity": 0.5, "cropFrame": { "x": 50, "y": -50, "width": 100, "height": 200 }, "cropRotation": -90 },
+      "fills": [
+        { "type": "image", "image": 0, "behavior": "crop", "opacity": 0.5, "cropFrame": { "x": 50, "y": -50, "width": 100, "height": 200 }, "cropRotation": -90 }
+      ]
+    }
+  ],
+  "images": [
+    { "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "width": 1, "height": 1, "density": 1 }
+  ]
+}

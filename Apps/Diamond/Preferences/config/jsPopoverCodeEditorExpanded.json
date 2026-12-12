@@ -1,0 +1,7 @@
+{
+  "name": "JS Popover Code Editor Expanded",
+  "description": "Remembers whether the code editor disclosure in JavaScript patch popovers was last expanded or collapsed.",
+  "kind": "state",
+  "type": "BOOL",
+  "default": "NO"
+}

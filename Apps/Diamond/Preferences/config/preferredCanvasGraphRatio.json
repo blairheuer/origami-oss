@@ -1,0 +1,7 @@
+{
+  "name": "Preferred Canvas Graph Ratio",
+  "description": "Used as the default canvas graph split state for new documents",
+  "kind": "setting",
+  "type": "NSNumber *",
+  "default": "nil"
+}

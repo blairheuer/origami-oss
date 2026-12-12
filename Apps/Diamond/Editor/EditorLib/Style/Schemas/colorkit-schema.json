@@ -1,0 +1,71 @@
+{
+   "$schema": "http://json-schema.org/draft-04/schema#",
+   "definitions" : {
+      "color" : {
+         "description" : "Color",
+         "type" : "object",
+         "properties" : {
+            "name" : {
+               "type" : "string",
+               "description" : "Name of the Color"
+            },
+            "hex" : {
+               "type" : "string",
+               "description" : "Hex the Color (#RRGGBB)",
+               "pattern" : "#[0-9A-Fa-f]{6}"
+            },
+            "alpha" : {
+               "type" : "number",
+               "description" : "Alpha of the color (0-1)",
+               "pattern" : "#[0-9A-Fa-f]{6}",
+               "minimum" : 0,
+               "maximum" : 1,
+               "exclusiveMaximum" : false,
+               "exclusiveMinimum" : false
+            }
+         },
+         "required" : ["name", "hex", "alpha"]
+      },
+      "colorUsage" : {
+         "description" : "Color Usage",
+         "type" : "object",
+         "properties" : {
+            "name" : {
+               "type" : "string",
+               "description" : "Name of the Color"
+            },
+            "color" : {
+               "type" : "string"
+            }
+         },
+         "required" : ["name", "color"]
+      }
+   },
+   "title": "ColorKit JSON Schema",
+   "description": "ColorKit JSON schema",
+   "type": "object",
+   "properties": {
+   
+      "version": {
+         "description": "Version of the TypeKit Style",
+         "type": "integer"
+      },
+
+      "colors" : {
+         "type" : "object",
+         "patternProperties" : {
+            ".*" : { "$ref": "#/definitions/color"}
+         },
+         "minProperties" : 1
+      },
+
+      "colorUsages" : {
+         "type" : "object",
+         "patternProperties" : {
+            ".*" : { "$ref": "#/definitions/colorUsage"}
+         },
+         "minProperties" : 1
+      }
+   },
+   "required" : ["version", "colors", "colorUsages"]
+}

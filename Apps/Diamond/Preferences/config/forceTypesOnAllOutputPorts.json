@@ -1,0 +1,17 @@
+{
+  "name": "Force types on all output ports",
+  "description": "Forces all port values to conform to port type.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "external_override": "NO",
+  "restart_required": true,
+  "engine": true,
+  "window_category": "experiments",
+  "window_section": "Evaluation",
+  "window_internal_only": true,
+  "viewer_window_category": "general",
+  "viewer_window_section": "debug",
+  "viewer_window_internal_only": true,
+  "viewer_enabled": true
+}

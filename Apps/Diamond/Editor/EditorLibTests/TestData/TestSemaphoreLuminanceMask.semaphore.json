@@ -1,0 +1,83 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "group",
+      "name": "Luminance Mask Group",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "layers": [
+        {
+          "type": "rectangle",
+          "name": "Luminance Mask",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100
+          },
+          "mask": true,
+          "maskType": "luminance",
+          "effects": [
+            {
+              "type": "LAYER_BLUR",
+              "visible": true,
+              "radius": 8
+            }
+          ],
+          "fill": {
+            "type": "color",
+            "color": {
+              "r": 0.5,
+              "g": 0.5,
+              "b": 0.5,
+              "a": 1
+            }
+          },
+          "fills": [
+            {
+              "type": "color",
+              "color": { "r": 0.25, "g": 0.25, "b": 0.25, "a": 1 }
+            },
+            {
+              "type": "color",
+              "color": { "r": 0.75, "g": 0.75, "b": 0.75, "a": 1 }
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Masked Content",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100
+          },
+          "effects": [
+            {
+              "type": "LAYER_BLUR",
+              "visible": true,
+              "radius": 4
+            }
+          ],
+          "fill": {
+            "type": "color",
+            "color": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "images": []
+}

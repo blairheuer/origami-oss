@@ -1,0 +1,10 @@
+{
+  "name": "Invert zoom direction",
+  "description": "Changes the zoom direction in both Canvas and the Patch Editor.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO",
+  "restart_required": false,
+  "window_category": "general",
+  "window_section": "Editing"
+}

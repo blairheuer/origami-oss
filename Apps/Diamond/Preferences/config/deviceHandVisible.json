@@ -1,0 +1,6 @@
+{
+  "name": "Device hand visible",
+  "kind": "state",
+  "type": "BOOL",
+  "default": "NO"
+}

@@ -1,0 +1,5 @@
+{
+  "kind": "setting",
+  "type": "CGFloat",
+  "default": "2"
+}

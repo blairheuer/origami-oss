@@ -1,0 +1,69 @@
+{
+  "key": "iPhone17ProMax",
+  "displayName": "iPhone 17 Pro Max",
+  "deviceIdentifier": "iPhone18,2",
+  "platform": "iOS",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      62,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      20,
+      62,
+      20,
+      62
+    ]
+  },
+  "screenScale": 3,
+  "screenSize": [
+    440,
+    956
+  ],
+  "handsImageScale": 1.67,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 62.0,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    44,
+    52,
+    44,
+    52
+  ],
+  "deviceImageOffset": [
+    0,
+    0
+  ],
+  "deviceImageDefault": "Silver",
+  "deviceImages": {
+    "Cosmic Orange": "iPhone17ProMax-CosmicOrange.png",
+    "Deep Blue": "iPhone17ProMax-DeepBlue.png",
+    "Silver": "iPhone17ProMax-Silver.png"
+  },
+  "deviceOverlayImages": {
+    "Cosmic Orange": "iPhone17ProMax-CosmicOrange.png",
+    "Deep Blue": "iPhone17ProMax-DeepBlue.png",
+    "Silver": "iPhone17ProMax-Silver.png"
+  },
+  "shadowOffset": [
+    0,
+    -4.5
+  ],
+  "defaultInterfaceOrientation": "Portrait",
+  "supportsDeviceOrientationPortrait": true,
+  "supportsDeviceOrientationLandscapeLeft": true,
+  "supportsDeviceOrientationLandscapeRight": true,
+  "supportsDeviceOrientationPortraitUpsideDown": true
+}

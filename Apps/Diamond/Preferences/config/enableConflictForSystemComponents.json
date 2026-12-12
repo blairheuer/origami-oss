@@ -1,0 +1,8 @@
+{
+  "name": "Conflict Dialog for System Components",
+  "description": "This matches the incoming component to the existing system component in order to prompt the conflict dialog.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "restart_required": false
+}

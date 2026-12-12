@@ -1,0 +1,45 @@
+{
+  "name": "ColorKit",
+  "private": true,
+  "version": "v1.0.0",
+  "dependencies": {
+    "aphrodite": "^1.1.0",
+    "classnames": "^2.2.5",
+    "color": "^0.11.4",
+    "glob": "^7.1.1",
+    "lodash": "^4.15.0",
+    "ncp": "^2.0.0",
+    "pify": "^2.3.0",
+    "react": "^15.3.1",
+    "react-dom": "^15.3.1",
+    "regenerator-runtime": "^0.10.0"
+  },
+  "devDependencies": {
+    "@kadira/storybook": "^2.5.2",
+    "ajv-cli": "^1.1.1",
+    "@babel/cli": "^7.20.0",
+    "@babel/core": "^7.20.0",
+    "@babel/preset-env": "^7.20.0",
+    "@babel/preset-react":"^7.12.5",
+    "@babel/preset-flow": "^7.20.0",
+    "@babel/plugin-syntax-flow": "^7.21.4",
+    "@babel/plugin-transform-react-jsx": "^7.20.0",
+    "babel-loader": "^7.1.4",
+    "copy-webpack-plugin": "^4.0.0",
+    "html-webpack-inline-source-plugin": "^0.0.3",
+    "html-webpack-plugin": "^2.24.1",
+    "json-loader": "^0.5.4",
+    "mkdirp": "^0.5.1",
+    "webpack": "^2.7.0"
+  },
+  "scripts": {
+    "prebuild-ColorKit": "$NODE ./react-colorkit/build-colors.js",
+    "build-ColorKit": "NODE_ENV=production $NODE ./node_modules/webpack/bin/webpack --config ./DesignPackColorKit.config.js",
+    "install-ColorKit": "cp -R designpack-colorkit/dist ../ColorPickerKit",
+    "storybook": "start-storybook --dont-track -p 6006",
+    "watch": "$NODE ./node_modules/webpack/bin/webpack --watch",
+    "prewatch-ColorKit": "$NODE ./react-colorkit/build-colors.js",
+    "watch-ColorKit": "$NODE ./node_modules/webpack/bin/webpack --watch --config ./DesignPackColorKit.config.js",
+    "validate-colors": "ajv validate -r \"react-colorkit/schemas/*.json\" -s react-colorkit/schemas/palette.v1.json -d \"react-colorkit/dist/colors/*.json\""
+  }
+}

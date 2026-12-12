@@ -1,0 +1,60 @@
+{
+    "version" : 1,
+    "textStyleCategories" : [
+        {
+            "name" : "Heading",
+            "textStyles" : [
+                {
+                    "identifier" :  "com.beta.text",
+                    "name" : "Headline - XX Large",
+                    "supportedColors" : ["com.beta.color.text.primary", "com.beta.color.text.secondary"],
+                    "platformStyles" : {
+                        "Android" : {
+                            "font" : "Roboto",
+                            "size" : 26,
+                            "lineSpacing" : 28,
+                            "weight" : "Bold",
+                            "characterSpacing" : 1,
+                            "supportedColors" : ["com.beta.color.text.secondary"]
+                        },
+                        "iOS" : {
+                            "font" : "SF Pro Display",
+                            "size" : 11,
+                            "lineSpacing" : 0,
+                            "weight" : "Bold",
+                            "characterSpacing" : 1
+                        }
+                    }
+                },
+                {
+                    "identifier" : "com.beta.headline.xxsmall",
+                    "name" : "Headline - XX Small",
+                    "supportedColors" : ["com.beta.color.text.primary", "com.beta.color.text.secondary"],
+                    "platformStyles" : {
+                        "Android" : {
+                            "font" : "Roboto",
+                            "size" : 13,
+                            "lineSpacing" : 14,
+                            "weight" : "Bold",
+                            "characterSpacing" : 0
+                        }
+                    }
+                },
+                {
+                    "identifier" : "com.beta.headline.xxmedium",
+                    "name" : "Headline - XX Medium",
+                    "supportedColors" : ["com.beta.color.text.primary", "com.beta.color.text.secondary"],
+                    "platformStyles" : {
+                        "Android" : {
+                            "font" : "Roboto",
+                            "size" : 15,
+                            "lineSpacing" : 14,
+                            "weight" : "Bold",
+                            "characterSpacing" : 0
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

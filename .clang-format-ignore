@@ -1,0 +1,9 @@
+# Not formatted with the repository style: vendored code, generated code and
+# build outputs.
+ThirdParty/**
+Generated/**
+build/**
+.deps/**
+.tools/**
+xplat/diamond/**/generated/**
+**/*_generated.h

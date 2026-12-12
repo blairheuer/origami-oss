@@ -1,0 +1,196 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+include "PatchIndexPath.fbs";
+include "audio_streaming_info.fbs";
+
+native_include "<diamond/foundation/types.h>";
+native_include "<diamond/foundation/types_schema_helpers.h>";
+
+attribute "diamond_native";
+attribute "diamond_equality";
+
+namespace diamond.engine;
+
+enum SmartGlassesRequestEvent : ubyte { // Deprecated
+  UNKNOWN = 0,
+  CONNECT,
+  ENABLE_IMU,
+  DISABLE_IMU,
+  BEGIN_LIVESTREAM,
+  END_LIVESTREAM,
+  START_VIDEO_CAPTURE,
+  END_VIDEO_CAPTURE,
+  IMAGE_CAPTURE,
+  EARCON,
+  LED_NOTIFICATION,
+  LED_TURN_OFF,
+  START_AUDIO_LIVESTREAM,
+  END_AUDIO_LIVESTREAM,
+  SEND_TTS,
+  START_SPEAKER,
+  UPDATE_SPEAKER,
+  STOP_SPEAKER,
+  GET_MDNS, // Get multicast DNS advertisement.
+}
+
+enum SmartGlassesConnectionState : ushort { // Deprecated
+  None,
+  RequestingConnection,
+  Authenticating,
+  Connected,
+  Disconnected,
+  Failed,
+  Listening,
+  ChallengingConnection,
+  Hosting,
+}
+
+enum SmartGlassesMediaQuality : ubyte { // Deprecated
+  LOWEST = 0,
+  LOW,
+  MEDIUM,
+  HIGH,
+  HIGHEST
+}
+
+enum SmartGlassesFileStatus : ubyte { // Deprecated
+  UNKNOWN = 0,
+  SUCCESS,
+  INCOMPLETE,
+  TIMEOUT,
+  OUT_OF_MEMORY,
+  DOWNLOADING,
+  DELETING,
+  DELETED,
+  INITIALIZED,
+  INVALID,
+  RESERVED
+}
+
+enum SmartGlassesMediaCaptureStatus: ubyte { // Deprecated
+  NONE = 0,
+  SUCCESS,
+  PENDING,
+  PROCESSING,
+  ERROR,
+}
+
+enum GlassesMicrophoneCaptureStatus: ubyte { // Deprecated
+  NONE = 0,
+  SUCCESS,
+  PENDING,
+  PROCESSING,
+  ERROR,
+}
+
+enum GlassesSpeakerStatus: ubyte { // Deprecated
+  NONE = 0,
+  PLAYING,
+  ERROR,
+}
+
+table SmartGlassesMediaRequestF { // Deprecated
+  quality:SmartGlassesMediaQuality = LOW (deprecated);
+  keepFile:bool (deprecated);
+  recorderPath:PatchIndexPathF (deprecated);
+}
+
+table GlassesSpeakerRequestF { // Deprecated
+  soundID:ulong (diamond_cast:"ID", deprecated);
+  reset:bool (deprecated);
+  loop:bool (deprecated);
+  volume:double (deprecated);
+  rawData: RawDataF (deprecated);
+  format:AudioStreamingFormatF (deprecated);
+}
+
+table GlassesMicrophoneRequestF { // Deprecated
+  isStreaming:bool (deprecated);
+  format:AudioStreamingFormatF (deprecated);
+}
+
+table SmartGlassesRequestF { // Deprecated
+  ip:string (deprecated);
+  event:SmartGlassesRequestEvent (deprecated);
+  earconOrNotificationPayload:uint (deprecated);
+  mediaPayload:SmartGlassesMediaRequestF (deprecated);
+  tts:string (deprecated);
+  speakerPayload:GlassesSpeakerRequestF (deprecated);
+  microphonePayload:GlassesMicrophoneRequestF (deprecated);
+}
+
+table SmartGlassesIMUDataF { // Deprecated
+  acceleration:FloatVec3F (deprecated);
+  gyroscope:FloatVec3F (deprecated);
+}
+
+table SmartGlassesGeneralStatusF { // Deprecated
+  batteryLevel:double (deprecated);
+  connectionState:SmartGlassesConnectionState (deprecated);
+}
+
+table SmartGlassesGestureDataF { // Deprecated
+  btnDown:bool (deprecated);
+  btnDoublePress:bool (deprecated);
+  btnShortPress:bool (deprecated);
+  btnLongPress:bool (deprecated);
+  btnVeryLongPress:bool (deprecated);
+  btnVeryVeryLongPress:bool (deprecated);
+  btnExtremelyLongPress:bool (deprecated);
+  singleTap:bool (deprecated);
+  doubleTap:bool (deprecated);
+  tripleTap:bool (deprecated);
+  tapHold:bool (deprecated);
+  slideForward:bool (deprecated);
+  slideBackward:bool (deprecated);
+  swipeForward:bool (deprecated);
+  swipeBackward:bool (deprecated);
+  touchPalmTap:bool (deprecated);
+  touchPalmHold:bool (deprecated);
+}
+
+table SmartGlassesMediaDataF { // Deprecated
+  status:SmartGlassesMediaCaptureStatus (deprecated);
+  streamID:ulong (diamond_cast:"ID", deprecated);
+  imageID:ulong (diamond_cast:"ID", deprecated);
+  videoID:ulong (diamond_cast:"ID", deprecated);
+}
+
+table GlassesMicrophoneDataF { // Deprecated
+  status:GlassesMicrophoneCaptureStatus (deprecated);
+  soundID:ulong (diamond_cast:"ID", deprecated);
+  audioStreamingInfo:AudioStreamingInfoF (deprecated);
+}
+
+table GlassesSpeakerDataF { // Deprecated
+  status:GlassesSpeakerStatus (deprecated);
+}
+
+table mDNSAdvF { // Deprecated
+  address:string (deprecated);
+  ipv4:uint32 (deprecated);
+  name:string (deprecated);
+}
+
+table SmartGlassesResponseF { // Deprecated
+  general:SmartGlassesGeneralStatusF (deprecated);
+  imu:SmartGlassesIMUDataF (deprecated);
+  gestures:SmartGlassesGestureDataF (deprecated);
+  mediaCapture:SmartGlassesMediaDataF (deprecated);
+  audioCapture:GlassesMicrophoneDataF (deprecated);
+  speaker:GlassesSpeakerDataF (deprecated);
+  mDNS:mDNSAdvF (deprecated);
+}

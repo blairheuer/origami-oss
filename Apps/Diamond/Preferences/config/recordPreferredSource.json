@@ -1,0 +1,6 @@
+{
+  "kind": "setting",
+  "type": "DERecordSource",
+  "storage_type": "NSInteger",
+  "default": "0"
+}

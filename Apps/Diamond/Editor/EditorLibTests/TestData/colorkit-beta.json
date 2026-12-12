@@ -1,0 +1,25 @@
+{
+    "version" : 1,
+    "colors" : {
+        "beta.color.core.ui.purple.100" : {
+            "name" : "Beta Purple 100",
+            "hex" : "#ee82ee",
+            "alpha" : 1
+        },
+        "beta.color.core.ui.green.80" : {
+            "name" : "Beta Green",
+            "hex" : "#00ff00",
+            "alpha" : 1
+        }
+    },
+    "colorUsages" : {
+        "com.beta.color.text.primary" : {
+            "name" : "Primary",
+            "color" : "beta.color.core.ui.purple.100"
+        },
+        "com.beta.color.text.secondary" : {
+            "name" : "Secondary",
+            "color" : "beta.color.core.ui.green.80"
+        }
+    }
+}

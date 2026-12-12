@@ -1,0 +1,73 @@
+{
+
+  "key" : "iPhone14Plus",
+    "displayName" : "iPhone 14 Plus",
+    "platform" : "iOS",
+  "deviceIdentifier": "iPhone14,8",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      47,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      0,
+      47,
+      21,
+      47
+    ]
+  },
+  "screenScale" : 3,
+    "screenSize" : [
+                    428,
+                    926
+                    ],
+  "handsImageScale": 1.6108,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 53.33,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    62,
+    63,
+    62,
+    63
+  ],
+    "deviceImageOffset": [
+                          0,
+                          0
+                          ],
+ "deviceImages": {
+    "Midnight": "iPhone-14-Plus-Midnight.png",
+    "Blue": "iPhone-14-Plus-Blue.png",
+    "Purple": "iPhone-14-Plus-Purple.png",
+    "(PRODUCT) RED": "iPhone-14-Plus-Red.png",
+    "Starlight": "iPhone-14-Plus-Starlight.png"
+  },
+  "deviceOverlayImages": {
+    "Midnight": "iPhone-14-Plus-Midnight-Overlay.png",
+    "Blue": "iPhone-14-Plus-Blue-Overlay.png",
+    "Purple": "iPhone-14-Plus-Purple-Overlay.png",
+    "(PRODUCT) RED": "iPhone-14-Plus-Red-Overlay.png",
+    "Starlight": "iPhone-14-Plus-Starlight-Overlay.png"
+  },
+    "shadowOffset" : [
+                      0,
+                      -3
+                      ],
+    "defaultInterfaceOrientation" : "Portrait",
+    "supportsDeviceOrientationPortrait" : true,
+    "supportsDeviceOrientationLandscapeLeft" : true,
+    "supportsDeviceOrientationLandscapeRight" : true,
+    "supportsDeviceOrientationPortraitUpsideDown" : true
+}

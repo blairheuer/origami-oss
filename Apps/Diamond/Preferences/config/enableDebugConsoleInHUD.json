@@ -1,0 +1,9 @@
+{
+  "name": "(HUD) Enable Debug Console",
+  "description": "Moves the debug console to the bottom HUD",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "external_override": "NO"
+}
+

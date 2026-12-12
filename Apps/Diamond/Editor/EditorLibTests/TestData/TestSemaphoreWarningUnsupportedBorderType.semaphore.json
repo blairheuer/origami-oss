@@ -1,0 +1,38 @@
+{
+  "version": 11,
+  "density": 2,
+  "layers": [
+    {
+      "layers" : [
+        {
+          "metadata" : {},
+          "frame" : {
+            "y" : 240,
+            "x" : 188,
+            "width" : 374,
+            "height" : 559
+          },
+          "border" : {
+            "type" : "INVALID",
+            "thickness" : 1,
+            "position" : "center"
+          },
+          "type" : "rectangle",
+          "name" : "Rectangle"
+        }
+      ],
+      "density" : 2,
+      "platform" : "iOS",
+      "frame" : {
+        "y" : 47,
+        "x" : 286,
+        "width" : 750,
+        "height" : 1334
+      },
+      "type" : "artboard",
+      "metadata" : {},
+      "name" : "iPhone 6"
+    }
+  ],
+  "images": []
+}

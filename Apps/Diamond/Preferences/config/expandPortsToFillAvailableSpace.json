@@ -1,0 +1,10 @@
+{
+  "name": "Expand Port to Fill Available Space",
+  "description": "Attempts to expand ports in the patch graph to use available horizontal empty space.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "restart_required": true,
+  "window_category": "experiments",
+  "window_section": "Port"
+}

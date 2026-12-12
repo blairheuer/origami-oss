@@ -1,0 +1,5 @@
+{
+  "kind": "setting",
+  "type": "NSString *",
+  "default": "nil"
+}

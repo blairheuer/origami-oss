@@ -1,0 +1,55 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "group",
+      "name": "Music player",
+      "frame": { "x": 0, "y": 0, "width": 300, "height": 100 },
+      "blendMode": "screen",
+      "layout": {
+        "isEnabled": true,
+        "position": "absolute",
+        "flexDirection": "row"
+      },
+      "layers": [
+        {
+          "type": "text",
+          "name": "Two Blend Stages",
+          "frame": { "x": 12, "y": 34, "width": 226.333, "height": 36 },
+          "layout": {
+            "isEnabled": false,
+            "position": "relative"
+          },
+          "visible": true,
+          "opacity": 0.8,
+          "blendMode": "multiply",
+          "fill": {
+            "type": "color",
+            "blendMode": "plusLighter",
+            "color": { "r": 1, "g": 1, "b": 1, "a": 0.8 }
+          },
+          "fills": [
+            {
+              "type": "color",
+              "blendMode": "plusLighter",
+              "color": { "r": 1, "g": 1, "b": 1, "a": 0.8 }
+            }
+          ],
+          "baseline": null,
+          "textColor": { "r": 1, "g": 1, "b": 1, "a": 0.8 },
+          "fontPostscriptName": "ArialMT",
+          "fontSize": 31.2889,
+          "lineSpacing": 35.2,
+          "paragraphSpacing": 0,
+          "characterSpacing": 0,
+          "textAlignmentHorizontal": "left",
+          "textAlignmentVertical": "center",
+          "leadingTrim": "none",
+          "value": "Two Blend Stages"
+        }
+      ]
+    }
+  ],
+  "images": []
+}

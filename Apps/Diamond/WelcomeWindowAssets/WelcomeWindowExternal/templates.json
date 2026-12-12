@@ -1,0 +1,91 @@
+[
+
+    {"title": "Touch", "preview": "Interaction_Touch", "details" : "Tab, Down, Double Tap or Long press on a Layer", "content" : "Interaction_Touch", "tags" : ["Featured", "Interaction"]},
+    {"title": "Swipe", "preview": "Interaction_Swipe", "details" : "Swipe between two states", "content" : "Interaction_Swipe", "tags" : ["Interaction"]},
+    {"title": "Drag", "preview" : "Interaction_Drag", "details" : "Move a layer around the bounds of a frame", "content" : "Interaction_Drag", "tags" : ["Interaction"]},
+    {"title": "Pinch & Rotate", "preview": "Interaction_Pinch", "details" : "Multi finger pinch scale and rotate states", "content" : "Interaction_Pinch", "tags" : ["Interaction"]},
+    {"title": "Keyboard","preview": "Interaction_Keyboard", "details" : "Use the keyboard for testing or as an input", "content" : "Interaction_Keyboard", "tags" : ["Interaction"]},
+   
+
+    {"title": "Mouse", "preview": "Interaction_Hover", "details" : "Mouse position, hover states and cursor control", "content" : "Interaction_Hover", "tags" : ["Interaction"]},
+
+    {"title": "Switch", "preview": "Logic_Switch", "details" : "Change a state from off to on or toggle", "content" : "Logic_Switch", "tags" : ["Logic"]},
+    {"title": "Options", "preview": "Logic_Options", "details" : "Pick an option to output based on selections", "content" : "Logic_Options", "tags" : ["Logic"]},
+    {"title": "Logic", "preview": "Logic_Logic", "details" : "Use And/Or to trigger events", "content" : "Logic_Logic", "tags" : ["Logic"]},
+    {"title": "Count", "preview": "Logic_Counter", "details" : "Count in increments, decrements or set a value", "content" : "Logic_Counter", "tags" : ["Logic"]},
+    {"title": "Math", "preview": "Logic_Math", "details" : "Use math patch to calculate values", "content" : "Logic_Math", "tags" : ["Logic"]},
+    {"title": "Equals", "preview": "Logic_Condition", "details" : "Combine Equals Exactly and Not for conditions", "content" : "Logic_Condition", "tags" : ["Logic"]},
+    {"title": "Sample", "preview": "Logic_Sample", "details" : "Use the random and sample patches to capture an option", "content" : "Logic_Sample", "tags" : ["Logic"]},
+    {"title": "Feedback", "preview": "Logic_Feedback", "details" : "Create a feedback to increment values", "content" : "Logic_Feedback", "tags" : ["Logic"]},
+
+
+    {"title": "Transition", "preview": "Animation_States",  "details" : "Animation using Classic easing or Pop bounce", "content" : "Animation_States", "tags" : ["Featured", "Animation"]},
+    {"title": "Time","preview": "Animation_Time", "details" : "Loop and control a linear timebase", "content" : "Animation_Time", "tags" : ["Animation"]},
+    {"title": "Repeating","preview": "Animation_Repeating", "details" : "Loop a linear timebase", "content" : "Animation_Repeating", "tags" : ["Animation"]},
+    {"title": "Options","preview": "Animation_Options", "details" : "Tween between position types", "content" : "Animation_Options", "tags" : ["Animation"]},
+    {"title": "Condition","preview": "Animation_Conditions", "details" : "Set events based on time positions", "content" : "Animation_Conditions", "tags" : ["Animation"]},
+    {"title": "Delay","preview": "Animation_Delay", "details" : "Motion using a linear timebase", "content" : "Animation_Delay", "tags" : ["Animation"]},
+    {"title": "Scrubbing", "preview": "Animation_Scrubbing", "details" : "Restart & offset time using sample and hold", "content" : "Animation_Scrubbing", "tags" : ["Animation"]},
+    {"title": "Trail", "preview": "Animation_Trail", "details" : "Use the delay patch to follow a position", "content" : "Animation_Trail", "tags" : ["Animation"]},
+
+    {"title": "Position", "preview": "Navigation_Side", "details" : "Present and dismiss a side navigation", "content" : "Navigation_Side", "tags" : ["Featured", "Layers"]},
+    {"title": "Layout", "preview": "Layers_Layout", "details" : "Horizonal, Vertical & Grid layer layouts", "content" : "Layers_Layout", "tags" : ["Layers"]},
+    {"title": "Padding", "preview": "Layer_Padding",  "details" : "Use layout padding to resize layers", "content" : "Layer_Padding", "tags" : ["Layers"]},
+    {"title": "List", "preview": "Layer_List",  "details" : "Collapse a cell on selection", "content" : "Layer_List", "tags" : ["Layers"]},
+    {"title": "Full", "preview": "Layer_Full", "details" : "Scrollable list of cards that expand to fullscreen ontouch", "content" : "Layer_Full", "tags" : ["Layers"]},
+    {"title": "Disappear", "preview": "Layer_Disappear", "details" : "Animate in content and dismiss on timeout", "content" : "Layer_Disappear", "tags" : ["Layers"]},
+    {"title": "Bottom Sheet", "preview": "Layer_Bottom Sheet", "details" : "Present and drag dismiss a bottom sheet", "content" : "Layer_Bottom Sheet", "tags" : ["Layers"]},
+    {"title": "Rotation", "preview": "Layer_Rotation", "details" : "Use a parent bounds to rotate", "content" : "Layer_Rotation", "tags" : ["Layers"]},
+    {"title": "Flip", "preview": "Layer_Flip",  "details" : "Use a single axis to rotate", "content" : "Layer_Flip", "tags" : ["Layers"]},
+    {"title": "Pivot", "preview": "Layer_Pivot",  "details" : "Transition based on pivots and rotations", "content" : "Layer_Pivot", "tags" : ["Layers"]},
+    {"title": "Swipe Menu", "preview": "Layer_Swipe Menu", "details" : "Horizonal swipe to reveal actions", "content" : "Layer_Swipe Menu", "tags" : ["Layers"]},
+
+
+
+
+       {"title": "Scrolling", "preview": "Navigation_Vertical Page", "details" : "Full screen vertical page scrolling", "content" : "Navigation_Vertical Page", "tags" : ["Featured","Scroll"]},
+       {"title": "Scroll", "preview" : "Interaction_Scroll", "details" : "Use nested paging and free flow scrolling ", "content" : "Interaction_Scroll", "tags" : [ "Scroll"]},
+    {"title": "Jump", "preview": "Navigation_Jumping", "details" : "Reposition to a desinated position on a scroll view", "content" : "Navigation_Jumping", "tags" : [   "Scroll"]},
+    {"title": "Tab", "preview": "Navigation_Swipeable", "details" : "Select a tab option or swipe between options ", "content" : "Navigation_Swipeable", "tags" : [ "Scroll"]},
+    {"title": "Away", "preview": "Navigation_Scrollaway", "details" : "Display a navigation based on scroll away values", "content" : "Navigation_Scrollaway", "tags" : ["Scroll"]},
+
+    {"title": "Sticky", "preview": "Navigation_Sticky Header", "details" : "A sticky header that stays fixed to the top of the feed whilst scrolling", "content" : "Navigation_Sticky Header", "tags" : ["Scroll"]},
+    {"title": "Refresh", "preview": "Navigation_Pull to Refresh", "details" : "Activate a refresh indicator on scroll top cap", "content" : "Navigation_Pull to Refresh", "tags" : ["Scroll"]},
+    {"title": "Collapsible", "preview": "Navigation_Collapse", "details" : "Header that collapses into a nav bar on scroll", "content" : "Navigation_Collapse", "tags" : ["Scroll"]},
+
+
+
+    {"title": "Looping", "preview": "Loop_Index", "details" : "Select one or more values from a loop", "content" : "Loop_Index", "tags" : ["Featured", "Loops"]},
+    {"title": "Transform", "preview": "Loop_Transform", "details" : "Duplicate layers and offset properties using an index", "content" : "Loop_Transform", "tags" : ["Loops"]},
+    {"title": "Switch", "preview": "Loop_Switch", "details" : "Use exceptions and switches with loops", "content" : "Loop_Switch", "tags" : ["Loops"]},
+    {"title": "Choose", "preview": "Loop_Choose", "details" : "Select one instance in a loop", "content" : "Loop_Choose", "tags" : ["Loops"]},
+    {"title": "Selected", "preview": "Loop_Option", "details" : "Present a screen to display the choosen loop", "content" : "Loop_Option", "tags" : ["Loops"]},
+    {"title": "Delay", "preview": "Loop_Delay", "details" : "Add a delay to a loop animation", "content" : "Loop_Delay", "tags" : ["Loops"]},
+    {"title": "Rating", "preview": "Loop_Rating", "details" : "Create a rating using loops", "content" : "Loop_Rating", "tags" : ["Loops"]},
+    {"title": "Sum", "preview": "Loop_Sum", "details" : "Calculate the total of looped number", "content" : "Loop_Sum", "tags" : ["Loops"]},
+    {"title": "Position", "preview": "Loop_Expand", "details" : "Use Looped Layer Info to display fullscreen", "content" : "Loop_Expand", "tags" : ["Loops"]},
+    {"title": "Random", "preview": "Loop_Random", "details" : "Use a loop and random to Generate a number between two numbers", "content" : "Loop_Random", "tags" : ["Loops"]},
+    {"title": "Flow", "preview": "Loop_Pile", "details" : "Use Convert Position to curve a group flow", "content" : "Loop_Pile", "tags" : ["Loops"]},
+    {"title": "Replace", "preview": "Loop_Replace", "details" : "Change a loop instance for another", "content" : "Loop_Replace", "tags" : ["Loops"]},
+
+    {"title": "Camera", "preview": "Component_Viewfinder", "details" : "Capture stills from a viewfinder feed", "content" : "Component_Viewfinder", "tags" : ["Featured", "Utilities"]},
+    {"title": "Screens", "preview": "Navigation_Transition", "details" : "Modal and push screen transition", "content" : "Navigation_Transition", "tags" : ["Utilities"]},
+    {"title": "Video", "preview": "Component_Video", "details" : "Scrub through video playback", "content" : "Component_Video", "tags" : [ "Featured", "Utilities"]},
+    {"title": "Keyboard", "preview": "Component_Text Input", "details" : "Use native text input from device or keyboard", "content" : "Component_Text Input", "tags" : [ "Featured", "Utilities"]},
+    {"title": "Microphone", "preview": "Component_Sound", "details" : "Record and input from the devices microphone", "content" : "Component_Sound", "tags" : ["Utilities"]},
+
+    {"title": "Map", "preview": "Component_Map", "details" : "Set a location on Apple maps", "content" : "Component_Map", "tags" : ["Utilities"]},
+    {"title": "Blur", "preview": "Component_Visual Blur", "details" : "Background blur based on light or dark mode", "content" : "Component_Visual Blur", "tags" : ["Utilities"]},
+    {"title": "Particles ", "preview": "Component_Particles", "details" : "Sample and generate particles of images", "content" : "Component_Particles", "tags" : ["Utilities"]},
+    {"title": "Text Formatting", "preview": "Layer_Text",  "details" : "Build text formatting with the Style patches", "content" : "Layer_Text", "tags" : ["Utilities"]},
+    {"title": "Drawing", "preview": "Layer_Drawing",  "details" : "Use the JSON to shape patch", "content" : "Layer_Drawing", "tags" : ["Utilities"]},
+    {"title": "Shape", "preview": "Layer_Shape",  "details" : "Union of stock shape patches", "content" : "Layer_Shape", "tags" : ["Utilities"]},
+    {"title": "Grid", "preview": "Navigation_Grid", "details" : "Grid selection with Keyboard, touch, gamepad", "content" : "Navigation_Grid", "tags" : ["Utilities"]},
+    {"title": "Dial ", "preview": "Layer_Dial", "details" : "Using the Arctangent patch to calculate circular movements ", "content" : "Layer_Dial", "tags" : ["Utilities"]}
+
+
+
+
+
+
+   ]

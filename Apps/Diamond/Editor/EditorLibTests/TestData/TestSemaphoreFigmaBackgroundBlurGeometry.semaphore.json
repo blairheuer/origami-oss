@@ -1,0 +1,195 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "ellipse",
+      "name": "Ellipse Background Blur",
+      "frame": { "x": 0, "y": 0, "width": 100, "height": 80 },
+      "visible": true,
+      "opacity": 0.75,
+      "fill": {
+        "type": "color",
+        "color": { "r": 1, "g": 1, "b": 1, "a": 0.25 }
+      },
+      "fills": [
+        {
+          "type": "color",
+          "color": { "r": 1, "g": 1, "b": 1, "a": 0.25 }
+        }
+      ],
+      "effects": [
+        {
+          "type": "BACKGROUND_BLUR",
+          "radius": 14,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "name": "Path Background Blur",
+      "frame": { "x": 120, "y": 0, "width": 100, "height": 100 },
+      "visible": true,
+      "opacity": 0.8,
+      "blendMode": "multiply",
+      "shadows": [
+        {
+          "color": { "r": 0, "g": 0, "b": 0, "a": 0.4 },
+          "blur": 12,
+          "offset": { "x": 4, "y": 6 },
+          "spread": 0
+        }
+      ],
+      "fill": {
+        "type": "color",
+        "color": { "r": 0, "g": 0, "b": 1, "a": 1 }
+      },
+      "fills": [
+        {
+          "type": "color",
+          "blendMode": "screen",
+          "color": { "r": 1, "g": 0, "b": 0, "a": 0.5 }
+        },
+        {
+          "type": "color",
+          "blendMode": "overlay",
+          "color": { "r": 0, "g": 0, "b": 1, "a": 1 }
+        }
+      ],
+      "path": [
+        { "type": "moveTo", "point": { "x": 0.5, "y": 0 } },
+        { "type": "lineTo", "point": { "x": 1, "y": 1 } },
+        { "type": "lineTo", "point": { "x": 0, "y": 1 } },
+        { "type": "closePath" }
+      ],
+      "effects": [
+        {
+          "type": "BACKGROUND_BLUR",
+          "radius": 20,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "name": "Gradient Path Background Blur",
+      "frame": { "x": 240, "y": 0, "width": 100, "height": 100 },
+      "visible": true,
+      "opacity": 0.65,
+      "fill": {
+        "type": "gradient",
+        "opacity": 0.9,
+        "gradient": {
+          "type": "linear",
+          "startPosition": { "x": 0, "y": 0 },
+          "startColor": { "r": 1, "g": 0, "b": 0, "a": 1 },
+          "endPosition": { "x": 1, "y": 1 },
+          "endColor": { "r": 0, "g": 0, "b": 1, "a": 1 },
+          "stops": [
+            { "color": { "r": 1, "g": 0, "b": 0, "a": 1 }, "position": 0 },
+            { "color": { "r": 0, "g": 0, "b": 1, "a": 1 }, "position": 1 }
+          ]
+        }
+      },
+      "gradientFill": {
+        "type": "gradient",
+        "opacity": 0.35,
+        "gradient": {
+          "type": "linear",
+          "startPosition": { "x": 0, "y": 0 },
+          "startColor": { "r": 1, "g": 0, "b": 0, "a": 1 },
+          "endPosition": { "x": 1, "y": 1 },
+          "endColor": { "r": 0, "g": 0, "b": 1, "a": 1 },
+          "stops": [
+            { "color": { "r": 1, "g": 0, "b": 0, "a": 1 }, "position": 0 },
+            { "color": { "r": 0, "g": 0, "b": 1, "a": 1 }, "position": 1 }
+          ]
+        }
+      },
+      "fills": [
+        {
+          "type": "gradient",
+          "opacity": 0.35,
+          "gradient": {
+            "type": "linear",
+            "startPosition": { "x": 0, "y": 0 },
+            "startColor": { "r": 1, "g": 0, "b": 0, "a": 1 },
+            "endPosition": { "x": 1, "y": 1 },
+            "endColor": { "r": 0, "g": 0, "b": 1, "a": 1 },
+            "stops": [
+              { "color": { "r": 1, "g": 0, "b": 0, "a": 1 }, "position": 0 },
+              { "color": { "r": 0, "g": 0, "b": 1, "a": 1 }, "position": 1 }
+            ]
+          }
+        }
+      ],
+      "path": [
+        { "type": "moveTo", "point": { "x": 0.5, "y": 0 } },
+        { "type": "lineTo", "point": { "x": 1, "y": 1 } },
+        { "type": "lineTo", "point": { "x": 0, "y": 1 } },
+        { "type": "closePath" }
+      ],
+      "effects": [
+        {
+          "type": "BACKGROUND_BLUR",
+          "radius": 18,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Group Background Blur",
+      "frame": { "x": 360, "y": 0, "width": 100, "height": 100 },
+      "visible": true,
+      "layout": {
+        "isEnabled": true,
+        "position": "absolute",
+        "flexDirection": "row"
+      },
+      "metadata": {
+        "layout": {
+          "stack": "lastOnTop"
+        }
+      },
+      "effects": [
+        {
+          "type": "BACKGROUND_BLUR",
+          "radius": 16,
+          "visible": true
+        }
+      ],
+      "layers": [
+        {
+          "type": "rectangle",
+          "name": "Group Content",
+          "frame": { "x": 0, "y": 0, "width": 100, "height": 100 },
+          "visible": true,
+          "fill": {
+            "type": "color",
+            "color": { "r": 1, "g": 1, "b": 1, "a": 0.25 }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rectangle",
+      "name": "Disabled Background Blur",
+      "frame": { "x": 480, "y": 0, "width": 100, "height": 100 },
+      "visible": true,
+      "fill": {
+        "type": "color",
+        "color": { "r": 1, "g": 1, "b": 1, "a": 0.25 }
+      },
+      "effects": [
+        {
+          "type": "BACKGROUND_BLUR",
+          "radius": 20,
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "images": []
+}

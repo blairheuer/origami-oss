@@ -1,0 +1,20 @@
+{
+  "name": "Sort Compositions",
+  "description": "How to sort compositions.",
+  "kind": "setting",
+  "type": "DVSortCollectionView",
+  "storage_type": "NSInteger",
+  "default": "0",
+  "options": [
+    {
+      "name": "Date Created",
+      "value": "0"
+    },
+    {
+      "name": "Name",
+      "value": "1"
+    }
+  ],
+  "viewer_enabled": true,
+  "studio_enabled": false
+}

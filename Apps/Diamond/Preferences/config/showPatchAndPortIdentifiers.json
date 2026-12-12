@@ -1,0 +1,6 @@
+{
+  "name": "Show Patch and Port Identifiers",
+  "type": "BOOL",
+  "kind": "state",
+  "default": "NO"
+}

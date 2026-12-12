@@ -1,0 +1,28 @@
+{
+  "name": "Patch Graph Appearance",
+  "kind": "setting",
+  "type": "DEPatchGraphAppearance",
+  "storage_type": "NSUInteger",
+  "default": "2",
+  "external_default": "3",
+  "options": [
+    {
+      "name": "Light",
+      "value": "0"
+    },
+    {
+      "name": "Dark",
+      "value": "1"
+    },
+    {
+      "name": "Use setting in \\\"General\\\" tab",
+      "value": "2"
+    },
+    {
+      "name": "Opt Out",
+      "value": "3"
+    }
+  ],
+  "window_category": "experiments",
+  "window_section": "Patch Appearance"
+}

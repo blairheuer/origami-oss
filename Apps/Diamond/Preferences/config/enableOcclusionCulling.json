@@ -1,0 +1,9 @@
+{
+  "name": "Enable Occlusion Culling",
+  "description": "Enables occlusion culling optimization in the rendering pipeline. Layers fully covered by opaque layers above them are culled to improve rendering performance.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "restart_required": false,
+  "engine": true
+}

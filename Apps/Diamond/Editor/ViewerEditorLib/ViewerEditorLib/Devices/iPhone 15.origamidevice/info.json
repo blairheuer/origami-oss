@@ -1,0 +1,73 @@
+{
+  "key": "iPhone15",
+  "displayName": "iPhone 15",
+  "deviceIdentifier": "iPhone15,4",
+  "platform": "iOS",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      59,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      0,
+      59,
+      20,
+      59
+    ]
+  },
+  "screenScale": 3,
+  "screenSize": [
+    393,
+    852
+  ],
+  "handsImageScale": 1.49,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 55.0,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    58,
+    68,
+    58,
+    65
+  ],
+  "deviceImageOffset": [
+    0,
+    0
+  ],
+  "deviceImageDefault": "Black",
+  "deviceImages": {
+    "Black": "iPhone15-Black.png",
+    "Blue": "iPhone15-Blue.png",
+    "Green": "iPhone15-Green.png",
+    "Pink": "iPhone15-Pink.png",
+    "Yellow": "iPhone15-Yellow.png"
+  },
+  "deviceOverlayImages": {
+    "Black": "iPhone15-Black.png",
+    "Blue": "iPhone15-Blue.png",
+    "Green": "iPhone15-Green.png",
+    "Pink": "iPhone15-Pink.png",
+    "Yellow": "iPhone15-Yellow.png"
+  },
+  "shadowOffset": [
+    0,
+    -4.5
+  ],
+  "defaultInterfaceOrientation": "Portrait",
+  "supportsDeviceOrientationPortrait": true,
+  "supportsDeviceOrientationLandscapeLeft": true,
+  "supportsDeviceOrientationLandscapeRight": true,
+  "supportsDeviceOrientationPortraitUpsideDown": true
+}

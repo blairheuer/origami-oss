@@ -1,0 +1,31 @@
+{
+  "id": "rgba",
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "description": "semaphore-style representation of a color in r, g, b, a components ranging from 0 to 1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "r": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "g": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "b": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "a": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+
+  "required": ["r", "g", "b"]
+}

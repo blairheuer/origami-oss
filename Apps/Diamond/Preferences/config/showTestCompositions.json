@@ -1,0 +1,10 @@
+{
+  "name": "Show Test Compositions",
+  "description": "Whether to show test compositions.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO",
+  "external_override": "NO",
+  "viewer_enabled": true,
+  "studio_enabled": false
+}

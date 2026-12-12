@@ -1,0 +1,24 @@
+{
+  "name": "App Appearance",
+  "description": "",
+  "kind": "setting",
+  "type": "DEAppAppearance",
+  "storage_type": "NSUInteger",
+  "default": "2",
+  "options": [
+    {
+      "name": "Light",
+      "value": "0"
+    },
+    {
+      "name": "Dark",
+      "value": "1"
+    },
+    {
+      "name": "Use system setting",
+      "value": "2"
+    }
+  ],
+  "window_category": "general",
+  "window_section": "Appearance"
+}

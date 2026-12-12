@@ -1,0 +1,130 @@
+{
+   "$schema": "http://json-schema.org/draft-04/schema#",
+   "definitions" : {
+      "supportedColors" : {
+         "description" : "Supported Font Color Styles",
+         "type" : "array",
+         "items" : {
+            "type" : "string"
+         },
+         "minItems" : 1
+      },
+      "textStyleConfig" : {
+         "type" : "object",
+         "properties" : {
+            "font" : {
+               "description": "Font Base Name (ie Arial)",
+               "type": "string"
+            },
+            "size" : {
+               "description": "Font Size",
+               "type": "number"
+            },
+            "lineSpacing" : {
+               "description": "Line Height",
+               "type": "number"
+            },
+            "weight" : {
+               "description": "Font Weight (ie Bold)",
+               "type": "string"
+            },
+            "characterSpacing" : {
+               "description": "Character Spacing",
+               "type": "number"
+            },
+            "marginTop" : {
+               "description": "Margin Top",
+               "type": "number"
+            },
+            "marginBottom" : {
+               "description": "Margin Bottom",
+               "type": "number"
+            },
+            "supportedColors" : {
+               "$ref": "#/definitions/supportedColors"
+            }
+         },
+         "required" : ["font", "size", "weight"]
+      },
+
+      "platformStyles" : {
+         "type" : "object",
+         "patternProperties" : {
+            ".*" : { "$ref": "#/definitions/textStyleConfig"}
+         },
+         "minProperties" : 1
+      },
+
+      "textStyleCategories": {
+         "description": "Text Style Categories",
+         "type" : "array",
+         "minItems" : 1,
+         "items" : {
+            "type" : "object",
+            "properties": {
+               "name" : {
+                  "description" : "Name of the text category",
+                  "type" : "string"
+               },
+
+               "textStyles" : {
+                  "description" : "Text Styles in category",
+                  "type" : "array",
+                  "minItems" : 1,
+
+                  "items" : {
+                     "type" : "object",
+                     
+                     "properties": {
+                        "identifier" : {
+                           "description" : "Text Style unique identifier",
+                           "type" : "string"
+                        },
+                        "name" : {
+                           "description" : "Name of text style",
+                           "type" : "string"
+                        },
+                  
+                        "pairings" : {
+                           "description" : "Text styles identifier that associated with this text style",
+                           "type" : "array",
+                           "items" : { "type" : "string" }
+                        },
+
+                        "supportedColors" : {
+                           "$ref": "#/definitions/supportedColors"
+                        },
+
+                        "platformStyles" : {
+                           "$ref" : "#/definitions/platformStyles"
+                        }
+                     },
+                     "required" : [
+                        "identifier", 
+                        "name",
+                        "supportedColors",
+                        "platformStyles"
+                     ]
+                  }
+               }
+            },
+            "required" : ["name", "textStyles"]
+         }
+      }
+   },
+   "title": "TypeKit JSON Schema",
+   "description": "TypeKit Style JSON schema",
+   "type": "object",
+   "properties": {
+   
+      "version": {
+         "description": "Version of the TypeKit Style",
+         "type": "integer"
+      },
+
+      "textStyleCategories" : {
+         "$ref": "#/definitions/textStyleCategories"
+      }
+   },
+   "required" : ["version", "textStyleCategories"]
+}

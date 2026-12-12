@@ -1,0 +1,123 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+include "ResourceInfo.fbs";
+
+native_include "<diamond/foundation/resource_file.h>";
+
+attribute "diamond_type";
+attribute "diamond_cast";
+attribute "diamond_native";
+
+namespace diamond.engine;
+
+table ResourceFileF (diamond_type:"ResourceFile"){
+  type:ResourceFileType = INVALID;
+  data:[ubyte];
+  cacheFileName:string;
+  sourceFilePath:string;
+  dataOffset:ulong (diamond_cast:"SizeType");
+  dataSize:ulong (diamond_cast:"SizeType");
+}
+
+table ImageResourceDataF (diamond_native){
+  width:double = 0;
+  height:double = 0;
+  scale:double = 1;
+  format:ImageFormat;
+  file:ResourceFileF;
+  bookmark:ResourceFileF;
+}
+
+table VideoResourceDataF (diamond_native){
+  width:ulong = 0;
+  height:ulong = 0;
+  container:MediaContainer;
+  duration:double = 0;
+  file:ResourceFileF;
+  preview:ResourceFileF;
+  bookmark:ResourceFileF;
+}
+
+table SoundResourceDataF (diamond_native){
+  container:MediaContainer;
+  duration:double = 0;
+  file:ResourceFileF;
+  bookmark:ResourceFileF;
+}
+
+// Deprecated
+table ModelResourceDataF {
+  file:ResourceFileF;
+}
+
+table DataFileResourceDataF (diamond_native) {
+  file:ResourceFileF;
+  bookmark:ResourceFileF;
+  format:DataFileFormat;
+}
+
+table ScriptResourceDataF (diamond_native) {
+  file:ResourceFileF;
+  format:ScriptFileFormat;
+}
+
+table KeyframesResourceDataF (diamond_native){
+  width:ulong = 0;
+  height:ulong = 0;
+  duration:double = 0;
+  format:KeyframesFileFormat;
+  file:ResourceFileF;
+  bookmark:ResourceFileF;
+}
+
+// Deprecated
+table IllustrationResourceData {
+  width:ulong;
+  height:ulong;
+  format:KeyframesFileFormat;
+  file:ResourceFileF;
+  bookmark:ResourceFileF;
+}
+
+table BufferMapItemF (diamond_native) {
+  key:string (deprecated);
+  value:[ubyte] (deprecated);
+}
+
+table SparkEffectResourceDataF (diamond_native){
+  file:ResourceFileF (deprecated);
+  bookmark:ResourceFileF (deprecated);
+  format:EffectsFileFormat (deprecated);
+  buffer_map_items:[BufferMapItemF] (deprecated);
+}
+
+table LottieAnimationResourceDataF (diamond_native) {
+  format:LottieFileFormat;
+  file:ResourceFileF;
+  preview:ResourceFileF;
+  bookmark:ResourceFileF;
+  width:ulong = 0;
+  height:ulong = 0;
+  duration:double = 0;
+}
+
+table Model3DResourceDataF (diamond_native) {
+  format:Model3DFileFormat;
+  file:ResourceFileF;
+  bookmark:ResourceFileF;
+}
+
+root_type ResourceFileF;

@@ -1,0 +1,9 @@
+{
+  "name" : "Higher contrast",
+  "description" : "Alters patch colors to increase legibility.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO",
+  "window_category": "graph",
+  "window_section": "Appearance"
+}

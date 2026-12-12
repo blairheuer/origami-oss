@@ -1,0 +1,7 @@
+{
+  "name": "Prompt when a Component conflict is detected",
+  "description": "Some operations like pasting or unlinking may introduce conflicting versions of a Component. With this Preference ON, you'll be asked how to resolve the conflicts instead of using a default strategy",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "(AI)[Advanced] Custom Model Selector",
+  "description" : "Select a model to use for chat features. You need to enable the model override preference for this to apply!",
+  "kind": "experiment",
+  "type": "DECopilotModelKind",
+  "storage_type": "NSUInteger",
+  "default": "4",
+  "options": [
+    {
+      "name": "Claude 3.5 (Slightly faster, less accurate)",
+      "value": "3"
+    },
+    {
+      "name": "Claude 4 (Default)",
+      "value": "4"
+    },
+    {
+      "name": "GPT4 (Faster, less accurate, no streaming)",
+      "value": "1"
+    }
+  ]
+}

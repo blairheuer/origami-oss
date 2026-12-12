@@ -1,0 +1,8 @@
+{
+  "name": "Crash manager delegation bug fix",
+  "description": "This enables the crash manager delegation bug fix",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "restart_required": true
+}

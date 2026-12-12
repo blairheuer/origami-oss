@@ -1,0 +1,31 @@
+{
+  "version": 10,
+  "layers": [
+    {
+      "frame" : {
+        "height" : 24,
+        "x" : 0,
+        "width" : 24,
+        "y" : 0
+      },
+      "type" : "rectangle",
+      "fill" : {
+        "image" : {
+          "this" : "should be a string or number",
+          "not" : "a dictionary!"
+        },
+        "type" : "image"
+      },
+      "rotation" : 0,
+      "opacity" : 1,
+      "name" : "glyph-app-work-chat"
+    }
+  ],
+  "images": [
+    {
+      "data" : "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAABFFJREFUaAXtWUuL1EAQ7o4zK3hTZzfJ+ABRRER8gqjgwYMHxZO4KN7WkyAioj9Af4CIgmdREFZFTyJ6EUTwLT7wrSi+JpmdWVdQV3YnSfu1TCDTXcnOTGbXiNswpLuquur7uivdnR7GJsvkCPzfI8A7RJ8XC4UVIp\/fzIRYxji3uBCWYMyGf4EgruDchc6F7jGv1S6XqtWHUpc2fioCPT09S3OGsQ8oNnOAbgWMABkEv+wFwbGBgYEnrfSN2rZFwDTNJQbnh+BoK4C35SMEASJyFi4GQhwql8tPQ3mzz1aDd1mWdQSd9qQFrgKURMDkhOu6B6AbVfVx7aYJFKdPnyumTj0P4KvjnHVCDhp3+chIb2lo6GMz\/poigJRZM8UwLsHhzGacdsBm0A+CLUip22P5GpNAoVBY2JXP35xA8CHmwdFabV21Wn0dCqhnIgGsMiZG\/hbSZh7VOSrD1D9HDvchhx9A7kd1kfoUvEOrEPQkfC6OyMkqfL7HTKzFKlUmDSA04hRSDvBnmwEvbbGK7AL4u6iew0+uLOovgKxf2khb1McsMrbEkGQYOwPI++3o3J\/UOaorOU4ObTlTb6Jyoj4fsg9F2\/YIHSnCLOzA+0ASIQkUGZvGbPslvM0hPD70fL+vvvnIUe5E4d3d3cvyudxJOFtOOPzEHGdRibFhVUemUGBZe2BIgWd18I+h7xR4iUlUKpVHNc\/rkw2izKlj0lQkAeyyOzXLuiDNth\/nM5SDhBwYssRh0ghgKhfAAzWNoeNOjnzoM3wm+V5exxba\/nlqBHA4622wyFCDwqYRwNK1IkOYG6BQ2DQCOK\/PauiVpQaBTSOAJJydJcxRLBQ2jQA2hpY+TKIBxrsObKYaQyOA88eIapSZthBfVSwaAbwDQ6pRVtpIoS8qFp0AY69Uo8y0Of+sYtEIIIXkbUFWywsVmEYABhdUowy1L6pYNALyvI5Z0JiqHSe6DUzvHMe5r8bVCEgDLFenVMNIuytS73Q13jfn5PcASWDU806D8U8KnW2aByGPD0R1ak7WVfdNWX8DnqOUAoNNl6Jp7mWGcZzWTrA0CPaVymUSSywBQOS2bV+HwfoJhtsQDiP\/1HFdecAkP0HJFKp7EJ7n7YpLpYYo49cYxFfatjjwMmwSAYYvpLfM9zeBxPfxw0h7xq47LC+3cC+UuLEmEpCunUrlBq5BNqL6jQ41LtJfGLTejtzMhfBw\/79S5HL38VGR9N6E5mmerzDy25q9qW4JTNGyRnHYy6dBl9QXaXMG791upO6PJLuoTl5G\/fUC4Fd93z+MG49brYL5mwQGJfAgCI4jXe60Cjy0T00AL9szHgT7fc59wzDW4r+xNXA+F6kmr+JnQB8gT+V\/Y2XUXYB+gucVgL4HvbwvTVXaJgAQ3wHmMA5\/x4Ag3GSupULTRuf2CAjRjw3mANZoXFf+QwU3yo9wv7\/hH4KsQW1vxjQ3k4LJEcjMCPwGQMyRliPyR7kAAAAASUVORK5CYII=",
+      "width" : 24,
+      "height" : 24
+    }
+  ]
+}

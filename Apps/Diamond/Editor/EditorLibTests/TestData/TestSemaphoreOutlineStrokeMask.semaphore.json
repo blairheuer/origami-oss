@@ -1,0 +1,46 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "group",
+      "name": "Outline Stroke Mask Group",
+      "frame": { "x": 0, "y": 0, "width": 100, "height": 100 },
+      "layers": [
+        {
+          "type": "ellipse",
+          "name": "Outline Stroke Mask",
+          "frame": { "x": 0, "y": 0, "width": 100, "height": 100 },
+          "mask": true,
+          "maskType": "outline",
+          "opacity": 0.25,
+          "fills": [],
+          "border": {
+            "type": "color",
+            "thickness": 12,
+            "position": "inside",
+            "color": { "r": 1, "g": 0, "b": 0, "a": 0.1 }
+          },
+          "borders": [
+            {
+              "type": "color",
+              "thickness": 12,
+              "position": "inside",
+              "color": { "r": 1, "g": 0, "b": 0, "a": 0.1 }
+            }
+          ]
+        },
+        {
+          "type": "rectangle",
+          "name": "Masked Content",
+          "frame": { "x": 0, "y": 0, "width": 100, "height": 100 },
+          "fill": {
+            "type": "color",
+            "color": { "r": 1, "g": 0, "b": 0, "a": 1 }
+          }
+        }
+      ]
+    }
+  ],
+  "images": []
+}

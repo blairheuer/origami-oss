@@ -1,0 +1,99 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "text",
+      "name": "Time",
+      "frame": { "x": 0, "y": 0, "width": 280, "height": 34 },
+      "visible": true,
+      "opacity": 0.56,
+      "fill": {
+        "type": "color",
+        "color": { "r": 1, "g": 0.5, "b": 0.25, "a": 0.25 }
+      },
+      "fills": [
+        {
+          "type": "color",
+          "color": { "r": 1, "g": 1, "b": 1, "a": 1 }
+        },
+        {
+          "type": "color",
+          "color": { "r": 1, "g": 0.5, "b": 0.25, "a": 0.25 }
+        }
+      ],
+      "textColor": { "r": 1, "g": 0.5, "b": 0.25, "a": 0.25 },
+      "fontPostscriptName": "ArialMT",
+      "fontSize": 28,
+      "lineSpacing": 34,
+      "paragraphSpacing": 0,
+      "characterSpacing": 0,
+      "textAlignmentHorizontal": "left",
+      "textAlignmentVertical": "top",
+      "leadingTrim": "none",
+      "value": "5983749762509812",
+      "attributeRuns": [
+        {
+          "range": { "location": 0, "length": 16 },
+          "textColor": { "r": 1, "g": 0.5, "b": 0.25, "a": 0.25 },
+          "fontPostscriptName": "ArialMT",
+          "fontSize": 28,
+          "characterSpacing": 0,
+          "textTransform": "none"
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "name": "Shape",
+      "frame": { "x": 0, "y": 50, "width": 100, "height": 100 },
+      "visible": true,
+      "fill": {
+        "type": "color",
+        "color": { "r": 0, "g": 0, "b": 1, "a": 1 }
+      },
+      "gradientFill": {
+        "type": "gradient",
+        "gradient": {
+          "type": "linear",
+          "startPosition": { "x": 0, "y": 0.5 },
+          "endPosition": { "x": 1, "y": 0.5 },
+          "startColor": { "r": 0, "g": 1, "b": 0, "a": 1 },
+          "endColor": { "r": 0, "g": 1, "b": 0, "a": 1 }
+        }
+      },
+      "fills": [
+        {
+          "type": "color",
+          "color": { "r": 1, "g": 0, "b": 0, "a": 1 }
+        },
+        {
+          "type": "color",
+          "color": { "r": 0, "g": 0, "b": 1, "a": 1 }
+        }
+      ],
+      "path": [
+        {
+          "type": "moveTo",
+          "point": { "x": 0, "y": 0 }
+        },
+        {
+          "type": "lineTo",
+          "point": { "x": 1, "y": 0 }
+        },
+        {
+          "type": "lineTo",
+          "point": { "x": 1, "y": 1 }
+        },
+        {
+          "type": "lineTo",
+          "point": { "x": 0, "y": 1 }
+        },
+        {
+          "type": "closePath"
+        }
+      ]
+    }
+  ],
+  "images": []
+}

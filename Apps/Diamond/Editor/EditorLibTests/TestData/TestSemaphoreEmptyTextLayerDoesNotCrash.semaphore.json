@@ -1,0 +1,81 @@
+{
+	"pasteSource": "figma",
+	"version": 11,
+	"layers": [
+		{
+			"type": "text",
+			"name": "d",
+			"frame": {
+				"x": 4,
+				"y": 6,
+				"width": 19,
+				"height": 6
+			},
+			"locked": false,
+			"visible": true,
+			"rotation": 0,
+			"innerShadows": [
+			],
+			"mask": false,
+			"opacity": 1,
+			"shadows": [
+			],
+			"border": null,
+			"borders": [
+			],
+			"fill": {
+				"type": "color",
+				"color": {
+					"r": 0,
+					"g": 0,
+					"b": 0,
+					"a": 1
+				}
+			},
+			"fills": [
+				{
+					"type": "color",
+					"color": {
+						"r": 0,
+						"g": 0,
+						"b": 0,
+						"a": 1
+					}
+				}
+			],
+			"textAlignment": "left",
+			"textColor": {
+				"r": 0,
+				"g": 0,
+				"b": 0,
+				"a": 1
+			},
+			"fontPostscriptName": "Roboto-Regular",
+			"fontSize": 12,
+			"lineSpacing": 0,
+			"paragraphSpacing": 0,
+			"characterSpacing": 0,
+			"value": "",
+			"attributeRuns": [
+				{
+					"range": {
+						"location": 0,
+						"length": 2
+					},
+					"textColor": {
+						"r": 0,
+						"g": 0,
+						"b": 0,
+						"a": 1
+					},
+					"fontPostscriptName": "Roboto-Regular",
+					"fontSize": 12,
+					"characterSpacing": 0,
+					"textTransform": "none"
+				}
+			]
+		}
+	],
+	"images": [
+	]
+}

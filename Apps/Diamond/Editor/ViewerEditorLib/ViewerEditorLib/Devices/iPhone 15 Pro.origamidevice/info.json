@@ -1,0 +1,71 @@
+{
+  "key": "iPhone15Pro",
+  "displayName": "iPhone 15 Pro",
+  "deviceIdentifier": "iPhone16,1",
+  "platform": "iOS",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      59,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      0,
+      59,
+      20,
+      59
+    ]
+  },
+  "screenScale": 3,
+  "screenSize": [
+    393,
+    852
+  ],
+  "handsImageScale": 1.49,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 55.0,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    50,
+    57,
+    50,
+    58
+  ],
+  "deviceImageOffset": [
+    0,
+    0
+  ],
+  "deviceImageDefault": "Black Titanium",
+  "deviceImages": {
+    "Black Titanium": "iPhone15Pro-BlackTitanium.png",
+    "Blue Titanium": "iPhone15Pro-BlueTitanium.png",
+    "Natural Titanium": "iPhone15Pro-NaturalTitanium.png",
+    "White Titanium": "iPhone15Pro-WhiteTitanium.png"
+  },
+  "deviceOverlayImages": {
+    "Black Titanium": "iPhone15Pro-BlackTitanium.png",
+    "Blue Titanium": "iPhone15Pro-BlueTitanium.png",
+    "Natural Titanium": "iPhone15Pro-NaturalTitanium.png",
+    "White Titanium": "iPhone15Pro-WhiteTitanium.png"
+  },
+  "shadowOffset": [
+    0,
+    -4.5
+  ],
+  "defaultInterfaceOrientation": "Portrait",
+  "supportsDeviceOrientationPortrait": true,
+  "supportsDeviceOrientationLandscapeLeft": true,
+  "supportsDeviceOrientationLandscapeRight": true,
+  "supportsDeviceOrientationPortraitUpsideDown": true
+}

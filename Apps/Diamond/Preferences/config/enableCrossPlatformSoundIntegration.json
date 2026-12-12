@@ -1,0 +1,10 @@
+{
+  "name": "Cross-Platform Sound Integration",
+  "description": "This enables the usage of Cross-Platform sound integration",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "external_override": "NO",
+  "restart_required": true,
+  "viewer_enabled": true
+}

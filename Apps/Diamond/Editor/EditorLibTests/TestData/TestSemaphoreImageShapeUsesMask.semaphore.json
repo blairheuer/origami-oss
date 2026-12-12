@@ -1,0 +1,60 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "shape",
+      "name": "Image Shape",
+      "frame": { "x": 0, "y": 0, "width": 100, "height": 100 },
+      "visible": true,
+      "opacity": 0.8,
+      "blendMode": "multiply",
+      "mask": false,
+      "fill": {
+        "type": "image",
+        "image": 0,
+        "behavior": "fill",
+        "opacity": 0.5
+      },
+      "fills": [
+        {
+          "type": "image",
+          "image": 0,
+          "behavior": "fill",
+          "opacity": 0.5
+        }
+      ],
+      "border": {
+        "type": "color",
+        "color": { "r": 1, "g": 0.2, "b": 0.1, "a": 0.75 },
+        "position": "inside",
+        "thickness": 4
+      },
+      "borders": [
+        {
+          "type": "color",
+          "color": { "r": 1, "g": 0.2, "b": 0.1, "a": 0.75 },
+          "position": "inside",
+          "thickness": 4
+        }
+      ],
+      "path": [
+        { "type": "moveTo", "point": { "x": 0.5, "y": 0 } },
+        { "type": "lineTo", "point": { "x": 0.933013, "y": 0.25 } },
+        { "type": "lineTo", "point": { "x": 0.933013, "y": 0.75 } },
+        { "type": "lineTo", "point": { "x": 0.5, "y": 1 } },
+        { "type": "lineTo", "point": { "x": 0.066987, "y": 0.75 } },
+        { "type": "lineTo", "point": { "x": 0.066987, "y": 0.25 } },
+        { "type": "closePath" }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+      "width": 1,
+      "height": 1,
+      "density": 1
+    }
+  ]
+}

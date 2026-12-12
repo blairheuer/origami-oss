@@ -1,0 +1,54 @@
+{
+  "version": 11,
+  "layers": [
+    {
+      "fontPostscriptName" : "SFUIText-Regular",
+      "textAlignment" : "justified",
+      "paragraphSpacing" : 0,
+      "baseline" : 6,
+      "attributeRuns" : [
+        {
+          "textColor" : {
+            "r" : 0,
+            "b" : 0,
+            "g" : 0,
+            "a" : 1
+          },
+          "range" : {
+            "location" : 0,
+            "length" : 15
+          },
+          "characterSpacing" : -0.4799999892711639,
+          "fontPostscriptName" : "SFUIText-Regular",
+          "fontSize" : 24
+        }
+      ],
+      "metadata" : {
+        "Sketch" : {
+          "textBehaviour" : 1
+        }
+      },
+      "textColor" : {
+        "r" : 0,
+        "b" : 0,
+        "g" : 0,
+        "metadata" : {
+          "name" : "fig.color.ui.core.black"
+        },
+        "a" : 1
+      },
+      "type" : "text",
+      "value" : "Justified text.",
+      "lineSpacing" : 29,
+      "frame" : {
+        "y" : 299,
+        "x" : 190,
+        "width" : 362.8125,
+        "height" : 29
+      },
+      "fontSize" : 24,
+      "name" : "Justified text."
+    }
+  ],
+  "images": []
+}

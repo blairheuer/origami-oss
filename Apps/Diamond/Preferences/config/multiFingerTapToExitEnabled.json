@@ -1,0 +1,9 @@
+{
+  "name": "Multi-Finger Tap to Exit",
+  "description": "Whether tapping the device with multiple fingers exits prototypes.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES",
+  "viewer_enabled": true,
+  "studio_enabled": false
+}

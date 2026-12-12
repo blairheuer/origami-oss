@@ -1,0 +1,43 @@
+{
+  "version": 10,
+  "layers": [
+    {
+      "metadata" : {},
+      "frame" : {
+        "y" : 0,
+        "x" : 0,
+        "width" : 100,
+        "height" : 100
+      },
+      "type" : "rectangle",
+      "name" : "Rectangle 1",
+      "fill" : {
+        "type" : "gradient",
+        "gradient" : {
+          "endColor" : {
+            "r" : 0.847,
+            "b" : 0.847,
+            "g" : 0.847,
+            "a" : 1
+          },
+          "startPosition" : {
+            "x" : 0.5,
+            "y" : 0
+          },
+          "type" : "THIS IS NOT A VALID GRADIENT TYPE",
+          "startColor" : {
+            "r" : 0.9326139616824488,
+            "b" : 0.9326139616824488,
+            "g" : 0.9326139616824488,
+            "a" : 1
+          },
+          "endPosition" : {
+            "x" : 0.5,
+            "y" : 1
+          }
+        }
+      }
+    }
+  ],
+  "images": []
+}

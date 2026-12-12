@@ -1,0 +1,72 @@
+{
+
+  "key" : "iPhone14Pro",
+  "displayName" : "iPhone 14 Pro",
+  "deviceIdentifier": "iPhone15,2",
+  "platform" : "iOS",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      59,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      0,
+      59,
+      21,
+      59
+    ]
+  },
+  "screenScale" : 3,
+  "screenSize" : [
+    393,
+    852
+  ],
+  "handsImageScale": 1.49,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 55.0,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    62,
+    63,
+    62,
+    63
+  ],
+  "deviceImageOffset": [
+    10,
+    0
+  ],
+  "deviceImageDefault" : "Space Black",
+  "deviceImages": {
+    "Deep Purple": "iPhone14ProDeepPurple.png",
+    "Golden": "iPhone-14-Pro-Golden.png",
+    "Silver": "iPhone-14-Pro-Silver.png",
+    "Space Black": "iPhone-14-Pro-SpaceBlack.png"
+  },
+  "deviceOverlayImages": {
+    "Deep Purple": "iPhone14ProDeepPurpleOverlay.png",
+    "Golden": "iPhone-14-Pro-Golden-Overlay.png",
+    "Silver": "iPhone-14-Pro-Silver-Overlay.png",
+    "Space Black": "iPhone-14-Pro-SpaceBlack-Overlay.png"
+  },
+  "shadowOffset" : [
+    0,
+    -4.5
+  ],
+  "defaultInterfaceOrientation" : "Portrait",
+  "supportsDeviceOrientationPortrait" : true,
+  "supportsDeviceOrientationLandscapeLeft" : true,
+  "supportsDeviceOrientationLandscapeRight" : true,
+  "supportsDeviceOrientationPortraitUpsideDown" : true
+}

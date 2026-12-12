@@ -1,0 +1,7 @@
+{
+  "name": "Send selection switch state",
+  "description": "Remembers if 'send selection' is turned on or off",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO"
+}

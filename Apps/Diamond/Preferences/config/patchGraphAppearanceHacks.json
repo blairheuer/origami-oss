@@ -1,0 +1,8 @@
+{
+  "name": "Patch graph appearance hacks *DONOTUSE*",
+  "description": "Uses experimental patch graph appearance changes.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "restart_required": true
+}

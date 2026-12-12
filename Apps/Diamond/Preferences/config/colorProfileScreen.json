@@ -1,0 +1,10 @@
+{
+  "name": "Use current display color profile",
+  "description": "When disabled it will use sRGB as the color profile.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES",
+  "restart_required": true,
+  "window_category": "general",
+  "window_section": "Appearance"
+}

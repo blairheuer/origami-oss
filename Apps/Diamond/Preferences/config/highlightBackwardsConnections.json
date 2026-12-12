@@ -1,0 +1,9 @@
+{
+  "name": "Highlight feedback connections",
+  "description": "Shows connections that create feedback loops in red.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO",
+  "window_category": "graph",
+  "window_section": "Connections"
+}

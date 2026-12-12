@@ -1,0 +1,7 @@
+{
+  "name": "MCP Server",
+  "description": "Lets AI agents such as Claude Code and Codex read and edit open documents through the Model Context Protocol.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES"
+}

@@ -1,0 +1,182 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+native_include "<diamond/foundation/enum_schema_helpers.h>";
+
+namespace diamond.engine;
+
+enum RenderLayerType:ubyte {
+  DEFAULT,
+  TEXT,
+  SHAPE,
+  MODEL, // Deprecated
+  PARTICLE,
+  GRADIENT,
+  VIDEO,
+  COLOR_FILL,
+  PRIVATE_BLUR,
+  HLS,
+  KEYFRAMES1,
+  STANDARD_SHAPE,
+  KEYFRAMES,
+  ILLUSTRATION, // Deprecated
+  STATIC_MAP,
+  IMAGE,
+  LOTTIE,
+  PRIVATE_REFLECTIVE_LAYER,
+  EMBODIMENT_LAYER, // Deprecated
+  SCENE_GROUP,  // 3D Scene Group with perspective transform
+  SHADER,       // Custom shader layer
+  CLONE_LAYER,
+  PRIVATE_REFLECTIVE_CONTAINER, // Liquid Glass container (merged metaball SDF)
+  PRIVATE_REFLECTIVE_ELEMENT,   // A shape that participates in a container's merge
+  MAP_VIEW,
+  VIEW_3D,
+  MODEL_3D,
+  GROUP_3D,
+}
+
+enum StandardShape:ubyte {
+  RECTANGLE,
+  ELLIPSE
+}
+
+enum ContentMode:byte {
+  RESIZE_ASPECT_FILL = 0,
+  RESIZE_ASPECT,
+  RESIZE,
+  TILE
+}
+
+enum TextAlignment:byte {
+  LEFT = 0,
+  CENTER,
+  RIGHT,
+  JUSTIFY
+}
+
+enum VerticalAlignment:byte {
+  TOP = 0,
+  MIDDLE,
+  BOTTOM,
+}
+
+enum LineCap:ubyte {
+  Butt = 0,
+  Round,
+  Square,
+}
+
+enum BlendMode:ubyte {
+  Normal = 0,
+  Darken,
+  Multiply,
+  ColorBurn,
+  Lighten,
+  Screen,
+  ColorDodge,
+  Overlay,
+  SoftLight,
+  HardLight,
+  Difference,
+  Exclusion,
+  Hue,
+  Saturation,
+  Color,
+  Luminosity,
+  PlusLighter,
+  PlusDarker,
+}
+
+enum LineJoin:ubyte {
+  Miter = 0,
+  Round,
+  Bevel,
+}
+
+enum BorderPosition:ubyte {
+  Inside = 0,
+  Center,
+  Outside
+}
+
+enum GradientType:byte {
+  LINEAR = 0,
+  RADIAL
+}
+
+enum VideoPlaybackType:byte {
+  SYNCHRONOUS = 0,
+  ASYNCHRONOUS
+}
+
+enum TextDecoratorStyle:ubyte {
+  None = 0,
+  UnderlineSingle,
+  UnderlineDouble,
+  StrikeThroughSingle,
+  StrikeThroughDouble,
+}
+
+enum TextTransformType:ubyte {
+  None = 0,
+  Uppercase,
+  Lowercase,
+  Capitalize,
+}
+
+enum TextAttributeType:ubyte {
+  None = 0,
+  FontName,
+  FontSize,
+  ForegroundColor,
+  BackgroundColor,
+  StrokeColor,
+  StrokeWidth,
+  CharacterSpacing,
+  LineHeight,
+  ParagraphSpacing,
+  DecoratorStyle,
+  TextTransform,
+  Link
+}
+
+enum SublayerStacking:ubyte {
+  FirstOnTop = 0,
+  LastOnTop = 1,
+}
+
+enum TextTruncation:ubyte {
+  None = 0,
+  End,
+}
+
+enum AppearanceTheme:ubyte {
+  Default,
+  Light,
+  Dark
+}
+
+enum MapViewConfiguration:ubyte {
+  Standard,
+  Hybrid,
+  Satellite
+}
+
+enum MapViewUserLocationMode:ubyte {
+  Off,
+  Show,
+  Follow,
+  FollowWithHeading
+}

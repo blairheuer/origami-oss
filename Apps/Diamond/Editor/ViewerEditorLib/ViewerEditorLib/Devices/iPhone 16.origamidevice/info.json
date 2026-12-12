@@ -1,0 +1,73 @@
+{
+  "key": "iPhone16",
+  "displayName": "iPhone 16",
+  "deviceIdentifier": "iPhone17,3",
+  "platform": "iOS",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      59,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      0,
+      59,
+      21,
+      59
+    ]
+  },
+  "screenScale": 3,
+  "screenSize": [
+    393,
+    852
+  ],
+  "handsImageScale": 1.49,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 55.0,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    59,
+    67,
+    59,
+    67
+  ],
+  "deviceImageOffset": [
+    0,
+    0
+  ],
+  "deviceImageDefault": "Black",
+  "deviceImages": {
+    "Black": "iPhone16-Black.png",
+    "Pink": "iPhone16-Pink.png",
+    "Teal": "iPhone16-Teal.png",
+    "Ultramarine": "iPhone16-Ultramarine.png",
+    "White": "iPhone16-White.png"
+  },
+  "deviceOverlayImages": {
+    "Black": "iPhone16-Black.png",
+    "Pink": "iPhone16-Pink.png",
+    "Teal": "iPhone16-Teal.png",
+    "Ultramarine": "iPhone16-Ultramarine.png",
+    "White": "iPhone16-White.png"
+  },
+  "shadowOffset": [
+    0,
+    -4.5
+  ],
+  "defaultInterfaceOrientation": "Portrait",
+  "supportsDeviceOrientationPortrait": true,
+  "supportsDeviceOrientationLandscapeLeft": true,
+  "supportsDeviceOrientationLandscapeRight": true,
+  "supportsDeviceOrientationPortraitUpsideDown": true
+}

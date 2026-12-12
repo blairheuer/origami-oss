@@ -1,0 +1,6 @@
+{
+  "name": "Scale touch point with force",
+  "kind": "state",
+  "type": "BOOL",
+  "default": "YES"
+}

@@ -1,0 +1,46 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "rectangle",
+      "name": "Background Blur Rectangle",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "cornerRadii": [20, 20, 20, 20],
+      "shadows": [
+        {
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0.25
+          },
+          "blur": 21,
+          "offset": {
+            "x": 0,
+            "y": 4
+          },
+          "spread": 0
+        }
+      ],
+      "effects": [
+        {
+          "type": "BACKGROUND_BLUR",
+          "radius": 21,
+          "visible": true
+        },
+        {
+          "type": "LAYER_BLUR",
+          "radius": 21,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "images": []
+}

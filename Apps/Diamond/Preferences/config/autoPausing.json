@@ -1,0 +1,9 @@
+{
+  "name": "Pause background documents",
+  "description" : "Automatically pause Origami documents when they are in the background.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES",
+  "window_category": "general",
+  "window_section": "Document"
+}

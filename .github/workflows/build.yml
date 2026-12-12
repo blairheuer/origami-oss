@@ -1,0 +1,68 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: macos-26
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Cache dependencies and tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            .deps
+            .tools
+          key: deps-${{ runner.os }}-${{ hashFiles('scripts/deps.lock.json', 'scripts/build_deps.sh', 'scripts/deps/**') }}
+      - name: Build and test
+        run: ./build.sh --build --test --jobs "$(sysctl -n hw.ncpu)"
+
+  viewer:
+    runs-on: macos-26
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Cache dependencies and tools
+        uses: actions/cache@v4
+        with:
+          path: |
+            .deps
+            .tools
+          key: viewer-deps-${{ runner.os }}-${{ hashFiles('scripts/deps.lock.json', 'scripts/build_deps.sh', 'scripts/deps/**') }}
+      - name: Build the Origami Viewer for the iOS Simulator and run its tests
+        run: ./build.sh --viewer --build --test --jobs "$(sysctl -n hw.ncpu)"
+
+  format:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check formatting of changed files
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            base="origin/${{ github.base_ref }}"
+          else
+            base="${{ github.event.before }}"
+          fi
+          # A new branch or the initial push has no previous commit to compare against.
+          if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            echo "No base commit to compare against; skipping the format check."
+            exit 0
+          fi
+          python3 scripts/format.py --check --changed "$base"

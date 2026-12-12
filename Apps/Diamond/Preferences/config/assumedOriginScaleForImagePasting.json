@@ -1,0 +1,23 @@
+{
+  "name": "Pasted Image Origin Scale",
+  "description": "Assumed origin scale when pasting images.",
+  "kind": "setting",
+  "type": "NSUInteger",
+  "default": "2",
+  "options": [
+    {
+      "name": "Device scale",
+      "value": "0"
+    },
+    {
+      "name": "1x",
+      "value": "1"
+    },
+    {
+      "name": "2x",
+      "value": "2"
+    }
+  ],
+  "window_category": "general",
+  "window_section": "Pasting Scale"
+}

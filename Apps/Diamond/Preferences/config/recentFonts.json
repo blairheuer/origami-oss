@@ -1,0 +1,6 @@
+{
+  "kind": "setting",
+  "type": "NSArray<NSString *> *",
+  "should_log": false,
+  "default": "@[]"
+}

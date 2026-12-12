@@ -1,0 +1,14 @@
+{
+  "layers": [
+    {
+      "path": "Artboard 1",
+      "props": [
+        {
+          "path": "Layout",
+          "type": "prefs",
+          "value": "groupsStartWithLayoutEnabled"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "dimension.fbs";
+include "types.fbs";
+include "unstructured.fbs";
+include "path.fbs";
+include "text_attributes.fbs";
+include "spacing.fbs";
+include "PatchIndexPath.fbs";
+include "layer_effects.fbs";
+include "RawData.fbs";
+include "gradient_color.fbs";
+
+namespace diamond.engine;
+
+table ValueF {
+  type:Type = FLOAT;
+  floatVal:double;
+  float2Val:FloatVec2F;
+  float3Val:FloatVec3F;
+  float4Val:FloatVec4F;
+  floatMatVal:FloatMat4F (deprecated);
+  boolVal:bool;
+  intVal:long;
+  strVal:string;
+  pathVal:PathF;
+  unstructuredVal:UnstructuredF;
+  dimensionVal:DimensionF;
+  dimensionVec2Val:DimensionVec2F;
+  textAttributesVal:TextAttributesF;
+  spacingVal:SpacingF;
+  spacingVec2Val:SpacingVec2F;
+  patchIndexPathVal:PatchIndexPathF;
+  sourcePortID:ulong (diamond_cast:"PortID");
+  layerEffectsVal:LayerEffectsF;
+  rawDataVal:RawDataF;
+  gradientColorVal:GradientColorF;
+}
+
+root_type ValueF;

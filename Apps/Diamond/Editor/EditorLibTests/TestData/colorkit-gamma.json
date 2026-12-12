@@ -1,0 +1,25 @@
+{
+    "version" : 1,
+    "colors" : {
+        "gamma.color.core.ui.black.100" : {
+            "name" : "Whatspp Black 100",
+            "hex" : "#000000",
+            "alpha" : 1
+        },
+        "gamma.color.core.ui.red.50" : {
+            "name" : "Gamma Red 50",
+            "hex" : "#ff0000",
+            "alpha" : 1
+        }
+    },
+    "colorUsages" : {
+        "com.gamma.color.text.primary" : {
+            "name" : "Primary",
+            "color" : "gamma.color.core.ui.black.100"
+        },
+        "com.gamma.color.text.secondary" : {
+            "name" : "Secondary",
+            "color" : "gamma.color.core.ui.red.50"
+        }
+    }
+}

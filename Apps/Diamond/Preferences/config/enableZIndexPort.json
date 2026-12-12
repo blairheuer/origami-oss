@@ -1,0 +1,9 @@
+{
+  "name": "Enable Z-Index Layer Port",
+  "description": "Shows the z-index port on layers so you can control their rendering order programmatically.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "restart_required": true,
+  "engine": true
+}

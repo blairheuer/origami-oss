@@ -1,0 +1,9 @@
+{
+  "name": "Always show all layers and patches in picker",
+  "description": "Shows all layers and patches including hidden, deprecated, and platform-specific patches regardless of the selected device.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO",
+  "window_category": "general",
+  "window_section": "Picker"
+}

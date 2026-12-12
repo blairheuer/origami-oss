@@ -1,0 +1,9 @@
+{
+  "name": "Allow external cameras",
+  "description" : "This will enable the ability to connect to an external camera and including Camera Continuity.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "external_override": "YES",
+  "restart_required": true
+}

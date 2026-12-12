@@ -1,0 +1,16 @@
+{
+  "name": "DeviceClient Integration",
+  "description": "Routes sensor/input handling through DeviceClient instead of legacy DREvaluator/DRRenderer paths.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "external_override": "NO",
+  "restart_required": true,
+  "viewer_enabled": true,
+  "window_category": "experiments",
+  "window_section": "Debug",
+  "window_internal_only": true,
+  "viewer_window_category": "general",
+  "viewer_window_section": "debug",
+  "viewer_window_internal_only": true
+}

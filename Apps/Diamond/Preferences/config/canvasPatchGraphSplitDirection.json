@@ -1,0 +1,20 @@
+{
+  "name": "Split Direction",
+  "description": "The split direction between Canvas and the Patch Graph.",
+  "kind": "setting",
+  "type": "DESplitViewControllerDirection",
+  "storage_type": "NSUInteger",
+  "default": "0",
+  "options": [
+    {
+      "name": "Horizontal",
+      "value": "0"
+    },
+    {
+      "name": "Vertical",
+      "value": "1"
+    }
+  ],
+  "window_category": "experiments",
+  "window_section": "Split Direction"
+}

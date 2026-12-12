@@ -1,0 +1,73 @@
+{
+  "key": "iPhone17",
+  "displayName": "iPhone 17",
+  "deviceIdentifier": "iPhone18,3",
+  "platform": "iOS",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      62,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      20,
+      62,
+      20,
+      62
+    ]
+  },
+  "screenScale": 3,
+  "screenSize": [
+    402,
+    874
+  ],
+  "handsImageScale": 1.52,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 62.0,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    44,
+    52,
+    44,
+    52
+  ],
+  "deviceImageOffset": [
+    0,
+    0
+  ],
+  "deviceImageDefault": "Black",
+  "deviceImages": {
+    "Black": "iPhone17-Black.png",
+    "Lavender": "iPhone17-Lavender.png",
+    "Mist Blue": "iPhone17-MistBlue.png",
+    "Sage": "iPhone17-Sage.png",
+    "White": "iPhone17-White.png"
+  },
+  "deviceOverlayImages": {
+    "Black": "iPhone17-Black.png",
+    "Lavender": "iPhone17-Lavender.png",
+    "Mist Blue": "iPhone17-MistBlue.png",
+    "Sage": "iPhone17-Sage.png",
+    "White": "iPhone17-White.png"
+  },
+  "shadowOffset": [
+    0,
+    -4.5
+  ],
+  "defaultInterfaceOrientation": "Portrait",
+  "supportsDeviceOrientationPortrait": true,
+  "supportsDeviceOrientationLandscapeLeft": true,
+  "supportsDeviceOrientationLandscapeRight": true,
+  "supportsDeviceOrientationPortraitUpsideDown": true
+}

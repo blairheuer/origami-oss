@@ -1,0 +1,22 @@
+Project: FlatBuffers
+Version: github master (commit 06c5c7ed0bd987a918cf88caafb094f22cdd1721) [2.08]
+Website: http://google.github.io/flatbuffers
+License: Apache 2.0
+Description: FlatBuffers is an efficient cross platform serialization library for C++, with support for Java and Go. It was created at Google specifically for game development and other performance-critical applications.
+
+This library has modifications to support flatbuffers inside of Origami (Studio and Viewer).
+
+Examples:
+* Custom attribute diamond_type to specify the existing type to use instead of defining one.
+* Custom attribute diamond_member to set the member name to store the property on existing type.
+* Custom attribute diamond_native to specify what the corresponding existing type is without using directly.
+* Custom attribute diamond_cast for adding type to cast types.
+* Custom attribute diamond_convert for adding method to call to convert type.
+* Custom attribute diamond_std_set for using sets.
+* Custom attribute diamond_std_map for using maps.
+* Custom attribute diamond_default to set defaults for scalars on structs.
+* Custom attribute folly_map to use folly::F14FastMap.
+* Custom attribute folly_set to use folly::F14FastSet.
+* Custom attribute std_optional to support std::optional.
+* Auto generation of pack/unpack functions for maps.
+* Auto generation of equality methods.

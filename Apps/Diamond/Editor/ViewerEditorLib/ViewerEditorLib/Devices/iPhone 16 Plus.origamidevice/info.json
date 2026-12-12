@@ -1,0 +1,73 @@
+{
+  "key": "iPhone16Plus",
+  "displayName": "iPhone 16 Plus",
+  "deviceIdentifier": "iPhone17,4",
+  "platform": "iOS",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      59,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      0,
+      59,
+      21,
+      59
+    ]
+  },
+  "screenScale": 3,
+  "screenSize": [
+    430,
+    932
+  ],
+  "handsImageScale": 1.63,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 55.0,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    59,
+    67,
+    59,
+    67
+  ],
+  "deviceImageOffset": [
+    0,
+    0
+  ],
+  "deviceImageDefault": "Black",
+  "deviceImages": {
+    "Black": "iPhone16Plus-Black.png",
+    "Pink": "iPhone16Plus-Pink.png",
+    "Teal": "iPhone16Plus-Teal.png",
+    "Ultramarine": "iPhone16Plus-Ultramarine.png",
+    "White": "iPhone16Plus-White.png"
+  },
+  "deviceOverlayImages": {
+    "Black": "iPhone16Plus-Black.png",
+    "Pink": "iPhone16Plus-Pink.png",
+    "Teal": "iPhone16Plus-Teal.png",
+    "Ultramarine": "iPhone16Plus-Ultramarine.png",
+    "White": "iPhone16Plus-White.png"
+  },
+  "shadowOffset": [
+    0,
+    -4.5
+  ],
+  "defaultInterfaceOrientation": "Portrait",
+  "supportsDeviceOrientationPortrait": true,
+  "supportsDeviceOrientationLandscapeLeft": true,
+  "supportsDeviceOrientationLandscapeRight": true,
+  "supportsDeviceOrientationPortraitUpsideDown": true
+}

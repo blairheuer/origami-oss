@@ -1,0 +1,18 @@
+{
+  "name": "Toolbar Display Mode",
+  "description": "Display mode for toolbar buttons; valid options are 'Icon and Text' and 'Icon Only'. 'Icon and Text' is only enabled if New Toolbar is also enabled.",
+  "kind": "state",
+  "type": "DEToolbarDisplayMode",
+  "storage_type": "NSUInteger",
+  "default": "1",
+  "options": [
+    {
+      "name": "Icon and Text",
+      "value": "1"
+    },
+    {
+      "name": "Icon Only",
+      "value": "2"
+    }
+  ]
+}

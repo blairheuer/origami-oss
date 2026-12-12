@@ -1,0 +1,7 @@
+{
+  "name": "Backup files",
+  "description": "Make backups of the Origami files on open",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES"
+}

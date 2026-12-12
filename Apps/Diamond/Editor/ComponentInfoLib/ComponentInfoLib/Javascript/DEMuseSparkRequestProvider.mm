@@ -1,0 +1,73 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#import "DEMuseSparkRequestProvider.h"
+
+#import <AIGenerationProviderLib/DEMuseSparkAIGenerationProvider.h>
+
+#import "DEJavascriptDirectLLMRequestOperation.h"
+#import "DEJavascriptEditPromptComposer.h"
+
+NS_ASSUME_NONNULL_BEGIN
+
+@implementation DEMuseSparkRequestProvider {
+  DEMuseSparkAIGenerationProvider *_provider;
+  NSString *_model;
+}
+
+- (instancetype)initWithAPIKey:(NSString *)apiKey model:(NSString *)model
+{
+  self = [super init];
+  if (!self) {
+    return nil;
+  }
+  _provider = [[DEMuseSparkAIGenerationProvider alloc] initWithAPIKey:apiKey];
+  _model = [model copy];
+  return self;
+}
+
+- (NSOperation *)patchGenerationOperationWithPrompt:(NSString *)prompt
+                                       systemPrompt:(nullable NSString *)systemPrompt
+                                           callback:(DECopilotRequestCallback)callback
+{
+  NSURLRequest *const request = [self _requestWithUserMessage:prompt systemPrompt:systemPrompt];
+  return [[DEJavascriptDirectLLMRequestOperation alloc] initWithRequest:request
+                                                          parseResponse:_provider.textResponseParser
+                                                               callback:callback];
+}
+
+- (NSOperation *)patchEditOperationWithEditPrompt:(NSString *)editPrompt
+                                        currentJS:(NSString *)currentJS
+                                     systemPrompt:(nullable NSString *)systemPrompt
+                                         callback:(DECopilotRequestCallback)callback
+{
+  NSString *const composedPrompt = [DEJavascriptEditPromptComposer composeEditPromptWithEditInstructions:editPrompt
+                                                                                               currentJS:currentJS
+                                                                                            systemPrompt:systemPrompt];
+  NSURLRequest *const request = [self _requestWithUserMessage:composedPrompt systemPrompt:nil];
+  return [[DEJavascriptDirectLLMRequestOperation alloc] initWithRequest:request
+                                                          parseResponse:_provider.textResponseParser
+                                                               callback:callback];
+}
+
+- (NSURLRequest *)_requestWithUserMessage:(NSString *)message systemPrompt:(nullable NSString *)systemPrompt
+{
+  return [_provider textGenerationRequestWithModel:_model message:message systemPrompt:systemPrompt];
+}
+
+@end
+
+NS_ASSUME_NONNULL_END

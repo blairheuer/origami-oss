@@ -1,0 +1,64 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+include "render_layer_enums.fbs";
+include "optionals.fbs";
+include "range.fbs";
+include "gradient_color.fbs";
+include "unstructured.fbs";
+
+native_include "<diamond/foundation/text_attributes.h>";
+native_include "<diamond/foundation/types_schema_helpers.h>";
+native_include "<diamond/foundation/optional_schema_helpers.h>";
+native_include "<diamond/foundation/unstructured_schema_helpers.h>";
+
+attribute "diamond_type";
+attribute "diamond_cast";
+attribute "std_optional";
+
+namespace diamond.engine;
+
+table TextAttributeF (diamond_type:"TextAttribute"){
+  range:RangeF;
+  fontName:string;
+  fontSize:OptionalFloat;
+  // Legacy color fields - kept for backward compatibility.
+  // These fields are read-only (used for loading old files) and should not be written to.
+  foregroundColorLegacy:FloatVec4F (std_optional);
+  backgroundColorLegacy:FloatVec4F (std_optional);
+  strokeColorLegacy:FloatVec4F (std_optional);
+  strokeWidth:OptionalFloat;
+  characterSpacing:OptionalFloat;
+  lineHeight:OptionalFloat;
+  paragraphSpacing:OptionalFloat;
+  decoratorStyle:OptionalTextDecorator;
+  textTransform:OptionalTextTransform;
+  link:string;
+  textStyleIdentifier:string;
+  colorStyleIdentifier:string;
+  foregroundColor:GradientColorF (std_optional);
+  backgroundColor:GradientColorF (std_optional);
+  strokeColor:GradientColorF (std_optional);
+  // Optional variable-font descriptor (e.g. axis values) carried alongside `fontName`. Appended last
+  // for backward/forward compatibility: older builds ignore it and render the base font by name.
+  fontDescriptor:UnstructuredF;
+}
+
+table TextAttributesF (diamond_type:"TextAttributes"){
+  length:ulong (diamond_cast:"UInteger");
+  attributes:[TextAttributeF];
+}
+
+root_type TextAttributesF;

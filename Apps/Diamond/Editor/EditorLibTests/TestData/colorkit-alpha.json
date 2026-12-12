@@ -1,0 +1,25 @@
+{
+    "version" : 1,
+    "colors" : {
+        "fds.color.core.ui.fbBlue.100" : {
+            "name" : "FB Blue 100",
+            "hex" : "#4267b2",
+            "alpha" : 1
+        },
+        "fds.color.core.ui.fbYellow.100" : {
+            "name" : "FB Yellow 100",
+            "hex" : "#ffba00",
+            "alpha" : 1
+        }
+    },
+    "colorUsages" : {
+        "com.alpha.color.text.primary" : {
+            "name" : "Primary",
+            "color" : "fds.color.core.ui.fbBlue.100"
+        },
+        "com.alpha.color.text.secondary" : {
+            "name" : "Secondary",
+            "color" : "fds.color.core.ui.fbYellow.100"
+        }
+    }
+}

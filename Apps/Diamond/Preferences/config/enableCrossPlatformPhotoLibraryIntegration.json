@@ -1,0 +1,10 @@
+{
+  "name": "Cross-Platform Photo Library Integration",
+  "description": "This enables the usage of cross platform photo library integration",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "external_override": "NO",
+  "restart_required": true,
+  "viewer_enabled": true
+}

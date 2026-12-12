@@ -1,0 +1,10 @@
+{
+  "name": "Insert groups with layout enabled",
+  "description": "Newly added groups / artboards have layout enabled.\nRequires restarting application after changing.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO",
+  "restart_required": true,
+  "window_category": "canvas",
+  "window_section": "Layout"
+}

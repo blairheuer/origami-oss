@@ -1,0 +1,173 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "ellipse",
+      "name": "Oval Copy 25",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 28,
+        "height": 28
+      },
+      "locked": false,
+      "visible": true,
+      "rotation": 0,
+      "layout": {
+        "isEnabled": false,
+        "position": "relative",
+        "flexDirection": "column",
+        "flexWrap": "nowrap",
+        "marginTop": 0,
+        "marginRight": 0,
+        "marginBottom": 0,
+        "marginLeft": 0,
+        "alignItems": "flex-start",
+        "justifyContent": "flex-start",
+        "height": 28,
+        "width": 28
+      },
+      "metadata": {
+        "layout": {
+          "alignmentX": "flex-start",
+          "alignmentY": "flex-start",
+          "direction": "column",
+          "height": "auto",
+          "width": "auto",
+          "position": "relative",
+          "IsEnabled": false,
+          "margin": [
+          ],
+          "padding": [
+          ],
+          "spaceBetweenX": false,
+          "spaceBetweenY": false,
+          "spacingX": null,
+          "spacingY": null
+        }
+      },
+      "innerShadows": [
+      ],
+      "mask": false,
+      "opacity": 1,
+      "shadows": [
+      ],
+      "border": null,
+      "borders": [
+      ],
+      "fill": {
+        "type": "gradient",
+        "gradient": {
+          "type": "linear",
+          "startPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "startColor": {
+            "r": 0.20618556439876556,
+            "g": 0.686274528503418,
+            "b": 0.9789643883705139,
+            "a": 1
+          },
+          "endPosition": {
+            "x": 0,
+            "y": 1
+          },
+          "endColor": {
+            "r": 0.0941176488995552,
+            "g": 0.46666666865348816,
+            "b": 0.9490196108818054,
+            "a": 1
+          },
+          "stops": [
+            {
+              "color": {
+                "r": 0.20618556439876556,
+                "g": 0.686274528503418,
+                "b": 0.9789643883705139,
+                "a": 1
+              },
+              "position": 0
+            },
+            {
+              "color": { "r": 0.95, "g": 0.7, "b": 0.1, "a": 0.85 },
+              "position": 0.35
+            },
+            {
+              "color": { "r": 0.4, "g": 0.1, "b": 0.95, "a": 0.7 },
+              "position": 0.7
+            },
+            {
+              "color": {
+                "r": 0.0941176488995552,
+                "g": 0.46666666865348816,
+                "b": 0.9490196108818054,
+                "a": 1
+              },
+              "position": 1
+            }
+          ]
+        }
+      },
+      "fills": [
+        {
+          "type": "gradient",
+          "gradient": {
+            "type": "linear",
+            "startPosition": {
+              "x": 0,
+              "y": 0
+            },
+            "startColor": {
+              "r": 0.20618556439876556,
+              "g": 0.686274528503418,
+              "b": 0.9789643883705139,
+              "a": 1
+            },
+            "endPosition": {
+              "x": 0,
+              "y": 1
+            },
+            "endColor": {
+              "r": 0.0941176488995552,
+              "g": 0.46666666865348816,
+              "b": 0.9490196108818054,
+              "a": 1
+            },
+            "stops": [
+              {
+                "color": {
+                  "r": 0.20618556439876556,
+                  "g": 0.686274528503418,
+                  "b": 0.9789643883705139,
+                  "a": 1
+                },
+                "position": 0
+              },
+              {
+                "color": { "r": 0.95, "g": 0.7, "b": 0.1, "a": 0.85 },
+                "position": 0.35
+              },
+              {
+                "color": { "r": 0.4, "g": 0.1, "b": 0.95, "a": 0.7 },
+                "position": 0.7
+              },
+              {
+                "color": {
+                  "r": 0.0941176488995552,
+                  "g": 0.46666666865348816,
+                  "b": 0.9490196108818054,
+                  "a": 1
+                },
+                "position": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "images": [
+  ]
+}

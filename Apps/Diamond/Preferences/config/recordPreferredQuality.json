@@ -1,0 +1,6 @@
+{
+  "kind": "setting",
+  "type": "DERecordingQuality",
+  "storage_type": "NSInteger",
+  "default": "0"
+}

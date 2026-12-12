@@ -1,0 +1,201 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "builtins.fbs";
+include "ComponentReference.fbs";
+include "datakit.fbs";
+include "map.fbs";
+include "patch_kind.fbs";
+include "port_loop_behavior.fbs";
+include "resource.fbs";
+include "ResourceInfo.fbs";
+include "typekit.fbs";
+include "types.fbs";
+include "type_info.fbs";
+include "unstructured.fbs";
+include "value.fbs";
+include "variables.fbs";
+
+native_include "<diamond/core/map.h>";
+native_include "<diamond/foundation/builtins.h>";
+native_include "<diamond/foundation/flatbuffer_helpers.h>";
+native_include "<diamond/foundation/graph.h>";
+native_include "<diamond/foundation/subtypes.h>";
+native_include "<diamond/foundation/type_info.h>";
+native_include "<diamond/foundation/unstructured_schema_helpers.h>";
+
+attribute "diamond_cast";
+attribute "diamond_convert";
+attribute "diamond_map";
+attribute "diamond_type";
+attribute "folly_map";
+attribute "folly_set";
+
+namespace diamond.engine;
+
+table ConnectionF (diamond_type:"Connection") {
+  fromPatch:ulong (diamond_cast:"PatchID");
+  fromPort:ulong (diamond_cast:"PortID");
+  toPatch:ulong (diamond_cast:"PatchID");
+  toPort:ulong (diamond_cast:"PortID");
+}
+
+table ModelLayerF (diamond_type:"ModelLayer") {
+  identifier:ulong (diamond_cast:"PatchID");
+  sublayers:[ModelLayerF];
+  maskedLayers:[ModelLayerF];
+  layerIndex:ulong (deprecated);
+}
+
+table PortF (diamond_type:"Port") {
+  identifier:ulong = 0 (diamond_cast:"PortID");
+  tag:ulong = 0 (diamond_cast:"PortTag");
+  name:string;
+  typeInfo:TypeInfoF;
+  defaultValue:ValueF;
+  editorData:UnstructuredF (diamond_convert:".asMap()");
+  loopBehavior:PortLoopBehavior;
+  virtualPortID:ulong = 0 (diamond_cast:"PortID");
+}
+
+table PatchF (diamond_type:"Patch") {
+  identifier:ulong (diamond_cast:"PatchID");
+  builtin:Builtin;
+  prototype:string;
+  layerHierarchy:ModelLayerF;
+  name:string;
+  inputs:[PortF];
+  outputs:[PortF];
+  replaceableBuiltins:[string];
+  editorData:UnstructuredF (diamond_convert:".asMap()");
+  subpatches:[PatchF];
+  connections:[ConnectionF];
+  kind:PatchKind;
+  freezePortTag:ulong = 0 (deprecated);
+  componentReference:ComponentReferenceF;
+}
+
+table StringColorStyle {
+  first:string (key, required);
+  second:ColorStyleF;
+}
+
+table MapStringColorStyle (folly_map) {
+  value:[StringColorStyle];
+}
+
+table StringColorUsageStyle {
+  first:string (key, required);
+  second:ColorUsageStyleF;
+}
+
+table MapStringColorUsageStyle (folly_map) {
+  value:[StringColorUsageStyle];
+}
+
+table ColorKitF(diamond_native) {
+  version:ulong (diamond_cast:"UInteger");
+  colors:MapStringColorStyle;
+  colorUsages:MapStringColorUsageStyle;
+}
+
+table DesignSystemF(diamond_native) {
+  name:string;
+  shortName:string (deprecated);
+  typeKit:TypeKitF;
+  colorKit:ColorKitF;
+}
+
+table StringDesignSystem {
+  first:string (key, required);
+  second:DesignSystemF;
+}
+
+table MapStringDesignSystem (diamond_map) {
+  value:[StringDesignSystem];
+}
+
+table MetadataFileF(diamond_native) {
+  createdWith:string;
+  lastUpdatedWith:string;
+  createdTime:double;
+  previousIdentifier:string;
+}
+
+table IDResourceInfo {
+  first:ulong (key, diamond_cast:"ID");
+  second:ResourceInfoF;
+}
+
+table MapIDResourceInfo (folly_map) {
+  value:[IDResourceInfo];
+}
+
+table ComponentAndValuesF(diamond_native, diamond_equality) {
+  patch:PatchF;
+  values:MapIDValue;
+  resources:MapIDResourceInfo;
+}
+
+table StringComponentAndValues {
+  first:string (key, required);
+  second:ComponentAndValuesF;
+}
+
+table MapStringComponentAndValues (diamond_map) {
+  value:[StringComponentAndValues];
+}
+
+table StringExternalComponent {
+  first:string (key, required);
+  second:ExternalComponentF;
+}
+
+table MapStringExternalComponent (diamond_map) {
+  value:[StringExternalComponent];
+}
+
+table ExternalComponentF (diamond_native, diamond_equality) {
+  container:ComponentAndValuesF;
+  directDependencies:MapStringExternalComponent;
+  directDependencyComponentReferences:[ComponentReferenceF] (folly_set);
+}
+
+table OrigamiFile {
+  compatibilityVersion:int;
+  version:int;
+  rootResources:[ResourceInfoF];
+  rootValues:MapIDValue;
+  root:PatchF;
+  identifier:string;
+  styles:MapStringDesignSystem;
+  dataKit:DataKitF (deprecated);
+  variableDataItems:[VariableDataItemF] (deprecated);
+  variableValueItems:[VariableValueItemF];
+  metadata:MetadataFileF;
+  documentComponents:MapStringComponentAndValues;
+  cachedExternalComponents:MapStringExternalComponent;
+  componentSourceUUID:string;
+  // This stores all directly included external components and their recursive dependencies,
+  // but each external component only has references to their direct dependencies, so they
+  // have to be repopulated on load (while we expect them to be full).
+  externalComponents:[ExternalComponentF];
+  // This stores the references of the external components that are directly included in the
+  // file. This does not include any recursive direct dependencies. This is currently used to
+  // know what to repopulate cachedExternalComponents with from externalComponents.
+  directExternalComponentReferences:[ComponentReferenceF] (folly_set);
+}
+
+file_identifier "ORGM";
+root_type OrigamiFile;

@@ -1,0 +1,8 @@
+{
+  "name": "Strict Component Upgrade",
+  "description": "Whether to use strict equality when upgrading components from the library.",
+  "storage_key": "strictComponentUpgradeEquality2",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO"
+}

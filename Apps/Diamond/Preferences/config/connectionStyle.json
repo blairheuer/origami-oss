@@ -1,0 +1,26 @@
+{
+  "name": "Noodle Style",
+  "kind": "setting",
+  "type": "NSUInteger",
+  "default": "1",
+  "options": [
+    {
+      "name": "Thin-Straight",
+      "value": "0"
+    },
+    {
+      "name": "Thick-Wavy",
+      "value": "1"
+    },
+    {
+      "name": "Al Dente",
+      "value": "2"
+    },
+    {
+      "name": "Skeuo-mania!",
+      "value": "3"
+    }
+  ],
+  "window_category": "graph",
+  "window_section": "Noodle Style"
+}

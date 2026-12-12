@@ -1,0 +1,48 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "group",
+      "name": "Gradient Group",
+      "frame": { "x": 0, "y": 0, "width": 100, "height": 100 },
+      "visible": true,
+      "fill": {
+        "type": "gradient",
+        "gradient": {
+          "type": "linear",
+          "startPosition": { "x": 0.5, "y": 1 },
+          "endPosition": { "x": 0.5, "y": 0 },
+          "startColor": { "r": 0, "g": 0, "b": 0, "a": 0 },
+          "endColor": { "r": 0, "g": 0, "b": 0, "a": 1 },
+          "stops": [
+            { "color": { "r": 0, "g": 0, "b": 0, "a": 0 }, "position": 0 },
+            { "color": { "r": 0, "g": 0, "b": 0, "a": 0.75 }, "position": 0.75 },
+            { "color": { "r": 0, "g": 0, "b": 0, "a": 1 }, "position": 1 }
+          ]
+        }
+      },
+      "layers": []
+    },
+    {
+      "type": "group",
+      "name": "Image Group",
+      "frame": { "x": 120, "y": 0, "width": 100, "height": 100 },
+      "visible": true,
+      "fill": {
+        "type": "image",
+        "image": 0,
+        "behavior": "fill"
+      },
+      "layers": []
+    }
+  ],
+  "images": [
+    {
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+      "width": 1,
+      "height": 1,
+      "density": 1
+    }
+  ]
+}

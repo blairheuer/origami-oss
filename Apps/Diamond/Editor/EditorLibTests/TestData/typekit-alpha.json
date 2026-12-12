@@ -1,0 +1,73 @@
+{
+    "version" : 1,
+    "textStyleCategories" : [
+        {
+            "name" : "Heading",
+            "textStyles" : [
+                {
+                    "identifier" : "com.alpha.headline.xxlarge",
+                    "name" : "Headline - XX Large",
+                    "supportedColors" : ["com.alpha.color.text.primary","com.alpha.color.text.secondary"],
+                    "platformStyles" : {
+                        "iOS" : {
+                            "font" : "Arial",
+                            "size" : 26,
+                            "lineSpacing" : 28,
+                            "weight" : "Bold",
+                            "characterSpacing" : 1
+                        },
+                        "Android" : {
+                            "font" : "Roboto",
+                            "size" : 26,
+                            "lineSpacing" : 28,
+                            "weight" : "Bold",
+                            "characterSpacing" : 1
+                        }
+                    }
+                },
+                {
+                    "identifier" : "com.alpha.headline.xxsmall",
+                    "name" : "Headline - XX Small",
+                    "supportedColors" : ["com.alpha.color.text.primary","com.alpha.color.text.secondary"],
+                    "platformStyles" : {
+                        "iOS" : {
+                            "font" : "Arial",
+                            "size" : 13,
+                            "lineSpacing" : 14,
+                            "weight" : "Bold",
+                            "characterSpacing" : 0
+                        },
+                        "Android" : {
+                            "font" : "Roboto",
+                            "size" : 13,
+                            "lineSpacing" : 14,
+                            "weight" : "Bold",
+                            "characterSpacing" : 0
+                        }
+                    }
+                },
+                {
+                    "identifier" : "com.alpha.headline.xxmedium",
+                    "name" : "Headline - XX Medium",
+                    "supportedColors" : ["com.alpha.color.text.primary"],
+                    "platformStyles" : {
+                        "iOS" : {
+                            "font" : "Arial",
+                            "size" : 15,
+                            "lineSpacing" : 14,
+                            "weight" : "Bold",
+                            "characterSpacing" : 0
+                        },
+                        "Android" : {
+                            "font" : "Roboto",
+                            "size" : 15,
+                            "lineSpacing" : 14,
+                            "weight" : "Bold",
+                            "characterSpacing" : 0
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

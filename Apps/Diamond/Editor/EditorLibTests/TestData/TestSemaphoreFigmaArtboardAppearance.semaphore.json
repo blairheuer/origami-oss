@@ -1,0 +1,41 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "artboard",
+      "name": "Root frame",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 300
+      },
+      "clip": true,
+      "cornerRadius": 12,
+      "cornerSmoothing": 0.4,
+      "border": {
+        "type": "color",
+        "thickness": 3,
+        "position": "inside",
+        "color": {
+          "r": 0.25,
+          "g": 0.5,
+          "b": 0.75,
+          "a": 1
+        }
+      },
+      "fill": {
+        "type": "color",
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      },
+      "layers": []
+    }
+  ],
+  "images": []
+}

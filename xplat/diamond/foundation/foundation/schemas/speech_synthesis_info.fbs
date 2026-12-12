@@ -1,0 +1,125 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+include "PatchIndexPath.fbs";
+
+native_include "<diamond/foundation/types.h>";
+native_include "<diamond/foundation/types_schema_helpers.h>";
+
+attribute "diamond_native";
+attribute "diamond_equality";
+
+namespace diamond.engine;
+
+/// Languages supported by the Text-to-Speech patch.
+/// These languages are commonly available on both iOS and Android platforms.
+/// When a language is not available on a device, the system will fall back to
+/// the default language (typically English US or the device's system language).
+enum SpeechSynthesisLanguage:int {
+  /// Use the system's default language
+  Default = 0,
+  /// English (United States) - en-US
+  EnglishUS,
+  /// English (United Kingdom) - en-GB
+  EnglishGB,
+  /// English (Australia) - en-AU
+  EnglishAU,
+  /// Spanish (Spain) - es-ES
+  Spanish,
+  /// Spanish (Mexico) - es-MX
+  SpanishMX,
+  /// French (France) - fr-FR
+  French,
+  /// French (Canada) - fr-CA
+  FrenchCA,
+  /// German (Germany) - de-DE
+  German,
+  /// Italian (Italy) - it-IT
+  Italian,
+  /// Portuguese (Brazil) - pt-BR
+  Portuguese,
+  /// Portuguese (Portugal) - pt-PT
+  PortuguesePT,
+  /// Japanese (Japan) - ja-JP
+  Japanese,
+  /// Korean (Korea) - ko-KR
+  Korean,
+  /// Chinese Mandarin (Simplified, China) - zh-CN
+  ChineseMandarin,
+  /// Chinese Cantonese (Hong Kong) - zh-HK
+  ChineseCantonese,
+  /// Chinese (Taiwan) - zh-TW
+  ChineseTW,
+  /// Arabic (Saudi Arabia) - ar-SA
+  Arabic,
+  /// Hindi (India) - hi-IN
+  Hindi,
+  /// Russian (Russia) - ru-RU
+  Russian,
+  /// Dutch (Netherlands) - nl-NL
+  Dutch,
+  /// Swedish (Sweden) - sv-SE
+  Swedish,
+  /// Norwegian (Norway) - nb-NO
+  Norwegian,
+  /// Danish (Denmark) - da-DK
+  Danish,
+  /// Finnish (Finland) - fi-FI
+  Finnish,
+  /// Polish (Poland) - pl-PL
+  Polish,
+  /// Turkish (Turkey) - tr-TR
+  Turkish,
+  /// Greek (Greece) - el-GR
+  Greek,
+  /// Hebrew (Israel) - he-IL
+  Hebrew,
+  /// Thai (Thailand) - th-TH
+  Thai,
+  /// Vietnamese (Vietnam) - vi-VN
+  Vietnamese,
+  /// Indonesian (Indonesia) - id-ID
+  Indonesian,
+  /// Malay (Malaysia) - ms-MY
+  Malay,
+  /// Czech (Czech Republic) - cs-CZ
+  Czech,
+  /// Romanian (Romania) - ro-RO
+  Romanian,
+  /// Hungarian (Hungary) - hu-HU
+  Hungarian,
+  /// Ukrainian (Ukraine) - uk-UA
+  Ukrainian,
+  /// Catalan (Spain) - ca-ES
+  Catalan,
+  /// Slovak (Slovakia) - sk-SK
+  Slovak
+}
+
+table SpeechSynthesisRequestF(diamond_native, diamond_equality) {
+  indexPath:PatchIndexPathF;
+  text:string;
+  language:SpeechSynthesisLanguage;
+  voice:int;
+  play:bool;
+  reset:bool;
+}
+
+table SpeechSynthesisResponseF(diamond_native, diamond_equality) {
+  indexPath:PatchIndexPathF;
+  text:string;
+  rangeStart:int;
+  rangeLength:int;
+}

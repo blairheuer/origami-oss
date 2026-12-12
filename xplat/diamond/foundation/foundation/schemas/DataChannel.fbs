@@ -1,0 +1,144 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+include "unstructured.fbs";
+include "DataChannelEnums.fbs";
+include "PatchIndexPath.fbs";
+include "RawData.fbs";
+
+native_include "<folly/container/F14Map.h>";
+native_include "<diamond/foundation/types.h>";
+native_include "<diamond/foundation/types_schema_helpers.h>";
+native_include "<diamond/foundation/unstructured_schema_helpers.h>";
+native_include "<diamond/foundation/RawData_flatbuffers.h>";
+
+attribute "diamond_native";
+attribute "diamond_equality";
+attribute "folly_map";
+
+namespace diamond.engine;
+
+// Context information for DataChannelRequest and DataChannelResponse.
+table DataChannelContextF(diamond_native, diamond_equality) {
+  // The identifier for the connection. This should be the PatchIndexPath for
+  // the patch where the connection was made.
+  connectionID:PatchIndexPathF;
+  // The event that this request or response represents.
+  event:DataChannelEvent;
+}
+
+// Common information for a Connection event in a DataChannelRequest.
+table DataChannelConnectionRequestF(diamond_native, diamond_equality) {
+  // The service to use for this connection.
+  service:DataChannelService;
+  // The address to connect to. It is up to the service what this means, such
+  // as a URL, an IP address, or something else altogether.
+  address:string;
+  // The type of request to make.
+  action:DataChannelConnectionAction;
+}
+
+// Common information for a Connection event in a DataChannelResponse.
+table DataChannelConnectionResponseF(diamond_native, diamond_equality) {
+  // The status of the connection request.
+  status:DataChannelConnectionStatus;
+}
+
+// Common information for sending or receiving content.
+table DataChannelContentF(diamond_native, diamond_equality) {
+  // Indicates which other property to read from.
+  type:DataChannelContentType;
+
+  text:string;
+  json:UnstructuredF;
+  rawData:RawDataF;
+}
+
+// Common information for a Send event in a DataChannelRequest.
+table DataChannelSendRequestF(diamond_native, diamond_equality) {
+  // The content being sent.
+  content:DataChannelContentF;
+}
+
+// Common information for a Receive event in a DataChannelResponse.
+table DataChannelReceiveResponseF(diamond_native, diamond_equality) {
+  // The content being received.
+  content:DataChannelContentF;
+}
+
+// The information for all requests.
+// Includes sub-structs that are used for some services and events.
+table DataChannelRequestF(diamond_native, diamond_equality) {
+  context:DataChannelContextF;
+
+  // Generic info that can be passed to/from the service from the channel.
+  channelSpecificInfo:UnstructuredF;
+
+  connection:DataChannelConnectionRequestF;
+  send:DataChannelSendRequestF;
+}
+
+// The information for all responses.
+// Includes sub-structs that are used for some services and events.
+table DataChannelResponseF(diamond_native, diamond_equality) {
+  context:DataChannelContextF;
+
+  // Any error that came back as part of the response.
+  error:string;
+
+  // Generic info that can be passed to/from the service from the channel.
+  channelSpecificInfo:UnstructuredF;
+
+  connection:DataChannelConnectionResponseF;
+  receive:DataChannelReceiveResponseF;
+}
+
+// Map of ConnectionID (PatchIndexPath) to map of Event to Request
+table DataChannelEventRequest {
+  first:DataChannelEvent (key);
+  second:[DataChannelRequestF];
+}
+
+table MapDataChannelEventRequest (folly_map) {
+  value:[DataChannelEventRequest];
+}
+
+table DataChannelConnectionEventRequest {
+  first:PatchIndexPathF;
+  second:MapDataChannelEventRequest;
+}
+
+table MapDataChannelConnectionEventRequest (folly_map) {
+  value:[DataChannelConnectionEventRequest];
+}
+
+// Map of ConnectionID (PatchIndexPath) to map of Event to Response
+table DataChannelEventResponse {
+  first:DataChannelEvent (key);
+  second:[DataChannelResponseF];
+}
+
+table MapDataChannelEventResponse (folly_map) {
+  value:[DataChannelEventResponse];
+}
+
+table DataChannelConnectionEventResponse {
+  first:PatchIndexPathF;
+  second:MapDataChannelEventResponse;
+}
+
+table MapDataChannelConnectionEventResponse (folly_map) {
+  value:[DataChannelConnectionEventResponse];
+}

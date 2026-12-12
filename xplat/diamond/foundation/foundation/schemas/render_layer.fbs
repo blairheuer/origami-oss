@@ -1,0 +1,134 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+include "render_layer_enums.fbs";
+include "render_layer_settings.fbs";
+include "path.fbs";
+include "PatchIndexPath.fbs";
+include "layer_effects.fbs";
+include "gradient_color.fbs";
+
+native_include "<diamond/foundation/LoopDefs.h>";
+native_include "<diamond/foundation/render_layer.h>";
+native_include "<diamond/foundation/types.h>";
+
+attribute "diamond_type";
+attribute "diamond_cast";
+attribute "std_optional";
+attribute "diamond_convert";
+
+namespace diamond.engine;
+
+table RenderLayerF (diamond_type:"RenderLayer"){
+  type:RenderLayerType = DEFAULT;
+
+  layerPath:PatchIndexPathF;
+  parentLayerPath:PatchIndexPathF;
+
+  hitTest:bool = false;
+  wantsHover:bool = false;
+  isPartOfLayoutSystem:bool = false;
+
+  position:FloatVec3F;
+  relativeTo:FloatVec2F;
+  size:FloatVec2F;
+  pivot:FloatVec3F;
+  rotation:FloatVec3F;
+  backgroundColor:GradientColorF;
+
+  opacity:double = 1.0;
+  scaleDeprecated:double = 1.0 (deprecated);
+
+  contents:ulong = 0 (diamond_cast:"ID");
+
+  contentMode:ContentMode;
+  foregroundColor:GradientColorF;
+
+  particles:ParticleLayerF (std_optional);
+  shadow:ShadowSettingsF (std_optional);
+  stroke:StrokeSettingsF (std_optional);
+  path:PathF (std_optional);
+  gradient:GradientSettingsF (std_optional);
+  video:VideoSettingsF (std_optional);
+  blur:BlurSettingsF (std_optional);
+  text:TextSettingsF (std_optional);
+
+  masksToBounds:bool = true;
+  standardShape:StandardShape;
+  appliedSpacing:FloatVec2F (deprecated);
+  shouldSizeToParentWidth:bool = false;
+  shouldSizeToParentHeight:bool = false;
+  widthIsAuto:bool = false;
+  heightIsAuto:bool = false;
+  cornerRadius:FloatVec4F;
+  alignmentInsets:FloatVec4F;
+  origin:FloatVec2F;
+
+  lastDirtiedEngineFrame:long;
+
+  mapSnapshot:MapSnapshotSettingsF (std_optional);
+  blendMode:BlendMode;
+  contentLayerEffects:LayerEffectsF (std_optional);
+  // Zero selects circular corners; nonzero selects continuous corners.
+  smoothCorners:double = 0.0 (diamond_cast:"bool");
+
+  scale:FloatVec3F;
+  maskLayerPath:PatchIndexPathF;
+  reflectiveProps:UnstructuredF (diamond_convert:".asMap()");
+  embodiment:EmbodimentSettingsF (deprecated);
+
+  // 3D Scene Group properties
+  perspective:double = 500.0;
+  sceneOrigin:FloatVec3F;
+  sceneRotation:FloatVec3F;
+
+  // Computed by engine based on hierarchy
+  isInsideScene3DGroup:bool = false;
+
+  shader:ShaderSettingsF (std_optional);
+
+  isOcclusionCulled:bool = false;
+  cloneSourceLayerPath:PatchIndexPathF;
+  reflectiveContainerSmoothness:double = 40.0;
+  reflectiveContainerProps:UnstructuredF (diamond_convert:".asMap()");
+  reflectiveContainerGaussianRadius:double = 0.0;
+  reflectiveElementOperation:long = 0;
+  mapView:MapViewSettingsF (std_optional);
+
+  view3D:View3DSettingsF (std_optional);
+  model3DOrigin:FloatVec3F;
+  model3DOriginRotation:FloatVec3F;
+  model3DOriginScale:double = 1.0;
+  model3DOriginOrientation:long = 2;
+  model3DPlayback:Model3DPlaybackSettingsF (std_optional);
+  setup3D:bool = false;
+}
+
+table RenderLayerHierarchyF (diamond_type:"RenderLayerHierarchy"){
+  layerPath:PatchIndexPathF;
+  maskedLayers:[RenderLayerHierarchyF];
+  sublayers:[RenderLayerHierarchyF];
+
+  recursiveChildAddedOrDeletedFrame:long;
+}
+
+table RenderLayerSubHierarchyF (diamond_native) {
+  parentPath:PatchIndexPathF;
+  index:long;  //The position in the original hierarchy.
+  mask:bool;
+  subHierarchy:RenderLayerHierarchyF;
+}
+
+root_type RenderLayerF;

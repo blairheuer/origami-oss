@@ -1,0 +1,8 @@
+{
+  "name": "Zoom in on selection",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO",
+  "window_category": "canvas",
+  "window_section": "Canvas"
+}

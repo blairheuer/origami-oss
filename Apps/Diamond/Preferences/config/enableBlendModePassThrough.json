@@ -1,0 +1,13 @@
+{
+  "name": "Enable Blend Mode Pass-Through",
+  "description": "Allows blend modes inside transparent groups to continue blending with visible content behind the group.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "YES",
+  "viewer_enabled": true,
+  "studio_enabled": true,
+  "window_category": "experiments",
+  "window_section": "Rendering",
+  "viewer_window_category": "general",
+  "viewer_window_section": "Rendering"
+}

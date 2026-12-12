@@ -1,0 +1,11 @@
+{
+  "name": "Component Reference Enable Reads",
+  "description": "Reads from the new Component Reference model when possible.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "engine": true,
+  "external_override": "NO",
+  "restart_required": true,
+  "viewer_enabled": true
+}

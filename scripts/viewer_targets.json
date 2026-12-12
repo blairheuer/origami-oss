@@ -1,0 +1,220 @@
+{
+ "_comment": "Origami Viewer (iOS) build spec, merged into targets.json by gen_project.py --platform ios: the Viewer's own targets (Apps/OrigamiViewer), the iOS settings of shared libraries (ios_overrides: sources, frameworks), and files only one platform builds. Python 3.9 JSON, no comments.",
+ "roots": [
+  "Origami Viewer",
+  "OrigamiViewerTests"
+ ],
+ "deployment_target": "17.0",
+ "global_defines": [
+  "ORIGAMI_TARGET_VIEWER=1",
+  "HERMES_PARSE_FLOW=0",
+  "_LIBCPP_ENABLE_CXX20_REMOVED_ALLOCATOR_VOID_SPECIALIZATION"
+ ],
+ "debug_defines": [
+  "DEBUG=1",
+  "ENABLE_LOGGING=1"
+ ],
+ "swift_defines": [
+  "ORIGAMI_TARGET_VIEWER"
+ ],
+ "ios_only_files": [
+  "Apps/Diamond/Renderer/Renderer/Devices/Apple/DVTouchEventManager.*",
+  "Apps/Diamond/Renderer/Renderer/Devices/Apple/KeyEventManagerImpl.*",
+  "Apps/Diamond/Devices/Devices-iOS/*"
+ ],
+ "macos_only_files": [],
+ "ios_overrides": {
+  "Devices": {
+   "exclude": [
+    "Apps/Diamond/Devices/Devices-Mac/*"
+   ],
+   "srcs": [
+    "Apps/Diamond/Devices/Devices-iOS/FBAHPeertalkPeripheral.m"
+   ],
+   "public_headers": {
+    "Devices/FBAHPeertalkPeripheral.h": "Apps/Diamond/Devices/Devices-iOS/FBAHPeertalkPeripheral.h"
+   },
+   "resources": {}
+  },
+  "Renderer": {
+   "frameworks": [
+    "ARKit",
+    "CoreHaptics",
+    "CoreMotion",
+    "MobileCoreServices",
+    "UIKit"
+   ]
+  },
+  "Networking": {
+   "deps_remove": [
+    "EditorAnalytics"
+   ]
+  }
+ },
+ "targets": {
+  "xplat_ViewerCore": {
+   "type": "library",
+   "kind": "xplat",
+   "srcs": [
+    "xplat/diamond/ViewerCore/ViewerCore/DVDeviceFallbackInfo.cpp"
+   ],
+   "public_headers": {
+    "diamond/ViewerCore/DVDeviceFallbackInfo.h": "xplat/diamond/ViewerCore/ViewerCore/DVDeviceFallbackInfo.h"
+   },
+   "cflags": [
+    "-Wno-global-constructors"
+   ],
+   "deps": [
+    "xplat_foundation"
+   ]
+  },
+  "OrigamiPlayer": {
+   "type": "library",
+   "kind": "objc",
+   "glob": {
+    "root": "Apps/OrigamiViewer/Player",
+    "srcs": [
+     "*.mm"
+    ],
+    "headers": [
+     "*.h"
+    ],
+    "public_headers": [
+     "DVRendererViewController.h",
+     "DVRendererDisplayStyle.h",
+     "DVMirroringListener.h",
+     "DVPlayerEnvironment.h",
+     "DVPrototypeFiles.h"
+    ]
+   },
+   "header_prefix": "OrigamiPlayer",
+   "modular": true,
+   "module_name": "OrigamiPlayer",
+   "cflags": [
+    "-Wno-nullable-to-nonnull-conversion",
+    "-Wno-block-capture-autoreleasing",
+    "-Wno-global-constructors",
+    "-Wno-nullability-completeness"
+   ],
+   "frameworks": [
+    "Foundation",
+    "UIKit",
+    "AVFoundation"
+   ],
+   "deps": [
+    "Renderer",
+    "RendererBase",
+    "EngineBridge",
+    "EngineTypeAdapter",
+    "Devices",
+    "Networking",
+    "Common",
+    "Model",
+    "Utils",
+    "DDefines",
+    "Log",
+    "DEReportObjC",
+    "DiamondPreferences",
+    "xplat_Engine",
+    "xplat_EngineAPI",
+    "xplat_DeviceClient",
+    "xplat_dispatch",
+    "xplat_foundation",
+    "xplat_text",
+    "xplat_LiveSocket",
+    "xplat_zip",
+    "xplat_ViewerCore",
+    "peertalk",
+    "zipzap"
+   ],
+   "external": [
+    "folly",
+    "boost"
+   ]
+  },
+  "OrigamiViewerCore": {
+   "type": "library",
+   "kind": "objc",
+   "swift": true,
+   "module_name": "OrigamiViewerCore",
+   "header_prefix": "OrigamiViewerCore",
+   "glob": {
+    "root": "Apps/OrigamiViewer/Core",
+    "srcs": [
+     "*.swift"
+    ]
+   },
+   "swift_version": "5",
+   "frameworks": [
+    "Foundation"
+   ],
+   "deps": []
+  },
+  "Origami Viewer": {
+   "type": "application",
+   "module_name": "OrigamiViewer",
+   "swift_version": "5",
+   "glob": {
+    "root": "Apps/OrigamiViewer/App",
+    "srcs": [
+     "*.swift"
+    ]
+   },
+   "frameworks": [
+    "SwiftUI",
+    "UIKit",
+    "UniformTypeIdentifiers"
+   ],
+   "deps": [
+    "OrigamiPlayer",
+    "OrigamiViewerCore"
+   ],
+   "info_plist": "Apps/OrigamiViewer/App/Info.plist",
+   "bundle_id": "$(ORIGAMI_BUNDLE_ID_PREFIX).viewer",
+   "app_icon": "AppIcon",
+   "resources": {
+    "files": [
+     "$(GEN)/Resources/Licenses.rtf",
+     "Apps/Diamond/Viewer/Resources/Origami-Icon-Public.png",
+     "Apps/Diamond/Viewer/Resources/Origami-Icon-Public@2x.png",
+     "Apps/Diamond/Viewer/Resources/Origami-Icon-Public@3x.png",
+     "Apps/Diamond/Viewer/Resources/cable-icon.png",
+     "Apps/Diamond/Viewer/Resources/cable-icon@2x.png",
+     "Apps/Diamond/Viewer/Resources/cable-icon@3x.png",
+     "Apps/Diamond/Viewer/Resources/ic-Home-Settings@1x.png",
+     "Apps/Diamond/Viewer/Resources/ic-Home-Settings@2x.png",
+     "Apps/Diamond/Viewer/Resources/ic-Home-Settings@3x.png",
+     "Apps/Diamond/Viewer/Resources/ic-Card-Ellipse@1x.png",
+     "Apps/Diamond/Viewer/Resources/ic-Card-Ellipse@2x.png",
+     "Apps/Diamond/Viewer/Resources/ic-Card-Ellipse@3x.png",
+     "Apps/Diamond/Viewer/Resources/iphone7_mask.png",
+     "Apps/Diamond/Viewer/Resources/iphone7_mask@2x.png"
+    ],
+    "dirs": [
+     "Apps/Diamond/Viewer/Resources/Samples"
+    ],
+    "asset_catalogs": [
+     "Apps/Diamond/Viewer/FlavorAssets/ExternalProduction/AppIcon.icon"
+    ]
+   }
+  },
+  "OrigamiViewerTests": {
+   "type": "test",
+   "swift_version": "5",
+   "module_name": "OrigamiViewerTests",
+   "glob": {
+    "root": "Apps/OrigamiViewer/Tests",
+    "srcs": [
+     "*.swift"
+    ]
+   },
+   "frameworks": [
+    "Foundation",
+    "XCTest"
+   ],
+   "deps": [
+    "OrigamiViewerCore"
+   ]
+  }
+ }
+}

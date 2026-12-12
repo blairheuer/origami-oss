@@ -1,0 +1,11 @@
+{
+  "name": "Wash background color",
+  "description": "Customize the color that appears behind the device when the device chrome is visible.",
+  "storage_key": "viewerBackgroundColor2",
+  "kind": "setting",
+  "type": "NSColor *",
+  "default": "[NSKeyedArchiver archivedDataWithRootObject:[NSColor colorWithRed:1.0 green:1.0 blue:1.0 alpha:1.0] requiringSecureCoding:NO error:nil]",
+  "window_category": "viewer",
+  "window_section": "Appearance",
+  "should_log": false
+}

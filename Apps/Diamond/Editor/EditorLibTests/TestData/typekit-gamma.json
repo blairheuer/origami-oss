@@ -1,0 +1,57 @@
+{
+    "version" : 1,
+    "textStyleCategories" : [
+        {
+            "name" : "Heading Large",
+            "textStyles" : [
+                {
+                    "identifier" : "com.gamma.text",
+                    "name" : "Headline - XX Large",
+                    "supportedColors" : ["com.gamma.color.text.primary","com.gamma.color.text.secondary"],
+                    "platformStyles" : {
+                        "Android" : {
+                            "font" : "Roboto",
+                            "size" : 26,
+                            "lineSpacing" : 28,
+                            "weight" : "Bold",
+                            "characterSpacing" : 1
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name" : "Heading Other",
+            "textStyles" : [
+                {
+                    "identifier" : "com.gamma.headline.xxsmall",
+                    "name" : "Headline - XX Small",
+                    "supportedColors" : ["com.gamma.color.text.primary","com.gamma.color.text.secondary"],
+                    "platformStyles" : {
+                        "Android" : {
+                            "font" : "Roboto",
+                            "size" : 13,
+                            "lineSpacing" : 14,
+                            "weight" : "Bold",
+                            "characterSpacing" : 0
+                        }
+                    }
+                },
+                {
+                    "identifier" : "com.gamma.headline.xxmedium",
+                    "name" : "Headline - XX Medium",
+                    "supportedColors" : ["com.gamma.color.text.primary","com.gamma.color.text.secondary"],
+                    "platformStyles" : {
+                        "Android" : {
+                            "font" : "Roboto",
+                            "size" : 15,
+                            "lineSpacing" : 14,
+                            "weight" : "Bold",
+                            "characterSpacing" : 0
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

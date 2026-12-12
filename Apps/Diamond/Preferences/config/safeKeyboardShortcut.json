@@ -1,0 +1,10 @@
+{
+  "name": "Use Option key as modifier",
+  "description": "For example, press \"Option + T\", instead of only \"T\" to insert a Transition patch.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO",
+  "external_default": "YES",
+  "window_category": "graph",
+  "window_section": "Insert"
+}

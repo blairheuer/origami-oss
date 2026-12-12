@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "id" : "color",
+  "description": "Represents a single color or color variant",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "documentationURL": {
+      "description": "A url to a human-readable webpage with more in-depth documentation for this color",
+      "pattern": "^https?://[^\\s/$.?#].[^\\s]*$",
+      "type": ["string", "null"]
+    },
+    "identifier": {
+      "description": "A reverse domain name-style id uniquely identifying the color, eg. fig.color.ui.core.blue",
+      "type": "string"
+    },
+    "name": {
+      "description": "A human-friendly canonical name for the color or variant within the group, eg. \"Blue\" or \"Tint 30\"",
+      "type": "string"
+    },
+    "rgba": {
+      "$ref": "rgba"
+    },
+    "usage": {
+      "description": "A short description of how the color should be used, restrictions, etc.",
+      "type": "string"
+    },
+    "variants": {
+      "oneOf": [{
+        "type": "array",
+        "items": {
+          "$ref": "color"
+        }
+      }, {
+        "type": "null"
+      }]
+    }
+  },
+  "required": ["identifier", "name", "rgba"]
+}

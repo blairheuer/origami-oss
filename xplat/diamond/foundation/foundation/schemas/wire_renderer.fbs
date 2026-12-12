@@ -1,0 +1,407 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "Bluetooth.fbs";
+include "DataChannel.fbs";
+include "PatchIndexPath.fbs";
+include "RawData.fbs";
+include "ResourceInfo.fbs";
+include "audio_metering_info.fbs";
+include "audio_streaming_info.fbs";
+include "client_buttons.fbs";
+include "device_info.fbs";
+include "device_orientation.fbs";
+include "face.fbs";
+include "game_controller.fbs";
+include "graph.fbs";
+include "location_info.fbs";
+include "log.fbs";
+include "map.fbs";
+include "media_capture.fbs";
+include "mouse_cursor.fbs";
+include "open_url_info.fbs";
+include "path.fbs";
+include "photo_library.fbs";
+include "render_browser.fbs";
+include "render_capture.fbs";
+include "render_haptic.fbs";
+include "render_layer_enums.fbs";
+include "render_motion.fbs";
+include "render_sound.fbs";
+include "render_state.fbs";
+include "render_text_input.fbs";
+include "resource.fbs";
+include "sg_emg_gesture_state.fbs";
+include "smart_glasses_info.fbs";
+include "spark_player_info.fbs";
+include "speech_synthesis_info.fbs";
+include "world_tracking_info.fbs";
+include "timed_asset_info.fbs";
+include "touch.fbs";
+include "types.fbs";
+include "value.fbs";
+
+native_include "<diamond/foundation/flatbuffer_helpers.h>";
+native_include "<diamond/foundation/unstructured_schema_helpers.h>";
+native_include "<diamond/foundation/wire_response_structs.h>";
+native_include "<diamond/foundation/LoopDefs.h>";
+native_include "<folly/container/F14Set.h>";
+
+attribute "diamond_type";
+attribute "diamond_cast";
+attribute "diamond_native";
+attribute "folly_set";
+attribute "std_optional";
+
+namespace diamond.engine;
+
+enum WireRendererRequestType:ubyte {
+  UNKNOWN = 0,
+  GET_LAYERS,
+  GET_SOUNDS,
+  GET_MEDIA_CAPTURES,
+  GET_RESOURCE,
+  GET_CONFIG,
+  PUT_RESOURCE,
+  UPDATE_CLIENT_STATE,
+  STEP_FRAME,
+  FORCE_PRIMARY,
+  SET_RENDER_DISABLED_ARTBOARDS,
+  OBSERVE_EXECUTION,
+  STOP_OBSERVING_EXECUTION,
+  GET_GPS_SETTINGS,
+  GET_MOUSE_CURSOR,
+  GET_SPARK_PLAYER_INFO, // Deprecated
+  OPEN_URL,
+  GET_SMART_GLASSES_INFO, // Deprecated
+  GET_MOTION_DATA_INFO,
+  GET_DATA_CHANNEL_INFO,
+  GET_BLUETOOTH_INFO,
+  GET_SPEECH_SYNTHESIS_INFO,
+  GET_WORLD_TRACKING_INFO,
+  SNAPSHOT_EXECUTION,
+}
+
+table WireGetLayersRequestF (diamond_native){
+  frameRenderTime:double;
+  partial:bool = false;
+  lastRenderedFrame:long; // Tell the engine which frame you last saw, so it can send back only the changed layers since then
+}
+
+table WireGetLayersResponseF (diamond_type: "WireGetLayersResponse"){
+  info:RendererBrowserInfoF;
+  textInput:RendererTextInputStatusF;
+  engineFrameNumber:long;
+  deviceOrientationState:DeviceOrientationStateF;
+  renderState:RenderStateF;
+  renderLayerDiff:RenderLayersDiffF (std_optional);
+}
+
+table WireGetSoundsRequestF (diamond_native){
+  o_:ubyte;
+}
+
+table WireGetSoundsResponseF  (diamond_native){
+  sounds:PlayingSoundsF;
+  haptics:[HapticSettingsF];
+}
+
+table WireGetMediaCapturesRequestF (diamond_native){
+  o_:ubyte;
+}
+
+table WireGetMediaCapturesResponseF (diamond_native){
+  mediaCaptures:MediaCapturesF;
+  needsPhotoLibrary:bool;
+  imageDetectorRequests:MapPatchIndexPathImageDetectorRequest;
+  audioMeteringRequests:[PatchIndexPathF] (folly_set);
+}
+
+table WireGetGPSSettingsRequestF (diamond_native){
+  o_:ubyte;
+}
+
+table WireGetGPSSettingsResponseF (diamond_native){
+  needsGPS:bool;
+}
+
+table WireGetMotionDataInfoRequestF (diamond_native){
+  o_:ubyte;
+}
+
+table WireGetMotionDataInfoResponseF (diamond_native){
+  needsDeviceMotionData:bool;
+  needsHeadphoneMotionData:bool;
+}
+
+table WireGetMouseCursorRequestF (diamond_native){
+  o_:ubyte;
+}
+
+table WireGetMouseCursorResponseF (diamond_native){
+  cursorInfo:MouseCursorInfoF;
+}
+
+table WireGetSparkPlayerInfoRequestF (diamond_native){
+  o_:ubyte (deprecated);
+}
+
+table WireGetSparkPlayerInfoResponseF (diamond_native){
+  sparkPlayerInfo:MapPatchIndexPathSparkPlayerRequest (deprecated);
+}
+
+table WireGetSmartGlassesInfoRequestF (diamond_native){
+  o_:ubyte (deprecated);
+}
+
+table WireGetDataChannelInfoRequestF (diamond_native){
+  o_:ubyte;
+}
+
+table WireGetSmartGlassesInfoResponseF (diamond_native){
+  smartGlassesInfo:[SmartGlassesRequestF] (deprecated);
+}
+
+table WireGetDataChannelInfoResponseF (diamond_native){
+  dataChannelInfo:MapDataChannelConnectionEventRequest;
+}
+
+table WireGetBluetoothInfoRequestF (diamond_native) {
+  o_:ubyte;
+}
+
+table WireGetBluetoothInfoResponseF (diamond_native) {
+  scanPeripherals:bool;
+}
+
+table WireGetSpeechSynthesisInfoRequestF (diamond_native) {
+  o_:ubyte;
+}
+
+table WireGetSpeechSynthesisInfoResponseF (diamond_native) {
+  speechSynthesisRequests:[SpeechSynthesisRequestF];
+}
+
+table WireGetWorldTrackingInfoRequestF (diamond_native) {
+  o_:ubyte;
+}
+
+table WireGetWorldTrackingInfoResponseF (diamond_native) {
+  worldTrackingRequests:[WorldTrackingRequestF];
+}
+
+table WireGetResourceRequestF (diamond_native){
+  opaque:ulong (diamond_cast:"ID");
+  includeData:bool;
+  byteOffset:ulong (diamond_cast:"SizeType");
+  byteLimit:ulong (diamond_cast:"SizeType");
+}
+
+table WireGetResourceResponseF (diamond_type: "WireGetResourceResponse"){
+  type:WireResourceType;
+  opaque:ulong (diamond_cast:"ID");
+  resourceSize:ulong (diamond_cast:"UInteger");
+  image:ImageResourceDataF;
+  video:VideoResourceDataF;
+  sound:SoundResourceDataF;
+  keyframes:KeyframesResourceDataF;
+  illustration:IllustrationResourceData (deprecated);
+  effect:SparkEffectResourceDataF (deprecated);
+  lottie:LottieAnimationResourceDataF;
+}
+
+table WirePutResourceRequestF (diamond_native){
+  type:WireResourceType;
+  opaque:ulong (diamond_cast:"ID");
+  recorderPath:PatchIndexPathF;
+  captureRequestNum:long (diamond_cast:"Integer");
+  image:ImageResourceDataF;
+  video:VideoResourceDataF;
+  sound:SoundResourceDataF;
+  keyframes:KeyframesResourceDataF;
+  illustration:IllustrationResourceData (deprecated);
+  effect:SparkEffectResourceDataF (deprecated);
+  lottie:LottieAnimationResourceDataF;
+}
+
+table WirePutResourceResponseF (diamond_native){
+  needsData:bool;
+}
+
+table WireStepRequestF (diamond_native){
+  o_:ubyte;
+}
+
+table WireStepResponseF (diamond_native){
+  o_:ubyte;
+}
+
+table WireRendererUpdateInputRequestF (diamond_native){
+  isPrimary:bool;
+  currentTouches:[TouchF];
+  trackpadTouches:[TouchF];
+  keysDown:[string];
+  clientButtons:ClientButtonsF (std_optional);
+  mousePosition:TouchF (std_optional);
+  mouseHovers:[TouchF];
+  motion:RendererMotionInfoF (std_optional);
+  gameController:GameControllerF (std_optional);
+  textInput:RendererTextInputF (std_optional);
+  deviceOrientation:DeviceOrientation;
+  interfaceOrientation:InterfaceOrientation;
+  photoLibrary:PhotoLibraryF;
+  locationInfo:LocationInfoF;
+  appearance:DeviceAppearance;
+  frameNumber:long;
+  timedAssetInfos:MapPatchIndexPathTimedAssetInfo;
+  audioMeteringInfos:MapPatchIndexPathAudioMeteringInfo;
+  audioStreamingInfos:MapPatchIndexPathAudioStreamingInfo;
+  mouseScrollingDelta:FloatVec2F;
+  detectedFeatures:MapPatchIndexPathDetectedFeature;
+  sparkPlayerResponses:MapPatchIndexPathSparkPlayerResponse (deprecated);
+  openURLResponse:OpenURLResponseF;
+  headphoneMotion:RendererMotionInfoF (std_optional);
+  smartGlassesResponses:MapIPAddressSmartGlassesResponse (deprecated);
+  dataChannelResponses:MapDataChannelConnectionEventResponse;
+  bluetoothInfo:BluetoothInfoF;
+  sgEmgGestureState:SgEmgGestureStateF (std_optional);
+  speechSynthesisResponses:[SpeechSynthesisResponseF];
+  worldTrackingResponses:[WorldTrackingResponseF];
+  mapViewOutputs:MapPatchIndexPathMapViewOutput;
+}
+
+table WireRendererSetTouchesResponseF (diamond_native) {
+  o_:ubyte;
+}
+
+table WireGetConfigRequestF (diamond_native){
+  o_:ubyte;
+}
+
+table WireGetConfigResponseF (diamond_native){
+  config:UnstructuredF;
+}
+
+table WireSetRenderDisabledArtboardsRequestF (diamond_native){
+  shouldRenderDisabledArtboards:bool;
+}
+
+table WireEvaluatorObserveExecutionRequestF (diamond_native){
+  evaluatorID:ulong;
+  fullLoopPorts:[ulong] (folly_set);
+  loopIndex:ulong (diamond_cast:"LoopIndex");
+  instancePath:PatchIndexPathF;
+}
+
+// A one-off read of the current values of one container instance, for tools such as the MCP server. Unlike
+// OBSERVE_EXECUTION it leaves the editor's value observer and the pending console messages alone.
+table WireEvaluatorSnapshotExecutionRequestF (diamond_native){
+  evaluatorID:ulong;
+  instancePath:PatchIndexPathF;
+  loopIndex:ulong (diamond_cast:"LoopIndex");
+  fullLoopPorts:[ulong] (folly_set);
+}
+
+table WireEvaluatorSnapshotExecutionResponseF (diamond_native){
+  // False when the request is for another evaluator or the instance is not running.
+  found:bool;
+  frameNumber:long (diamond_cast:"FrameNumber");
+  portValues:MapIDValue;
+  fullLoopValues:MapIDLoop;
+  loopedPortIDs:[ulong] (folly_set);
+  patchLoopCounts:MapIDLoopCount;
+  layerLoopCounts:MapIDLoopCount;
+  errorPatches:[ulong] (folly_set);
+}
+
+table WireGetOpenURLRequestF (diamond_native){
+  url:string;
+}
+
+table WireGetOpenURLResponseF (diamond_native){
+  url:string;
+}
+
+table WireEvaluatorObserveExecutionResponseF (diamond_native){
+  portValues:MapIDValue;
+  fullLoopValues:MapIDLoop;
+  patchLoopCounts:MapIDLoopCount;
+  layerLoopCounts:MapIDLoopCount;
+  backwardsEdges:[ConnectionF];
+  errorPatches:[ulong] (folly_set);
+  consoleLogMessages:[WireConsoleMessageF];
+  removedValues:[ulong] (folly_set);
+  loopedPortIDs:[ulong] (folly_set);
+  evaluationTimes:MapIDFloat;
+}
+
+table WireRendererRequestF (diamond_native){
+  requestId:ulong (diamond_cast:"WireRequestID");
+  requestType:WireRendererRequestType;
+  currentTime:double (diamond_cast:"Float");
+  measurePerformance:bool;
+
+  getLayersRequest:WireGetLayersRequestF;
+  getSoundsRequest:WireGetSoundsRequestF;
+  getMediaCapturesRequest:WireGetMediaCapturesRequestF;
+  getResourceRequest:WireGetResourceRequestF;
+  putResourceRequest:WirePutResourceRequestF;
+  stepRequest:WireStepRequestF;
+  updateInputRequest:WireRendererUpdateInputRequestF;
+  getConfigRequest:WireGetConfigRequestF;
+  setRenderDisabledArtboardsRequest:WireSetRenderDisabledArtboardsRequestF;
+  observeExecutionRequest:WireEvaluatorObserveExecutionRequestF;
+  getGPSSettingsRequest:WireGetGPSSettingsRequestF;
+  getMotionDataInfoRequest:WireGetMotionDataInfoRequestF;
+  getMouseCursorRequest:WireGetMouseCursorRequestF;
+  getSparkPlayerRequest:WireGetSparkPlayerInfoRequestF (deprecated);
+  getOpenURLRequest:WireGetOpenURLRequestF;
+  getSmartGlassesRequest:WireGetSmartGlassesInfoRequestF (deprecated);
+  getDataChannelRequest:WireGetDataChannelInfoRequestF;
+  getBluetoothRequest:WireGetBluetoothInfoRequestF;
+  getSpeechSynthesisRequest:WireGetSpeechSynthesisInfoRequestF;
+  getWorldTrackingRequest:WireGetWorldTrackingInfoRequestF;
+  snapshotExecutionRequest:WireEvaluatorSnapshotExecutionRequestF;
+}
+
+table WireRendererResponseF (diamond_native){
+  requestId:ulong (diamond_cast:"WireRequestID");
+  requestType:WireRendererRequestType;
+  isPrimary:bool;
+  currentTime:double (diamond_cast:"Float");
+  performanceMeasurements:MapStringFloat;
+
+  getLayersResponse:WireGetLayersResponseF;
+  getSoundsResponse:WireGetSoundsResponseF;
+  getMediaCapturesResponse:WireGetMediaCapturesResponseF;
+  getResourceResponse:WireGetResourceResponseF;
+  putResourceResponse:WirePutResourceResponseF;
+  stepResponse:WireStepResponseF;
+  setTouchesResponse:WireRendererSetTouchesResponseF;
+  getConfigResponse:WireGetConfigResponseF;
+  observeExecutionResponse:WireEvaluatorObserveExecutionResponseF;
+  getGPSSettingsResponse:WireGetGPSSettingsResponseF;
+  getMotionDataInfoResponse:WireGetMotionDataInfoResponseF;
+  getMouseCursorResponse:WireGetMouseCursorResponseF;
+  getSparkPlayerResponse:WireGetSparkPlayerInfoResponseF (deprecated);
+  getOpenURLResponse:WireGetOpenURLResponseF;
+  getSmartGlassesResponse:WireGetSmartGlassesInfoResponseF (deprecated);
+  getDataChannelResponse:WireGetDataChannelInfoResponseF;
+  getBluetoothResponse:WireGetBluetoothInfoResponseF;
+  getSpeechSynthesisResponse:WireGetSpeechSynthesisInfoResponseF;
+  getWorldTrackingResponse:WireGetWorldTrackingInfoResponseF;
+  snapshotExecutionResponse:WireEvaluatorSnapshotExecutionResponseF;
+}
+
+root_type WireRendererUpdateInputRequestF;

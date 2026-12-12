@@ -1,0 +1,7 @@
+{
+  "kind": "setting",
+  "type": "NSSet<NSString *> *",
+  "should_log": false,
+  "default": "@[]",
+  "comment": "NOTE: Default is an array because we store sets as arrays in user defaults."
+}

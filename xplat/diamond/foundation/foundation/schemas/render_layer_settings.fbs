@@ -1,0 +1,189 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+include "types.fbs";
+include "unstructured.fbs";
+include "render_layer_enums.fbs";
+include "text_attributes.fbs";
+include "gradient_color.fbs";
+
+native_include "<diamond/foundation/render_layer_settings.h>";
+native_include "<diamond/foundation/text_settings.h>";
+native_include "<diamond/foundation/types_schema_helpers.h>";
+native_include "<diamond/foundation/unstructured_schema_helpers.h>";
+
+attribute "diamond_cast";
+attribute "diamond_equality";
+attribute "diamond_native";
+attribute "diamond_default";
+
+namespace diamond.engine;
+
+table StrokeSettingsF (diamond_native, diamond_equality){
+  strokeColor:GradientColorF;
+  strokeWidth:double = 0.;
+  strokeStart:double = 0.;
+  strokeEnd:double = 1.;
+  lineCap:LineCap = Butt;
+  borderPosition:BorderPosition = Center;
+  lineJoin:LineJoin = Miter;
+}
+
+table GradientSettingsF (diamond_native, diamond_equality){
+  gradient:GradientColorF;
+  // locations:[double] (deprecated);
+  // startPosition:FloatVec2F (deprecated);
+  // endPosition:FloatVec2F (deprecated);
+  // type:GradientType (deprecated);
+}
+
+table ShadowSettingsF (diamond_native, diamond_equality){
+  opacity:double;
+  radius:double;
+  offset:FloatVec2F;
+  color:GradientColorF;
+}
+
+table MapSnapshotSettingsF (diamond_native, diamond_equality){
+  center:FloatVec2F;
+  span:FloatVec2F;
+  showPointsOfInterest:bool = true;
+  appearance:AppearanceTheme = Default;
+}
+
+table MapViewSettingsF (diamond_native, diamond_equality){
+  center:FloatVec2F;
+  span:FloatVec2F;
+  annotations:UnstructuredF;
+  configuration:MapViewConfiguration = Standard;
+  showPointsOfInterest:bool = true;
+  showScale:bool = false;
+  showCompass:bool = true;
+  userLocationMode:MapViewUserLocationMode = Off;
+  appearance:AppearanceTheme = Default;
+}
+
+table ParticleLayerF (diamond_native, diamond_equality){
+  lifetime:double;
+  birthrate:double;
+  velocity:double;
+  velocityRange:double;
+  angle:double;
+  angleRange:double;
+  acceleration:FloatVec3F;
+  colorChange:GradientColorF;
+  scaleChange:double;
+  randomSeed:uint;
+}
+
+table BlurSettingsF (diamond_native, diamond_equality){
+  radius:double;
+  saturation:double;
+  marginWidth:double;
+  scale:double;
+}
+
+table TextSettingsF (diamond_type:"TextSettings"){
+  text:string;
+  fontName:string;
+  fontSize:double = 30.0;
+  characterSpacing:double = -10000.0;
+  lineHeight:double = 0.0;
+  paragraphSpacing:double = 0;
+  alignment:TextAlignment;
+  verticalAlignment:VerticalAlignment;
+  decoratorStyle:TextDecoratorStyle;
+  textTransform:TextTransformType;
+  link:string;
+  attributes:TextAttributesF;
+  truncation:TextTruncation;
+}
+
+table VideoSettingsF (diamond_native, diamond_equality){
+  currentTime:double;
+  duration:double;
+  naturalSize:FloatVec2F;
+  playing:bool;
+  scrubbing:bool;
+  rate:double;
+  volume:double;
+  loop:bool;
+  playbackType:VideoPlaybackType;
+  HLSURL:string;
+  vectorData:UnstructuredF;
+  scrubTime:double;
+}
+
+table EmbodimentSettingsF { // Deprecated
+  time:double (deprecated);
+  outerDistortionIntensity:double (deprecated);
+  innerDistortionIntensity:double (deprecated);
+  innerWaviness:FloatVec3F (deprecated);
+  outerWaviness:FloatVec3F (deprecated);
+  circleProgress:double (deprecated);
+  speeds:[double] (deprecated);
+  outerBlurRadius:double (deprecated);
+  innerBlurRadius:double (deprecated);
+  fullScale:double (deprecated);
+  outerScale:FloatVec3F (deprecated);
+  innerScale:FloatVec3F (deprecated);
+  gradientPosition:FloatVec3F (deprecated);
+  blobOpacity:[double] (deprecated);
+  defaultLayerRotation:double (deprecated);
+  respondingEdgeBlur:double (deprecated);
+  disconnectedOverlayOpacity:double (deprecated);
+  maskOpacity:double (deprecated);
+  activeBlob:int (deprecated);
+  wireframeOpacity:double (deprecated);
+  fillOpacity:double (deprecated);
+  baseColor:GradientColorF (deprecated);
+  colorBackground:GradientColorF (deprecated);
+  colorAccent1a:GradientColorF (deprecated);
+  colorAccent1b:GradientColorF (deprecated);
+  colorAccent1c:GradientColorF (deprecated);
+  colorAccent2a:GradientColorF (deprecated);
+  colorAccent2b:GradientColorF (deprecated);
+  colorAccent2c:GradientColorF (deprecated);
+  viewScale:double (deprecated);
+}
+
+table ShaderSettingsF (diamond_native, diamond_equality) {
+  skslSource:string;    // Canonical SKSL shader source code
+  metalSource:string;   // Generated Metal shader source code
+  uniforms:UnstructuredF;  // Uniform values from dynamic inputs
+}
+
+table View3DSettingsF (diamond_native, diamond_equality) {
+  imageBasedLightingId:ulong (diamond_cast:"ID");
+  imageBasedLightingIntensity:double = 1.0;
+  showImageBasedLightingBackground:bool = false;
+  cameraProjectionType:int = 0;
+  fieldOfView:double = 60.0;
+  cameraNear:double = 0.0;
+  cameraFar:double = 0.0;
+  cameraPosition:FloatVec3F;
+  cameraRotation:FloatVec3F;
+  imageBasedLightingEnabled:bool = true;
+}
+
+table Model3DPlaybackSettingsF (diamond_native, diamond_equality) {
+  playing:bool = true;
+  rate:double = 1.0;
+  loop:bool = true;
+  scrubbing:bool = false;
+  scrubTime:double = 0.0;
+  animationIndex:long = 0;
+}
+
+root_type ParticleLayerF;

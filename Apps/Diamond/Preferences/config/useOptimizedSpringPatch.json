@@ -1,0 +1,15 @@
+{
+  "name": "Use Optimized Spring Patch",
+  "description": "A test of a new Spring Animation that is faster.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "YES",
+  "external_override": "YES",
+  "engine": true,
+  "restart_required": true,
+  "viewer_enabled": true,
+  "viewer_window_category": "general",
+  "viewer_window_section": "debug",
+  "viewer_window_internal_only": true,
+  "studio_enabled": false
+}

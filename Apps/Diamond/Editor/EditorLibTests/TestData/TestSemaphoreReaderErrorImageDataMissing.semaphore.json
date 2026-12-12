@@ -1,0 +1,28 @@
+{
+  "version": 10,
+  "layers": [
+    {
+      "frame" : {
+        "height" : 24,
+        "x" : 0,
+        "width" : 24,
+        "y" : 0
+      },
+      "type" : "rectangle",
+      "fill" : {
+        "image" : 0,
+        "type" : "image"
+      },
+      "id" : "",
+      "rotation" : 0,
+      "opacity" : 1,
+      "name" : "glyph-app-work-chat"
+    }
+  ],
+  "images": [
+    {
+      "width" : 24,
+      "height" : 24
+    }
+  ]
+}

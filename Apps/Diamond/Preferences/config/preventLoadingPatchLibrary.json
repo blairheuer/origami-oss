@@ -1,0 +1,7 @@
+{
+  "name": "Prevent loading patch library on launch",
+  "description": "When off, you need to use the debug command to load the library. If Origami is crashing on launch you can try to enable this preference with `defaults write com.facebook.Origami-Studio preventLoadingPatchLibrary 1`",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO"
+}

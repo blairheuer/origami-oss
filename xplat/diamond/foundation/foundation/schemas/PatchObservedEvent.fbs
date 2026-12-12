@@ -1,0 +1,93 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+namespace diamond.engine;
+
+/// Events that patches can observe.
+
+/// Note: You can currently only observe one type per patch, but if we need
+/// to support multiple, then update the code to use this as a mask.
+
+enum PatchObservedEvent:uint8 {
+
+  // Default value, not observing any events.
+  None,
+
+  // Observing layer interaction (touch) events.
+  LayerInteraction,
+
+  // Observing layer hover events.
+  LayerHover,
+
+  // Observing layer RenderLayer info events.
+  LayerInfo,
+
+  // Observing the loop count of a layer.
+  LayerLoopCount,
+
+  // Observing changes to the entire layer hierarchy. We do not have a way to observe per-layer currently.
+  LayerHierarchyChanged,
+
+  // Observing touches from the client.
+  ClientTouches,
+
+  // Observing trackpad touches from the client.
+  ClientTrackpadTouches,
+
+  // Observing motion data from the client.
+  ClientMotionData,
+
+  // Observing mouse data from the client.
+  // NOTE: This covers the mousePosition and mouseScrollDelta.
+  ClientMouseData,
+
+  // Observing keyboard data from the client.
+  ClientKeyboard,
+
+  // Observing device appearance from the client.
+  ClientDeviceAppearance,
+
+  // Observing device appearance from the client.
+  ClientDeviceOrientation,
+
+  // Observing device appearance from the client.
+  ClientBrowserButtons,
+
+  // Observing game controller connection.
+  ClientGameControllerConnected,
+
+  // Observing the Photo Library from the client.
+  ClientPhotoLibrary,
+
+  // Observing the text input from the client.
+  ClientTextInput,
+
+  // Observing the Facebook access token in config.
+  ConfigFacebookAccessToken,
+
+  // Observing the device info in config.
+  ConfigDeviceInfo,
+
+  // Observing the text input status (responder and keyboard info tracked in engine instead of client).
+  TextInputStatus,
+
+  // Observing data channel responses for connections.
+  DataChannelResponses,
+
+  // Observing SmartGlasses EMG Gesture Data
+  SgEmgGestureData,
+
+  // Observing Map View outputs from the client.
+  ClientMapViewOutputs,
+}

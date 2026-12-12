@@ -1,0 +1,115 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+namespace diamond.engine;
+
+// The version of an Origami file. Used to control upgrades and compatibility across changes.
+enum OrigamiFileVersion:uint32 {
+
+  // A version bump that disabled support of an old format of builtins in D2433964.
+  StopUpgradingBuiltinsToPrototypes = 104,
+
+  // This is the last version before main components.
+  BeforeMainComponents = 113,
+
+  // This version introduced the concept of main components.
+  // main components are now stored in a separate space from the prototype (root)
+  MainComponents = 114,
+
+  // System maker now reads from main components, rather from the prototype (root)
+  SystemMakerWithMainComponents = 116,
+
+  // All component now have instances, both document and external
+  // Most importantly, component instances don't have copies of the subpatches, connections and layerHierarchy
+  NormalizedComponents = 117,
+
+  // Builtin upgrades are now forced and a backup will be created before running normalization and builtin upgrades
+  ForcedBuiltinUpgrades = 118,
+
+  // Legacy global variables that pushed values with custom patch shared state were deprecated to make
+  // room for a better approach. Files older than this verion have those patches replaced with static
+  // versions (except for screen size, which are connected to Device Info patches).
+  RemoveLegacyGlobalVariables = 119,
+
+  // We started to mark ports that are handled by virtual sublayers in the model. Files older than this
+  // may not have the model reflecting this, so we need to force sync the entire composition.
+  ForceSyncVirtualPorts = 120,
+
+  // Image Layers have their own builtin now, but at some point they were just generic layers
+  // we removed that ambiguity and every new file should have the correct builtin for images.
+  ImageLayerBuiltin = 121,
+
+  // Resources were stored with their file names which are not guaranteed to be unique, which
+  // causes resources to go missing with components. With this version we migrate them all to
+  // be stored with their identifier so collisions should not happen.
+  ResourcesStoredWithUniqueIdentifiers = 122,
+
+  // We bundle certain components with Origami: iOS, Android and Desktop systems. We also have
+  // a folder of Origami components (HitArea, Drag, etc) that are not a system, just a folder with
+  // diamond files. We are changing that. The problem is that the prototypes of these components
+  // are not consistent: some are prefixed with builtin, other with Origami.
+  // This migration changes those older and inconsistent prototypes to have a uniform scheme
+  // so that they match the scheme of the new Origami system and, therefore, those components
+  // keep upgrading after this change.
+  FixPrototypesOfBundledOrigamiComponents = 123,
+  // The previous upgrade had a bug where it would leave the instances in components with the old
+  // prototype sometimes, so this bumps it so that we can have it run again on everything.
+  FixPrototypesOfBundledOrigamiComponentsTakeTwo = 124,
+
+  // Virtual Sublayers need a "hidden" component to be able to create inputs/outputs for the sublayer delegate.
+  // Because of this the relationship between a component and its virtual sublayer component must be 1:1 relationship and unique.
+  // However in certain circumstances (mostly unlinking) we didn't always kept this promise, creating some inconsistent states.
+  // There are 4 cases:
+  //
+  // 1) A Sublayer Container without a virtual sublayer.
+  // 2) Two document components sharing the same virtual sublayer.
+  // 3) A document component has a virtual sublayer that is in cached external components, therefore it can't be edited.
+  // 4) A document component has a virtual sublayer that is is "shared" with an external component. They share the same component via prototype but the virtual sublayer component is now in two places: the dependency list and in the external components for the composition.
+  FixInconsitentVirtualSublayerComponent = 125,
+
+  // These patches only had the Unstructured output, but we want to add the ability for
+  // the outputs to be typed, so you could get a number or text or an image directly
+  // out of an object without having to connect to a splitter to see what it actually is.
+  // This applies to ObjectForKeyPatch, StructurePathPatch, and ArrayIndexPatch.
+  AddTypeVarianceToJSONValuePatches = 126,
+
+  // With this change we start to store boolean unstructured values actually as a new subtype
+  // UnstructuredType::BOOLEAN instead of casting them to Integer and back. Older builds will
+  // not know what to do with this.
+  AddedUnstructuredBooleanType = 127,
+
+  // With this change, we added the ability to "deflate" external components and store all recursive
+  // dependencies in a separate part of the file. When read, we "inflate" the external components
+  // by putting all dependencies back into them recursively. This marks the point when versions of
+  // Origami can read files with dependencies in this separate area of the file.
+  CanReadFromExternalComponentDependencies = 128,
+
+  // This will trigger a migration of document to migrate all document and external components
+  // to have component references.
+  AddComponentReferencesToComponents = 129,
+
+  // This will trigger migrations to convert the new GradientColor type back to the old FloatVec4 representation of colors.
+  MigrateColorTypeBackToFloat = 130,
+
+  // This will trigger migrations to convert the old FloatVec4 representation of colors to the new GradientColor type.
+  MigrateFloatToColorType = 131,
+
+  // Text runs can now carry an optional variable-font descriptor (axis values) alongside the base
+  // font name.
+  // The Text/Text Style/Text Size font port is now UNSTRUCTURED(Font) instead of STRING(Font): a font
+  // value is a bare string (static, unchanged on disk) or a Map {"name": …, <axis>: …} (variable).
+  //This is additive: older builds ignore the new field and render the base font by name,
+  // so it does not raise OrigamiFileVersionOldestThatCanOpenThisFile.
+  AddedFontDescriptor = 132,
+}

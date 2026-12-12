@@ -1,0 +1,7 @@
+{
+  "name": "Selected shader system prompt name",
+  "description": "The active prompt file used for Shader Layer generation",
+  "kind": "state",
+  "type": "NSString *",
+  "default": "@\"Default\""
+}

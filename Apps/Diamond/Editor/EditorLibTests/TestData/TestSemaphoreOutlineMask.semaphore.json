@@ -1,0 +1,67 @@
+{
+  "pasteSource": "figma",
+  "version": 11,
+  "layers": [
+    {
+      "type": "group",
+      "name": "Outline Mask Group",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100
+      },
+      "layers": [
+        {
+          "type": "ellipse",
+          "name": "Outline Mask",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100
+          },
+          "mask": true,
+          "maskType": "outline",
+          "opacity": 0.25,
+          "effects": [
+            {
+              "type": "LAYER_BLUR",
+              "visible": true,
+              "radius": 8
+            }
+          ],
+          "fill": {
+            "type": "color",
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0,
+              "a": 0.1
+            }
+          }
+        },
+        {
+          "type": "rectangle",
+          "name": "Masked Content",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 100
+          },
+          "fill": {
+            "type": "color",
+            "color": {
+              "r": 1,
+              "g": 0,
+              "b": 0,
+              "a": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "images": []
+}

@@ -1,0 +1,7 @@
+{
+    "name": "(AI) Enable AI Agent",
+    "description": "Enables the AI Agent backend flow",
+    "kind": "state",
+    "type": "BOOL",
+    "default": "NO"
+  }

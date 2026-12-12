@@ -1,0 +1,71 @@
+{
+  "key": "iPhoneAir",
+  "displayName": "iPhone Air",
+  "deviceIdentifier": "iPhone18,4",
+  "platform": "iOS",
+  "type": "phone",
+  "safeArea": {
+    "portrait": [
+      68,
+      0,
+      34,
+      0
+    ],
+    "landscape": [
+      20,
+      68,
+      20,
+      68
+    ]
+  },
+  "screenScale": 3,
+  "screenSize": [
+    420,
+    912
+  ],
+  "handsImageScale": 1.59,
+  "handsImageOffset": [
+    0,
+    -14
+  ],
+  "hasDiverseHands": true,
+  "deviceCornerRadius": 62.0,
+  "handsImages": [
+    "x-shared-image:///iPhoneHands.png",
+    "x-shared-image:///iPhoneHands2.png",
+    "x-shared-image:///iPhoneHands3.png",
+    "x-shared-image:///iPhoneHands4.png"
+  ],
+  "deviceInsets": [
+    45,
+    52,
+    45,
+    51
+  ],
+  "deviceImageOffset": [
+    0,
+    0
+  ],
+  "deviceImageDefault": "Space Black",
+  "deviceImages": {
+    "Cloud White": "iPhoneAir-CloudWhite.png",
+    "Light Gold": "iPhoneAir-LightGold.png",
+    "Sky Blue": "iPhoneAir-SkyBlue.png",
+    "Space Black": "iPhoneAir-SpaceBlack.png"
+  },
+  "deviceOverlayImages": {
+    "Cloud White": "iPhoneAir-CloudWhite.png",
+    "Light Gold": "iPhoneAir-LightGold.png",
+    "Sky Blue": "iPhoneAir-SkyBlue.png",
+    "Space Black": "iPhoneAir-SpaceBlack.png"
+  },
+  "shadowOffset": [
+    0,
+    -4.5
+  ],
+  "defaultInterfaceOrientation": "Portrait",
+  "supportsDeviceOrientationPortrait": true,
+  "supportsDeviceOrientationLandscapeLeft": true,
+  "supportsDeviceOrientationLandscapeRight": true,
+  "supportsDeviceOrientationPortraitUpsideDown": true
+}

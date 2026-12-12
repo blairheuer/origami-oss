@@ -1,0 +1,61 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+/*
+We no longer use DataKit.
+*/
+
+include "types.fbs";
+include "unstructured.fbs";
+
+attribute "diamond_native";
+attribute "diamond_cast";
+
+namespace diamond.engine;
+
+table DataGraphQLQueryOutputF(diamond_native) { // Deprecated!
+  name:string;
+  keyPath:string;
+}
+
+table DataGraphQLQueryF(diamond_native) { // Deprecated!
+  identifier:string;
+  name:string;
+  graphQLString:string;
+  baseKeyPath:string;
+  imageOutputs:[DataGraphQLQueryOutputF];
+  textOutputs:[DataGraphQLQueryOutputF];
+  isSingleNodeQuery:bool;
+  defaultVariables:UnstructuredF;
+  version:ulong (diamond_cast:"UInteger");
+  isInternal:bool;
+}
+
+table DataCategoryF(diamond_native) { // Deprecated!
+  name:string;
+  queries:[DataGraphQLQueryF];
+}
+
+table DataSourceF(diamond_native) { // Deprected!
+  name:string;
+  categories:[DataCategoryF];
+}
+
+table DataKitF(diamond_native) { // Deprecated!
+  name:string;
+  version:ulong (diamond_cast:"UInteger");
+  sources:[DataSourceF];
+}
+
+root_type DataKitF; // Deprecated!

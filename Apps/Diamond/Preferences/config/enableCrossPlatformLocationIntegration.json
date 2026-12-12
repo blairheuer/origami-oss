@@ -1,0 +1,10 @@
+{
+  "name": "Cross-Platform Location Integration",
+  "description": "This enables the usage of cross platform location integration",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "external_override": "NO",
+  "restart_required": true,
+  "viewer_enabled": true
+}

@@ -1,0 +1,57 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+native_include "<diamond/foundation/enum_schema_helpers.h>";
+
+attribute "diamond_native";
+
+namespace diamond.engine;
+
+enum DeviceOrientation:long {
+  DevicePortrait = 0, // Home button on bottom
+  DeviceLandscapeLeft = 1, // Home button on right
+  DeviceLandscapeRight = 2, // Home button on left
+  DevicePortraitUpsideDown = 3 // Home button on top
+}
+
+enum DeviceOrientationMask:ulong (bit_flags) {
+  DevicePortraitMask ,
+  DeviceLandscapeLeftMask ,
+  DeviceLandscapeRightMask ,
+  DevicePortraitUpsideDownMask,
+}
+
+enum InterfaceOrientation:long {
+  InterfacePortrait = 0,
+  InterfaceLandscapeRight = 1, // opposite device
+  InterfaceLandscapeLeft = 2, // opposite device
+  InterfacePortraitUpsideDown = 3
+}
+
+enum InterfaceOrientationMask:ulong (bit_flags){
+  InterfacePortraitMask,
+  InterfaceLandscapeRightMask, // opposite device
+  InterfaceLandscapeLeftMask, // opposite device
+  InterfacePortraitUpsideDownMask,
+}
+
+table DeviceOrientationStateF (diamond_native) {
+  deviceOrientation:DeviceOrientation;
+  interfaceOrientation:InterfaceOrientation;
+  supportedInterfaceOrientations:InterfaceOrientationMask = InterfacePortraitMask;
+  defaultInterfaceOrientation:InterfaceOrientation;
+  supportedDeviceOrientations:DeviceOrientationMask = DevicePortraitMask;
+}
+
+root_type DeviceOrientationStateF;

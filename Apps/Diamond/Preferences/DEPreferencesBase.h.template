@@ -1,0 +1,56 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// Generated using Apps/Diamond/Preferences/generate.py
+${__CODEGEN_SIGNATURE__}
+
+#import <Foundation/Foundation.h>
+
+#if TARGET_OS_OSX
+  #import <AppKit/AppKit.h>
+#endif
+
+#import <TargetConditionals.h>
+#import <PreferencesCore/DEPreference.h>
+#import <PreferencesCore/DEPreferenceKind.h>
+#import <PreferencesCore/DEPreferenceOption.h>
+#import <PreferencesCore/DEPreferenceType.h>
+#import <Utils/DDefines.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+#pragma mark - Constants
+
+${__CODEGEN_HEADER_CONSTANTS__}
+
+// Forward declarations.
+${__CODEGEN_HEADER_FWD_DECLS__}
+
+#pragma mark - DEPreferencesBase
+
+/// Generated base for DEPreferences that contains all preference getters/setters.
+@interface DEPreferencesBase : NSObject
+
+/// Returns a map of all available preferences keyed by preference key.
+@property (class, nonatomic, readonly, strong) NSDictionary<NSString *, DEPreference *> *allPreferencesByKey;
+
+#pragma mark - Properties
+
+${__CODEGEN_HEADER_PROPS__}
+
+@end
+
+NS_ASSUME_NONNULL_END

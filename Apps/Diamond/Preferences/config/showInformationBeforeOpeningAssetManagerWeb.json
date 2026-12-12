@@ -1,0 +1,7 @@
+{
+  "name": "Show Information Before Opening Asset Manager Web",
+  "description": "Whether to show informational dialog before opening Asset Manager on web.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES"
+}

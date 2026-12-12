@@ -1,0 +1,7 @@
+{
+  "name": "Share Pixelcloud posts to self",
+  "description" : "Initially select oneself for sharing after upload to Pixelcloud",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO"
+}

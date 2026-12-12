@@ -1,0 +1,6 @@
+{
+  "name": "Use left hand for device",
+  "kind": "state",
+  "type": "BOOL",
+  "default": "NO"
+}

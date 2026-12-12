@@ -1,0 +1,8 @@
+{
+  "name": "Show Patch/Layer Performance",
+  "description": "Shows performance information inline on patches and layers.",
+  "kind": "state",
+  "type": "BOOL",
+  "default": "NO",
+  "engine": true
+}

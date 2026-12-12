@@ -1,0 +1,31 @@
+{
+  "name": "Frame Rate Override",
+  "description" : "Override the desired frame rate.",
+  "kind": "experiment",
+  "type": "NSUInteger",
+  "default": "0",
+  "options": [
+    {
+      "name": "Disabled (Display Driven)",
+      "value": "0"
+    },
+    {
+      "name": "15fps",
+      "value": "15"
+    },
+    {
+      "name": "30fps",
+      "value": "30"
+    },
+    {
+      "name": "60fps",
+      "value": "60"
+    },
+    {
+      "name": "120fps",
+      "value": "120"
+    }
+  ],
+
+  "restart_required": true
+}

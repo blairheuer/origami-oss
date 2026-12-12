@@ -1,0 +1,14 @@
+{
+  "name": "Enable Audio Echo Cancellation",
+  "description" : "This will enable AEC and ducking.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "viewer_window_category": "general",
+  "viewer_window_section": "debug",
+  "window_category": "experiments",
+  "window_section": "Audio",
+  "viewer_enabled": true,
+  "studio_enabled": true,
+  "restart_required": true
+}

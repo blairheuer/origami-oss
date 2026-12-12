@@ -1,0 +1,9 @@
+{
+  "name": "Visual JSON Editor",
+  "description": "Use the new Visual JSON Editor with table and text views for JSON editing.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "YES",
+  "window_category": "experiments",
+  "window_section": "Editor"
+}

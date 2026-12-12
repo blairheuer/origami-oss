@@ -1,0 +1,9 @@
+{
+  "name": "Remember window setup",
+  "description": "Remembers the size of the viewer, layer list and the selected hands in the viewer.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "NO",
+  "window_category": "general",
+  "window_section": "Appearance"
+}

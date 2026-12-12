@@ -1,0 +1,9 @@
+{
+  "name": "Require Option for empty connection picker",
+  "description": "Press Option key when dragging a connection to empty space to open the Patch Picker.",
+  "kind": "setting",
+  "type": "BOOL",
+  "default": "YES",
+  "window_category": "graph",
+  "window_section": "Insert"
+}

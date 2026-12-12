@@ -1,0 +1,9 @@
+{
+  "name": "Number of Touches Required To Exit Prototype",
+  "description": "The number of touches required to exit a prototype using multi-finger tap to exit.",
+  "kind": "setting",
+  "type": "NSUInteger",
+  "default": "4",
+  "viewer_enabled": true,
+  "studio_enabled": false
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Use Cross-Platform Component Reference Migration Logic",
+  "description": "Uses cross-platform code to migrate components to use component references.",
+  "kind": "experiment",
+  "type": "BOOL",
+  "default": "NO",
+  "restart_required": true,
+  "engine": true,
+  "viewer_enabled": true
+}
