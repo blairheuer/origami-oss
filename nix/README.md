@@ -18,6 +18,13 @@ nix profile add github:facebookincubator/origami-oss
 origami-studio
 ```
 
+You can also open a document with `origami-studio "My Prototype.origami"`
+or convert it to JSON from the terminal.
+
+```sh
+origami-studio --convert "My Prototype.origami" --output prototype.json
+```
+
 ## nix-darwin and Home Manager
 
 Add the flake input to your `flake.nix`.
@@ -46,8 +53,9 @@ and use `pkgs.origami-studio` in the package list instead.
 
 From the repository root, `nix build` puts the app at
 `result/Applications/Origami Studio.app`. Run `nix flake check` to build the
-package, verify its signature and convert the bundled macOS template to JSON
-with the installed command.
+package and verify its signature. The check uses the installed command to
+convert the bundled macOS template to JSON and read it back as a `.diamond`
+document.
 
 The Studio target uses one local Swift package, Lottie. The Nix build removes
 its unused formatting plugin so SwiftPM needs no downloads. Because macOS

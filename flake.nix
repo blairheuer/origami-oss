@@ -23,10 +23,10 @@
         export HOME="$TMPDIR"
         export CFFIXED_USER_HOME="$HOME"
         app="${origami-studio}/Applications/Origami Studio.app"
-        ${nixpkgs.lib.getExe origami-studio} \
-          --convert "$app/Contents/Resources/Templates/macOS.origami" \
-          --output "$TMPDIR/template.json"
-        test -s "$TMPDIR/template.json"
+        cli="${nixpkgs.lib.getExe origami-studio}"
+        "$cli" --convert "$app/Contents/Resources/Templates/macOS.origami" --output "$TMPDIR/template.json"
+        "$cli" --convert "$TMPDIR/template.json" --output "$TMPDIR/template.diamond"
+        test -s "$TMPDIR/template.diamond/graph"
         touch "$out"
       '';
     };
