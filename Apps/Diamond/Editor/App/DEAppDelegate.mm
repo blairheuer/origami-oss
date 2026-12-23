@@ -178,7 +178,6 @@ static NSString *const kComponentUpgradeAlertSuppressionKey = @"ComponentUpgrade
   // will report issues as well.
   [DECrashManager setupWithSessionId:[NSUUID UUID].UUIDString];
 
-
   [DELoginInstaller install];
   [DEPixelcloudInstaller install];
   [DEHelpLinksInstaller install];
@@ -188,7 +187,6 @@ static NSString *const kComponentUpgradeAlertSuppressionKey = @"ComponentUpgrade
   [self registerForURLSchemes];
 
   [[DEAnalytics sharedAnalytics] trackEventWithName:DEAnalyticsEvent.AppOpen];
-
 
   [self removeInternalMenuItemsFromMainMenu:[NSApp mainMenu]];
   [self _addLoginMenuItems];
@@ -241,7 +239,6 @@ static NSString *const kComponentUpgradeAlertSuppressionKey = @"ComponentUpgrade
 
   // Configure our appearance for light/dark mode
   [[DEAppAppearanceManager sharedInstance] beginMonitoring];
-
 }
 
 - (IBAction)forceLoadPatchesIfNeeded:(id)sender
@@ -424,7 +421,6 @@ static NSString *const kComponentUpgradeAlertSuppressionKey = @"ComponentUpgrade
 
   [[DEAnalytics sharedAnalytics] trackEventWithName:DEAnalyticsEvent.AppClose
                                            userInfo:NSApplication.lifecycleEventUserInfo];
-
 }
 
 // NB: Both of these methods are required to correctly re-open the welcome window after closing an untitled document.
@@ -1077,7 +1073,6 @@ static NSString *const kComponentUpgradeAlertSuppressionKey = @"ComponentUpgrade
     [helpMenu.submenu removeItem:reportBug];
   }
 }
-
 
 - (void)_addLoginMenuItems
 {
