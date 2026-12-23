@@ -44,6 +44,7 @@ static NSString *DEColorNameForFileURL(NSURL *url)
 @implementation DEDeviceBuilderFramePlacement {
   NSString *_Nullable _fileName;
   BOOL _overlay;
+  CGFloat _cornerRadiusAtImport;
   DECustomDeviceScreenDetection _detection;
 }
 
@@ -78,6 +79,7 @@ static NSString *DEColorNameForFileURL(NSURL *url)
   result->_colorName = [name copy];
   result->_overlay = overlay;
   result->_firstFrame = firstFrame;
+  result->_cornerRadiusAtImport = draft.cornerRadius;
   return result;
 }
 
@@ -127,7 +129,8 @@ static NSString *DEColorNameForFileURL(NSURL *url)
   const CGFloat width = aspect > 0 ? std::min(found.size.width, found.size.height / aspect) : found.size.width;
   draft.screenCenterInImage = CGPointMake(CGRectGetMidX(found), CGRectGetMidY(found));
   draft.screenWidthInImage = width;
-  if (draft.pixelsPerPoint > 0) {
+  // A first frame still needs placing if the user edited the radius while the image loaded.
+  if ((!_firstFrame || draft.cornerRadius == _cornerRadiusAtImport) && draft.pixelsPerPoint > 0) {
     draft.cornerRadius = std::round(_detection.cornerRadius / draft.pixelsPerPoint * 2) / 2;
   }
 }

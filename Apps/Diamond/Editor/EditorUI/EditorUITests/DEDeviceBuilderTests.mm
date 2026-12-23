@@ -1167,6 +1167,51 @@ static void DECollectSubviews(NSView *view, Class viewClass, NSMutableArray *fou
                 NSStringFromRect(_builder.draft.screenRectInImage));
 }
 
+- (void)testFindingTheScreenRechecksEditsAfterAskingHowToFit
+{
+  DECustomDeviceDraft *phone = [self _newPhone];
+  NSURL *url = [_temporaryURL URLByAppendingPathComponent:@"Square.png"];
+  DEWriteFrameImage(url, CGSizeMake(300, 300), CGRectMake(30, 30, 240, 240), 0, 72);
+  [[DEDeviceBuilderFramePlacement importURL:url draft:phone colorName:nil overlay:NO
+                                      error:nil] applyToDraft:phone fillOpening:NO];
+  [_builder editNewDraft:phone];
+  [_builder.window orderFront:nil];
+  [self._inspectorDelegate inspectorDetectScreen:[DEDeviceBuilderInspectorViewController new]];
+  NSWindow *sheet = DEAttachedSheet(_builder.window);
+  XCTAssertNotNil(sheet);
+  if (!sheet) {
+    return;
+  }
+
+  [self _changeCornerRadius];
+  NSDictionary *edited = phone.infoDictionary;
+  [_builder.window endSheet:sheet returnCode:NSAlertSecondButtonReturn];
+  DEEndEvent();
+  XCTAssertEqualObjects(_builder.draft.infoDictionary, edited);
+}
+
+- (void)testFindingTheScreenKeepsAColorRenameBeingTyped
+{
+  DECustomDeviceDraft *phone = DEiPhone16Copy();
+  phone.cornerRadius = 12;
+  [_builder editNewDraft:phone];
+  [_builder.window layoutIfNeeded];
+  DEDeviceBuilderInspectorViewController *inspector = [_builder valueForKey:@"_inspector"];
+  NSArray<NSTextField *> *names = [inspector valueForKey:@"_colorNameFields"];
+  [self._inspectorDelegate inspectorDetectScreen:inspector];
+  [self _type:@"Midnight" inField:names.firstObject];
+  [self _waitForFileJobs];
+  XCTAssertNotNil(names.firstObject.currentEditor);
+  [_builder.window makeFirstResponder:nil];
+  XCTAssertEqualObjects(phone.variants.firstObject.name, @"Midnight");
+  XCTAssertEqual(phone.cornerRadius, 12);
+
+  // A new request for the renamed frame should still apply.
+  [self._inspectorDelegate inspectorDetectScreen:inspector];
+  [self _waitForFileJobs];
+  XCTAssertEqualWithAccuracy(phone.cornerRadius, 55, 2);
+}
+
 - (void)testChoosingAnotherDeviceWithTheKeyboardAsksAboutChanges
 {
   DECustomDeviceDraft *first = [self _newPhone];
@@ -1650,6 +1695,48 @@ static void DECollectSubviews(NSView *view, Class viewClass, NSMutableArray *fou
   [_builder.window.undoManager undo];
   XCTAssertTrue(CGSizeEqualToSize(_builder.draft.screenSize, original));
   XCTAssertFalse(_builder.draft.hasFrameImage);
+}
+
+- (void)testFirstFrameDetectionKeepsACornerRadiusEditedDuringImport
+{
+  DECustomDeviceDraft *phone = [self _newPhone];
+  const CGSize screen = phone.screenSize;
+  NSURL *url = [_temporaryURL URLByAppendingPathComponent:@"Frame.png"];
+  DEWriteFrameImage(
+    url, CGSizeMake(screen.width + 120, screen.height + 120), CGRectMake(60, 60, screen.width, screen.height), 0, 72);
+  [self._canvasDelegate canvas:[DEDeviceBuilderCanvasView new] didReceiveImageAtURL:url];
+  // Edit before yielding the main queue to the import's completion.
+  [self._canvasDelegate canvas:[DEDeviceBuilderCanvasView new] didChangeCornerRadius:23 * phone.pixelsPerPoint];
+  [self _waitForFileJobs];
+  XCTAssertTrue(phone.hasFrameImage);
+  XCTAssertEqualWithAccuracy(phone.screenRectInImage.origin.x, 60, 1.5);
+  XCTAssertEqual(phone.cornerRadius, 23);
+}
+
+- (void)testImportKeepsAScreenSizeChangedWhileChoosingTheFit
+{
+  DECustomDeviceDraft *phone = [self _newPhone];
+  NSURL *url = [_temporaryURL URLByAppendingPathComponent:@"Square.png"];
+  DEWriteFrameImage(url, CGSizeMake(300, 300), CGRectMake(30, 30, 240, 240), 0, 72);
+  [_builder.window orderFront:nil];
+  [self._canvasDelegate canvas:[DEDeviceBuilderCanvasView new] didReceiveImageAtURL:url];
+  NSWindow *sheet = DEAttachedSheet(_builder.window);
+  XCTAssertNotNil(sheet);
+  if (!sheet) {
+    return;
+  }
+
+  const CGSize edited = CGSizeMake(400, 800);
+  [self._inspectorDelegate inspector:[_builder valueForKey:@"_inspector"]
+                         changeDraft:^(DECustomDeviceDraft *draft) {
+                           draft.screenSize = edited;
+                         }
+                          actionName:@"Change Screen Size"
+                         coalesceKey:nil];
+  [_builder.window endSheet:sheet returnCode:NSAlertSecondButtonReturn];
+  [self _waitForFrame];
+  XCTAssertTrue(CGSizeEqualToSize(phone.screenSize, edited));
+  XCTAssertEqualWithAccuracy(phone.screenWidthInImage, 120, 1);
 }
 
 - (void)testDroppingAFrameFindsTheScreen

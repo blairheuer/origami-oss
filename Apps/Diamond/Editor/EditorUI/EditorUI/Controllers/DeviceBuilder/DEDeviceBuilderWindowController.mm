@@ -1880,16 +1880,26 @@ static NSString *DEScreenSummary(DEDeviceInfo *device)
                      draft:_draft
                  colorName:colorName
                    overlay:overlay
-                completion:[self _frameCompletionWithActionName:action]];
+                completion:[self _frameCompletionWithActionName:action findingScreenInColor:nil]];
 }
 
 - (DEBuilderFrameCompletion)_frameCompletionWithActionName:(NSString *)action
+                                      findingScreenInColor:(nullable NSString *)color
 {
   const NSUInteger request = [self _newFileRequest];
+  const NSUInteger revision = _revision;
   NSArray *variants = _draft.variants;
-  return ^(DEDeviceBuilderFramePlacement *placement, NSError *error) {
-    // Ignore earlier requests, closed windows and colors that have been removed or renamed.
+  BOOL (^isCurrent)(void) = ^BOOL {
     if (request != self->_fileRequest || ![variants isEqualToArray:self->_draft.variants]) {
+      return NO;
+    }
+    // Find Screen belongs to the selected color. A rename still being typed hasn't advanced the revision yet.
+    return !color ||
+      (revision == self->_revision && [color isEqualToString:self->_selectedColorName ?: @""] &&
+       ![self.window.firstResponder isKindOfClass:[NSText class]]);
+  };
+  return ^(DEDeviceBuilderFramePlacement *placement, NSError *error) {
+    if (!isCurrent()) {
       return;
     }
     if (error) {
@@ -1906,15 +1916,18 @@ static NSString *DEScreenSummary(DEDeviceInfo *device)
       [alert beginSheetModalForWindow:self.window completionHandler:nil];
       return;
     }
-    [placement chooseFitForSize:self->_draft.screenSize
+    const CGSize screenSize = self->_draft.screenSize;
+    [placement chooseFitForSize:screenSize
                        inWindow:self.window
                      completion:^(BOOL fill) {
-                       if (request != self->_fileRequest) {
+                       // The choice can arrive later, after the fit sheet closes.
+                       if (!isCurrent()) {
                          return;
                        }
                        [self
                          _changeDraft:^(DECustomDeviceDraft *draft) {
-                           [placement applyToDraft:draft fillOpening:fill];
+                           [placement applyToDraft:draft
+                                       fillOpening:fill && CGSizeEqualToSize(screenSize, draft.screenSize)];
                            if (placement.colorName) {
                              self->_selectedColorName = placement.colorName;
                            }
@@ -1968,16 +1981,9 @@ static NSString *DEScreenSummary(DEDeviceInfo *device)
   if (!url) {
     return;
   }
-  NSString *color = _selectedColorName;
-  const NSUInteger revision = _revision;
-  DEBuilderFrameCompletion apply = [self _frameCompletionWithActionName:NSLocalizedString(@"Find Screen", nil)];
   [_files detectOpeningAtURL:url
-                  completion:^(DEDeviceBuilderFramePlacement *placement, NSError *error) {
-                    // Edits made meanwhile win, and another color frame's opening may be elsewhere.
-                    if (revision == self->_revision && [color isEqualToString:self->_selectedColorName ?: @""]) {
-                      apply(placement, error);
-                    }
-                  }];
+                  completion:[self _frameCompletionWithActionName:NSLocalizedString(@"Find Screen", nil)
+                                             findingScreenInColor:variant.name]];
 }
 
 - (void)inspectorWillBeginChange:(DEDeviceBuilderInspectorViewController *)inspector
