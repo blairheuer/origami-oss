@@ -62,6 +62,7 @@
 #import <EditorLibSwift/EditorLibSwift-Swift.h>
 #import <EditorMCP/DEMCPServerController.h>
 #import <EditorUI/DEDebugConsoleHostWindow.h>
+#import <EditorUI/DEDeviceBuilderWindowController.h>
 #import <EditorUI/DEEditorViewController.h>
 #import <EditorUI/DEEditorWindow.h>
 #import <EditorUI/DEEditorWindowController.h>
@@ -401,6 +402,20 @@ static NSString *const kComponentUpgradeAlertSuppressionKey = @"ComponentUpgrade
                                            userInfo:NSApplication.lifecycleEventUserInfo];
 
   [DECrashManager applicationDidResignActive];
+}
+
+- (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)sender
+{
+  // Documents have asked about theirs by now. The device builder is no document, so it asks here.
+  for (NSWindow *window in sender.windows) {
+    if ([window.windowController isKindOfClass:[DEDeviceBuilderWindowController class]] &&
+        [(DEDeviceBuilderWindowController *)window.windowController askAboutUnsavedChanges:^(BOOL proceed) {
+          [sender replyToApplicationShouldTerminate:proceed];
+        }]) {
+      return NSTerminateLater;
+    }
+  }
+  return NSTerminateNow;
 }
 
 - (void)applicationWillTerminate:(NSNotification *)notification
@@ -821,6 +836,16 @@ static NSString *const kComponentUpgradeAlertSuppressionKey = @"ComponentUpgrade
   if (urlString) {
     [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:urlString]];
   }
+}
+
+#pragma mark - Device Builder
+
+- (IBAction)showDeviceBuilder:(id)sender
+{
+  // Not from a document, so no "Use in Document".
+  DEDeviceBuilderWindowController *builder = [DEDeviceBuilderWindowController sharedController];
+  builder.useDeviceHandler = nil;
+  [builder showWindow:sender];
 }
 
 #pragma mark - Welcome Window
